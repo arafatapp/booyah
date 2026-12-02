@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff4f12">
 <title>ফ্রি ফায়ার টুর্নামেন্ট</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,500..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +252,7 @@ const DEF_PTS = [12,9,8,7,6,5,4,3,2,1,0,0];
 const MAPS = ['Bermuda','Purgatory','Kalahari','Alpine','NeXTerra'];
 
 const L = {
-bn:{appDefault:'ফ্রি ফায়ার টুর্নামেন্ট',demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে। Firebase যুক্ত করলে আসল অ্যাপ চালু হবে।',
+bn:{appDefault:'ফ্রি ফায়ার টুর্নামেন্ট',install:'ইনস্টল',demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে। Firebase যুক্ত করলে আসল অ্যাপ চালু হবে।',
 tM:'ম্যাচ',tMy:'আমার ম্যাচ',tR:'রেজাল্ট',tA:'অ্যাডমিন',hM:'ম্যাচ লবি',hMy:'আমার ম্যাচ',hR:'রেজাল্ট ও পয়েন্ট',hA:'অ্যাডমিন প্যানেল',
 login:'লগইন',logout:'লগআউট',next:'পরের ম্যাচ',startsIn:'শুরু হতে বাকি',started:'শুরু হয়ে গেছে',pool:'মোট পুরস্কার',
 filled:(a,b)=>`${a} / ${b} স্লট পূর্ণ`,fee:'এন্ট্রি ফি',free:'ফ্রি',perKill:'প্রতি কিল',map:'ম্যাপ',slots:'স্লট',details:'বিস্তারিত',
@@ -283,7 +286,7 @@ req:'সব ঘর পূরণ করুন।',badUid:'ফ্রি ফায�
 contact:'অ্যাডমিনকে WhatsApp করুন',today:'আজ',tom:'আগামীকাল',d:'দিন ',h:'ঘ ',m:'মি',left:'বাকি',loading:'লোড হচ্ছে…',
 dp:['ভোর','সকাল','দুপুর','বিকাল','সন্ধ্যা','রাত'],sample:'নমুনা তথ্য',full2:'এই ম্যাচের সব স্লট ভরে গেছে।',
 badPass:'ইমেইল বা পাসওয়ার্ড ভুল।',popup:'Google লগইন খোলা যায়নি। ইমেইল দিয়ে চেষ্টা করুন বা Chrome-এ খুলুন।',emailUsed:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন।',weak:'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।',needEmail:'আগে ইমেইল লিখুন।'},
-en:{appDefault:'Free Fire Tournament',demo:'Demo mode: showing sample data. Connect Firebase to make the app live.',
+en:{appDefault:'Free Fire Tournament',install:'Install',demo:'Demo mode: showing sample data. Connect Firebase to make the app live.',
 tM:'Matches',tMy:'My matches',tR:'Results',tA:'Admin',hM:'Match lobby',hMy:'My matches',hR:'Results & points',hA:'Admin panel',
 login:'Log in',logout:'Log out',next:'Next match',startsIn:'Starts in',started:'Started',pool:'Prize pool',
 filled:(a,b)=>`${a} of ${b} slots filled`,fee:'Entry fee',free:'Free',perKill:'Per kill',map:'Map',slots:'Slots',details:'Details',
@@ -383,7 +386,7 @@ const btnRole=(a,v)=>`role="button" tabindex="0" data-a="${a}" data-v="${esc(v)}
 
 /* ---------- views ---------- */
 function header(){const k={matches:'hM',my:'hMy',results:'hR',admin:'hA'}[st.tab];
-  return (DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<header class="top${st.tab==='matches'?' ov':''}"><div class="topin"><span class="brand">${esc(st.cfg.name||t('appDefault'))}</span><button class="chipb" data-a="lang" lang="${st.lang==='bn'?'en':'bn'}">${st.lang==='bn'?'English':'বাংলা'}</button>${st.user?'':`<button class="chipb" data-a="auth">${ICON.user}${t('login')}</button>`}</div><h1>${t(k)}</h1></header>`}
+  return (DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<header class="top${st.tab==='matches'?' ov':''}"><div class="topin"><span class="brand">${esc(st.cfg.name||t('appDefault'))}</span>${installEv?`<button class="chipb" data-a="install">${t('install')}</button>`:''}<button class="chipb" data-a="lang" lang="${st.lang==='bn'?'en':'bn'}">${st.lang==='bn'?'English':'বাংলা'}</button>${st.user?'':`<button class="chipb" data-a="auth">${ICON.user}${t('login')}</button>`}</div><h1>${t(k)}</h1></header>`}
 
 function nav(){const items=[['matches','tM',ICON.target],['my','tMy',ICON.ticket],['results','tR',ICON.podium]];
   if(st.admin) items.push(['admin','tA',ICON.shield]);
@@ -672,6 +675,7 @@ function act(a,v){
   const uid=st.user&&st.user.uid;
   switch(a){
   case 'tab': if(location.hash!=='#'+v) location.hash=v; else {st.tab=v; render(); window.scrollTo(0,0)} break;
+  case 'install': if(installEv){const ev=installEv; installEv=null; ev.prompt(); ev.userChoice.finally(()=>render())} break;
   case 'lang': st.lang=st.lang==='bn'?'en':'bn'; try{localStorage.setItem('fft_lang',st.lang)}catch(e){} render(); break;
   case 'open': if(api) watchTeams(v); openSheet({t:'match',mid:v}); break;
   case 'reg': if(!st.user) openSheet({t:'auth',why:'needLogin',next:{t:'reg',mid:v}}); else openSheet({t:'reg',mid:v}); break;
@@ -748,6 +752,12 @@ document.addEventListener('input',e=>{const x=e.target; if(x.id&&x.hasAttribute(
 document.addEventListener('change',e=>{const x=e.target; if(x.id==='m_mode'){st.f.m_mode=x.value; st.f.m_slots=String(MODES[x.value].s); render()}});
 document.addEventListener('submit',e=>{e.preventDefault(); submit(e.target)});
 setInterval(()=>{if(!st.sheet||st.sheet.t==='match') sched()},30000);
+
+/* ---------- install as app ---------- */
+let installEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEv=e; sched()});
+window.addEventListener('appinstalled',()=>{installEv=null; sched()});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!DEMO){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
 /* ---------- boot ---------- */
 async function boot(){
