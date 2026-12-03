@@ -91,6 +91,7 @@ img{max-width:100%}
 .mcard .mb{padding:10px 10px 12px;text-align:center}
 .mcard h3{font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .mcard small{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;font-weight:600}
+.mcard small.mline{display:block;color:var(--gold);font-size:13px;margin-top:2px}
 .live{width:8px;height:8px;border-radius:4px;background:var(--acc);display:inline-block}
 /* match ticket */
 .mt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;display:grid;gap:12px}
@@ -259,6 +260,24 @@ fieldset.mem legend{font:800 17px "Anek Bangla",sans-serif;padding:0 8px 0 0}
 .end{text-align:end;display:grid;gap:4px;justify-items:end}
 .end b{font:800 19px/1.1 "Anek Bangla",sans-serif;white-space:nowrap}
 .end small{font-size:13px;color:var(--mut)}
+/* gate: splash, sign in, register */
+body.gated{padding-bottom:0}
+.gate{max-width:520px;margin:0 auto;padding:0 16px 32px;min-height:100svh}
+.splash{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center}
+.splash img{width:108px;height:108px;border-radius:30px;object-fit:cover;border:2px solid var(--line);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
+.splash b{font:800 34px "Anek Bangla",sans-serif;font-stretch:85%}
+.spin{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.authban{position:relative;margin:0 -16px;height:min(40svh,290px);background:url(icon-512.png) center 26%/cover var(--card)}
+.authban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,var(--bg) 97%)}
+.authtop{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px}
+.authtop .chip{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(6px)}
+.authtop .chip svg{width:18px;height:18px}
+.authban .an{position:absolute;z-index:2;left:16px;right:16px;bottom:4px;text-align:center;font:800 clamp(34px,9vw,44px)/1.05 "Anek Bangla",sans-serif;font-stretch:85%;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.authban .an small{display:block;font:600 15px "Hind Siliguri",sans-serif;color:var(--mut);text-shadow:none;margin-top:6px}
+.authwrap{display:grid;gap:14px;margin-top:14px}
+.authwrap .authbox h1{margin-top:16px}
+.authwrap .inst{margin-top:0}
 /* auth */
 .auth{max-width:460px;margin:0 auto;display:grid;gap:14px;justify-items:center;padding-top:10px}
 .auth .logo{width:104px;height:104px;border-radius:26px;object-fit:cover;border:2px solid var(--line)}
@@ -331,18 +350,18 @@ code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 
 </style>
 </head>
-<body>
-<div id="app"><header class="top"><div class="topin"><span class="brand"><b>RXV TOUR</b></span></div></header><main class="wrap"><p class="muted">লোড হচ্ছে…</p></main></div>
+<body class="gated">
+<div id="app"><main class="gate"><div class="splash"><img src="icon-192.png" alt=""><b>RXV TOUR</b><div class="spin"></div></div></main></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:16px">এই অ্যাপ চালাতে JavaScript চালু করুন। Please enable JavaScript.</p></noscript>
 <script type="module">
 const L = {
-bn:{appDefault:'RXV TOUR',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
+bn:{appDefault:'RXV TOUR',modeMoney:'এন্ট্রি ফি আর প্রাইজ মানি',modePrizeHint:'এই মোডে নতুন ম্যাচ বানালে এই ফি আর পুরস্কার নিজে থেকে বসে যাবে। দরকার হলে ম্যাচে আলাদা করে বদলানো যাবে।',prizeCount:'কতজন পুরস্কার পাবে',applyOpen:'এই মোডের যে ম্যাচগুলোতে এখনো কেউ জয়েন করেনি, সেগুলোতেও নতুন ফি আর পুরস্কার বসাও',appliedN:n=>`${n}টি ম্যাচে নতুন ফি আর পুরস্কার বসানো হয়েছে`,modeLine:(f,p)=>`এন্ট্রি ${f} · পুরস্কার ${p}`,fromMode:'মোড বাছলে সেই মোডের ফি আর পুরস্কার নিজে থেকে বসবে।',feeLocked:'প্লেয়ার জয়েন করে ফেলেছে, তাই ফি বদলানো যাবে না।',authTag:'ফ্রি ফায়ার টুর্নামেন্টে খেলুন, পুরস্কার জিতুন',tabLogin:'সাইন ইন',tabSignup:'রেজিস্টার',stayIn:'একবার সাইন ইন করলে পরের বার আর লাগবে না, অ্যাপ সরাসরি খুলবে।',retry:'আবার চেষ্টা করুন',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
 tPlay:'খেলা',tMy:'আমার ম্যাচ',tRes:'রেজাল্ট',tProf:'প্রোফাইল',tAdm:'অ্যাডমিন',
 login:'লগইন',logout:'লগআউট',loading:'লোড হচ্ছে…',slow:'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।',err:'কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।',denied:'এই কাজের অনুমতি নেই।',req:'সব ঘর পূরণ করুন।',saved:'সেভ হয়েছে',copied:'কপি হয়েছে',copy:'কপি',details:'বিস্তারিত',
 modesTitle:'গেম মোড',nAvail:n=>`${n}টি মোড`,activeN:n=>`${n}টি ম্যাচ চালু`,allMatches:'সব ম্যাচ দেখুন',noModeMatch:'এই মোডে এখন কোনো ম্যাচ নেই। নতুন ম্যাচ এলে এখানে দেখাবে।',noMatch:'এখনো কোনো ম্যাচ নেই।',otherMatches:'অন্যান্য ম্যাচ',
 winPrize:'জয়ের পুরস্কার',perKill:'প্রতি কিল',fee:'এন্ট্রি ফি',free:'ফ্রি',spotsLeft:n=>`${n}টি স্লট বাকি`,join:'জয়েন',joined:'জয়েন করেছেন',full:'স্লট পূর্ণ',
-st:{open:'রেজিস্ট্রেশন চলছে',closed:'রেজিস্ট্রেশন বন্ধ',live:'খেলা চলছে',done:'শেষ'},startsIn:'শুরু হতে বাকি',started:'শুরু হয়ে গেছে',pool:'মোট পুরস্কার',slots:'স্লট',map:'ম্যাপ',prize:'পুরস্কার',place:['১ম','২য়','৩য়'],rules:'নিয়মকানুন',joinedList:'যারা জয়েন করেছে',none:'এখনো কেউ জয়েন করেনি।',
+st:{open:'রেজিস্ট্রেশন চলছে',closed:'রেজিস্ট্রেশন বন্ধ',live:'খেলা চলছে',done:'শেষ'},startsIn:'শুরু হতে বাকি',started:'শুরু হয়ে গেছে',pool:'মোট পুরস্কার',slots:'স্লট',map:'ম্যাপ',prize:'পুরস্কার',place:['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম','৯ম','১০ম'],rules:'নিয়মকানুন',joinedList:'যারা জয়েন করেছে',none:'এখনো কেউ জয়েন করেনি।',
 teamName:{1:'সলো',2:'ডুও',4:'স্কোয়াড'},
 joinTitle:'ম্যাচে জয়েন',yourBal:'আপনার ব্যালেন্স',lowBal:'ব্যালেন্স কম। আগে টাকা অ্যাড করুন।',addMoney:'অ্যাড মানি',team:'টিমের নাম',pl:i=>`প্লেয়ার ${i}`,ign:'গেমের নাম (IGN)',ffid:'ফ্রি ফায়ার UID',
 joinPay:f=>`${f} দিয়ে জয়েন করুন`,joinFree:'ফ্রি জয়েন করুন',joinedOk:'জয়েন হয়েছে! ম্যাচের আগে রুম আইডি এখানে পাবেন।',closedMsg:'এই ম্যাচের রেজিস্ট্রেশন বন্ধ।',already:'আপনি আগেই জয়েন করেছেন।',badUid:'ফ্রি ফায়ার UID শুধু সংখ্যা, ৮ থেকে ১২ অঙ্ক।',feeFrom:'এন্ট্রি ফি আগে ডিপোজিট থেকে কাটবে, তারপর জেতা টাকা থেকে।',
@@ -376,12 +395,12 @@ resHint:'পজিশন আর কিল দিন। পুরস্কার 
 modeNew:'নতুন মোড',modeTitle:'মোডের নাম',teamSize:'টিম সাইজ',image:'ছবি',pickImg:'ছবি বাছুন',order:'ক্রম (ছোট সংখ্যা আগে দেখাবে)',active:'চালু রাখুন',imgBig:'ছবিটা পড়া গেল না, অন্য ছবি দিন।',imgTip:'চওড়া বা বর্গাকার ছবি ভালো মানায়।',
 search:'খুঁজুন: ইউজারনেম, ইমেইল বা নম্বর',adjust:'ব্যালেন্স সমন্বয়',field:'কোন ব্যালেন্স',delta:'পরিমাণ (+ দিলে যোগ, − দিলে কাটবে)',note:'কারণ',apply:'প্রয়োগ করুন',negBal:'ব্যালেন্স শূন্যের নিচে যেতে পারবে না।',userCount:n=>`${n} জন প্লেয়ার`,refresh:'রিফ্রেশ',
 noticeNew:'নতুন নোটিশ',publish:'প্রকাশ করুন',appName:'অ্যাপের নাম',bkash:'বিকাশ নম্বর',nagad:'নগদ নম্বর',rocket:'রকেট নম্বর',wa:'অ্যাডমিনের WhatsApp নম্বর',minDep:'সর্বনিম্ন অ্যাড মানি (৳)',minWd:'সর্বনিম্ন উইথড্র (৳)',refBonus:'রেফারকারীর বোনাস (৳)',newBonus:'নতুন প্লেয়ারের বোনাস (৳)',rulesTxt:'টুর্নামেন্টের নিয়ম',ptsT:'পজিশন পয়েন্ট (১ম থেকে, কমা দিয়ে)',killPt:'প্রতি কিলে পয়েন্ট',notAdmin:'এই পাতা শুধু অ্যাডমিনের জন্য।',noUser:'প্লেয়ার পাওয়া যায়নি।',alreadyDone:'এটা আগেই করা হয়েছে।'},
-en:{appDefault:'RXV TOUR',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
+en:{appDefault:'RXV TOUR',modeMoney:'Entry fee and prize money',modePrizeHint:'New matches in this mode get this fee and these prizes automatically. You can still change them for a single match.',prizeCount:'How many places win a prize',applyOpen:'Also put the new fee and prizes on this mode’s matches that nobody has joined yet',appliedN:n=>`New fee and prizes set on ${n} matches`,modeLine:(f,p)=>`Entry ${f} · Prize ${p}`,fromMode:'Picking a mode fills in that mode’s fee and prizes.',feeLocked:'Players have joined, so the fee cannot change.',authTag:'Play Free Fire tournaments, win prizes',tabLogin:'Sign in',tabSignup:'Register',stayIn:'Sign in once and the app opens straight away next time.',retry:'Try again',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
 tPlay:'Play',tMy:'My Matches',tRes:'Results',tProf:'Profile',tAdm:'Admin',
 login:'Log in',logout:'Log out',loading:'Loading…',slow:'Cannot reach the server. Check your internet.',err:'Something went wrong, please try again.',denied:'You do not have permission for this.',req:'Please fill in every field.',saved:'Saved',copied:'Copied',copy:'Copy',details:'Details',
 modesTitle:'Game modes',nAvail:n=>`${n} available`,activeN:n=>`${n} matches active`,allMatches:'See all matches',noModeMatch:'No matches in this mode right now. New ones will show up here.',noMatch:'No matches yet.',otherMatches:'Other matches',
 winPrize:'Win prize',perKill:'Per kill',fee:'Entry fee',free:'Free',spotsLeft:n=>`${n} spots left`,join:'Join',joined:'Joined',full:'Full',
-st:{open:'Registration open',closed:'Registration closed',live:'Live',done:'Finished'},startsIn:'Starts in',started:'Started',pool:'Prize pool',slots:'Slots',map:'Map',prize:'Prize',place:['1st','2nd','3rd'],rules:'Rules',joinedList:'Players joined',none:'No one has joined yet.',
+st:{open:'Registration open',closed:'Registration closed',live:'Live',done:'Finished'},startsIn:'Starts in',started:'Started',pool:'Prize pool',slots:'Slots',map:'Map',prize:'Prize',place:['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'],rules:'Rules',joinedList:'Players joined',none:'No one has joined yet.',
 teamName:{1:'Solo',2:'Duo',4:'Squad'},
 joinTitle:'Join match',yourBal:'Your balance',lowBal:'Not enough balance. Add money first.',addMoney:'Add money',team:'Team name',pl:i=>`Player ${i}`,ign:'In-game name (IGN)',ffid:'Free Fire UID',
 joinPay:f=>`Join for ${f}`,joinFree:'Join for free',joinedOk:'Joined! Your room ID will show here before the match.',closedMsg:'Registration for this match is closed.',already:'You have already joined.',badUid:'Free Fire UID must be 8 to 12 digits.',feeFrom:'The fee comes from your deposit first, then from winnings.',
@@ -463,6 +482,7 @@ layers:'<svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path
 in:'<svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>',
 outA:'<svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>',
 img:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17.5l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+gmark:'<svg viewBox="0 0 24 24" style="stroke:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.5l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg>',
 mega:'<svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5V5.5L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
 };
 
@@ -541,10 +561,14 @@ function demoApi(){
     if(o.order){const [f,dir]=o.order; a.sort((x,y)=>((x[f]>y[f])-(x[f]<y[f]))*(dir==='desc'?-1:1))}
     if(o.limit) a=a.slice(0,o.limit); return a};
   const one=p=>{const v=S.get(p); return v?{id:seg(p).pop(),...cl(v)}:null};
-  let n=0;
+  let n=0; const ADM={uid:'demo-admin',email:'admin@demo.app',verified:true},auCbs=new Set(); let au=ADM;
+  const auEmit=()=>auCbs.forEach(cb=>cb(au));
   return {
-    onAuth:cb=>{cb({uid:'demo-admin',email:'admin@demo.app',verified:true}); return ()=>{}},
-    google:async()=>{},login:async()=>{},signup:async()=>{},reset:async()=>{},logout:async()=>{},
+    onAuth:cb=>{auCbs.add(cb); setTimeout(()=>cb(au),300); return ()=>auCbs.delete(cb)},
+    google:async()=>{await wait(); au=ADM; auEmit()},
+    login:async()=>{await wait(); au=ADM; auEmit()},
+    signup:async e=>{await wait(); au={uid:'demo-'+Date.now().toString(36),email:e,verified:false}; auEmit()},
+    reset:async()=>{},logout:async()=>{await wait(); au=null; auEmit()},
     watchDoc:(p,cb)=>{const l=()=>cb(one(p)); Ls.add(l); l(); return ()=>Ls.delete(l)},
     watchCol:(p,o,cb)=>{const l=()=>cb(list(p,o)); Ls.add(l); l(); return ()=>Ls.delete(l)},
     getDoc:async p=>{await wait(); return one(p)},
@@ -567,7 +591,8 @@ function seedDemo(S){
   S.set('config/app',{name:'RXV TOUR',bkash:'017XX-XXXXXX',nagad:'018XX-XXXXXX',rocket:'',whatsapp:'017XX-XXXXXX',minDeposit:20,minWithdraw:50,points:DEF_PTS,killPt:1,
     rules:'• ম্যাচ শুরুর ১০ মিনিট আগে রুম আইডি দেওয়া হবে।\n• হ্যাক, প্যানেল বা টিমিং ধরা পড়লে সাথে সাথে বাতিল, টাকা ফেরত হবে না।\n• জয়েন করার সময় দেওয়া গেমের নাম আর রুমের নাম মিলতে হবে।'});
   const modes=[['brsolo','BR SOLO',1,'#1e5bff','#0a1440','BR SOLO'],['brduo','BR DUO',2,'#00a6c8','#06223a','BR DUO'],['brsquad','BR SQUAD',4,'#ef2b3c','#2a0710','SQUAD'],['lw','LONE WOLF',1,'#7b61ff','#140b3a','LONE WOLF'],['cs','CLASH SQUAD',4,'#ff7a1a','#2a1004','CS 4v4']];
-  modes.forEach(([id,t,team,a,b,txt],i)=>S.set('modes/'+id,{title:t,team,order:i+1,active:true,img:art(a,b,txt)}));
+  const money={brsolo:[20,[300,150,80],5,48],brduo:[50,[500,250,120],5,24],brsquad:[100,[800,400,200],10,12],lw:[10,[18],0,2],cs:[200,[1500],0,2]};
+  modes.forEach(([id,t,team,a,b,txt],i)=>{const [fee,prizes,perKill,slots]=money[id]; S.set('modes/'+id,{title:t,team,order:i+1,active:true,img:art(a,b,txt),fee,prizes,perKill,slots,map:'Bermuda'})});
   const NM=['Rakib','Sakib','Shadow','Nafis','Tanvir','Arafat','Mahin','Rifat','Siam','Joy','Rafi','Ayon','Fahim','Sabbir','Tamim','Imran','Hridoy','Shuvo','Riyad','Nayeem'];
   const SUF=['FF','07','BD','OP','X','99','YT','Pro'];
   const ign=i=>NM[i%NM.length]+SUF[(i*3+Math.floor(i/NM.length))%SUF.length];
@@ -607,7 +632,7 @@ function seedDemo(S){
 }
 
 /* ---------- state ---------- */
-const st={lang:'bn',th:'red',tab:'play',sub:null,user:null,me:null,meReady:false,admin:false,cfg:{},modes:[],matches:[],notices:[],ready:false,slow:false,
+const st={authChecked:false,lang:'bn',th:'red',tab:'play',sub:null,user:null,me:null,meReady:false,admin:false,cfg:{},modes:[],matches:[],notices:[],ready:false,slow:false,
   my:{},room:{},teams:{},regs:{},ledger:null,myDeps:null,myWds:null,
   adm:{tab:'dep',deps:null,depsRecent:null,wds:null,wdsRecent:null,mid:null,msub:'players',users:null,q:'',uled:null},
   sheet:null,f:{},err:'',busy:false,authMode:'login',open:{},confirm:null,mm:'up',pendingProfile:null,setupPre:null};
@@ -662,7 +687,7 @@ route();
 /* ---------- player views ---------- */
 function header(){
   const name=st.cfg.name||t('appDefault'),unread=st.notices.length&&st.notices[0].at>(+ls.get('fft_seen')||0);
-  const right=st.user&&st.me?`<a class="wchip" href="#wallet">${I.wallet}<span class="num">${tk(bal())}</span></a>`:st.user?'':`<a class="chip acc" href="#login">${t('login')}</a>`;
+  const right=st.user&&st.me?`<a class="wchip" href="#wallet">${I.wallet}<span class="num">${tk(bal())}</span></a>`:'';
   return (DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<header class="top"><div class="topin"><a class="brand" href="#play"><img src="icon-192.png" alt=""><b>${esc(name)}</b></a><button class="ib" data-a="theme" aria-label="${t('theme')}">${I.palette}</button><button class="ib" data-a="notices" aria-label="${t('notices')}">${I.bell}${unread?'<i class="dot"></i>':''}</button>${right}</div></header>`}
 
 function nav(){const it=[['play','tPlay',I.play],['my','tMy',I.trophy],['results','tRes',I.podium],['profile','tProf',I.user]];
@@ -685,8 +710,9 @@ function instCard(){
   else {how=t('instMenu'); tip=t('instShortcut')}
   return `<aside class="inst"><img src="icon-192.png" alt="" width="52" height="52"><div><h3>${t('instTitle')}</h3><p>${how}</p>${tip?`<p class="muted small">${tip}</p>`:''}${btn?`<div class="acts">${btn}</div>`:''}</div><button class="x" data-a="insthide" aria-label="Close">${I.x}</button></aside>`}
 
+const modeLine=m=>m.fee!==undefined?`<small class="mline">${t('modeLine')(m.fee?tk(m.fee):t('free'),tk(sum(m.prizes)))}</small>`:'';
 function modeCard(m){const c=st.matches.filter(x=>x.modeId===m.id&&x.status!=='done').length,img=safeImg(m.img);
-  return `<div class="mcard" ${btnRole('go','mode-'+m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small><i class="live"></i>${t('activeN')(N(c))}</small></div></div>`}
+  return `<div class="mcard" ${btnRole('go','mode-'+m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small><i class="live"></i>${t('activeN')(N(c))}</small>${modeLine(m)}</div></div>`}
 
 function matchCard(m){const r=st.my[m.id],left=Math.max(0,(+m.slots||0)-(+m.filled||0)),pct=Math.min(100,Math.round((+m.filled||0)/(+m.slots||1)*100)),cd=m.status==='done'?'':cdText(m.time),win=(m.prizes||[])[0]||0;
   let act;
@@ -778,7 +804,7 @@ function viewMe(){const me=st.me,wa=waUrl(st.cfg.whatsapp);
   <div class="s3"><div><b>${N(me.joined||0)}</b><small>${t('matches')}</small></div><div><b>${tk(bal())}</b><small>${t('balance')}</small></div><div><b>${tk(me.earned||0)}</b><small>${t('won')}</small></div></div>
   <div class="menu"><a href="#wallet">${I.wallet}<span>${t('wallet')}</span>${I.chev}</a><a href="#history">${I.clock}<span>${t('history')}</span>${I.chev}</a><a href="#withdraw">${I.down}<span>${t('withdraw')}</span>${I.chev}</a></div>
   <div class="menu"><a href="#edit">${I.phone}<span>${t('myProfile')}</span>${I.chev}</a><a href="#results">${I.podium}<span>${t('top')}</span>${I.chev}</a><a href="#help">${I.help}<span>${t('help')}</span>${I.chev}</a>${wa?`<a href="${wa}" target="_blank" rel="noopener">${I.chat}<span>${t('contact')}</span>${I.chev}</a>`:''}</div>
-  <div class="menu"><button data-a="lang">${I.globe}<span>${t('language')}</span><em>${t('langName')}</em></button><button data-a="theme">${I.palette}<span>${t('theme')}</span><em>${t('th')[st.th]}</em></button>${DEMO?'':`<button data-a="logout">${I.out}<span>${t('logout')}</span></button>`}</div>`}
+  <div class="menu"><button data-a="lang">${I.globe}<span>${t('language')}</span><em>${t('langName')}</em></button><button data-a="theme">${I.palette}<span>${t('theme')}</span><em>${t('th')[st.th]}</em></button><button data-a="logout">${I.out}<span>${t('logout')}</span></button></div>`}
 
 function viewWallet(){const me=st.me,since=new Intl.DateTimeFormat(st.lang==='bn'?'bn-BD':'en-GB',{month:'short',year:'numeric'}).format(new Date(me.createdAt||Date.now()));
   return pagehead(t('wallet'),'profile')+`<div class="wcard"><div class="wrow"><small>@${esc(me.username)}</small><small>${t('memberSince')} ${since}</small></div><div><small>${t('totalBal')}</small><div class="wbal">${tk(bal())}</div></div>
@@ -821,21 +847,27 @@ function viewHelp(){
   return pagehead(t('help'),st.user?'profile':'play')+Object.keys(HELPK).map(k=>`<div class="box" style="margin-bottom:12px"><h3 style="font-size:20px;font-weight:800">${t(HELPK[k][0])}</h3><p class="rules" style="margin-top:8px">${esc(t(HELPK[k][1]))}</p></div>`).join('')
    +(st.cfg.rules?`<div class="box"><h3 style="font-size:20px;font-weight:800">${t('rules')}</h3><p class="rules" style="margin-top:8px">${esc(st.cfg.rules)}</p></div>`:'')}
 
-function viewAuth(){const su=st.authMode==='signup',name=st.cfg.name||t('appDefault');
-  const lang=`<button class="chip" data-a="lang">${I.globe}${st.lang==='bn'?'English':'বাংলা'}</button>`;
-  if(DEMO) return `<div class="auth">${lang}<div class="authbox"><p>${t('demoAuth')}</p></div></div>`;
-  return `<div class="auth"><div style="justify-self:end">${lang}</div><img class="logo" src="icon-192.png" alt=""><div class="an">${esc(name)}</div>
-  <div class="authbox"><h1>${su?t('create'):t('welcome')}</h1><p>${su?t('createSub'):t('signInSub')}</p>
-  <button class="btn full soft" data-a="google"${busyA()}>${t('google')}</button><p class="or">${t('orEmail')}</p>
+function authBanner(){const name=st.cfg.name||t('appDefault');
+  return `<div class="authban"><div class="authtop"><button class="chip" data-a="theme" aria-label="${t('theme')}">${I.palette}</button><button class="chip" data-a="lang">${I.globe}${st.lang==='bn'?'English':'বাংলা'}</button></div><div class="an">${esc(name)}<small>${t('authTag')}</small></div></div>`}
+
+function splash(){const name=st.cfg.name||t('appDefault');
+  return `<div class="splash"><img src="icon-192.png" alt=""><b>${esc(name)}</b>${st.slow?`<p class="muted">${t('slow')}</p><button class="btn sm" data-a="reload">${t('retry')}</button>`:'<div class="spin" role="status" aria-label="loading"></div>'}</div>`}
+
+function viewAuth(){const su=st.authMode==='signup';
+  return authBanner()+`<div class="authwrap"><div class="authbox">
+  <div class="seg" role="tablist"><button data-a="amode2" data-v="login" aria-pressed="${!su}">${t('tabLogin')}</button><button data-a="amode2" data-v="signup" aria-pressed="${su}">${t('tabSignup')}</button></div>
+  <h1>${su?t('create'):t('welcome')}</h1><p>${su?t('createSub'):t('signInSub')}</p>
+  <button class="btn full soft" data-a="google"${busyA()}>${I.gmark}${t('google')}</button><p class="or">${t('orEmail')}</p>
   <form class="form" data-form="auth" novalidate>${inp('a_email',t('email'),{type:'email',im:'email',ac:'email'})}${inp('a_pass',t('password'),{type:'password',ac:su?'new-password':'current-password'})}
   ${su?`${inp('a_user',t('username'),{max:20,ac:'username',hint:t('unameHint')})}${inp('a_phone',t('phone'),{type:'tel',im:'tel',max:16})}
   <label class="chk"><input type="checkbox" id="a_agree" name="a_agree" data-f${st.f.a_agree?' checked':''}><span>${t('agree')} <button type="button" class="lnk" data-a="rules" style="min-height:0;padding:0">(${t('rules')})</button></span></label>`:''}
   ${errLine()}<button class="btn full"${busyA()}>${su?t('doSignup'):t('doLogin')}</button></form>
-  <div class="links"><button class="lnk" data-a="amode">${su?t('toLogin'):t('toSignup')}</button>${su?'':`<button class="lnk" data-a="forgot">${t('forgot')}</button>`}</div>
-  <p class="muted small" style="margin:6px 0 0">${t('fbNote')}</p></div></div>`}
+  <div class="links">${su?`<button class="lnk" data-a="amode2" data-v="login">${t('toLogin')}</button>`:`<button class="lnk" data-a="forgot">${t('forgot')}</button><button class="lnk" data-a="amode2" data-v="signup">${t('tabSignup')} →</button>`}</div>
+  <p class="muted small" style="margin:4px 0 0">${t('stayIn')}</p></div>
+  <p class="muted small" style="margin:0;text-align:center">${t('fbNote')}</p>${instCard()}</div>`}
 
 function viewSetup(){const p=st.setupPre||{};
-  return `<div class="auth"><img class="logo" src="icon-192.png" alt=""><div class="authbox"><h1>${t('setupTitle')}</h1><p>${t('setupSub')}</p>
+  return authBanner()+`<div class="authwrap"><div class="authbox"><h1>${t('setupTitle')}</h1><p>${t('setupSub')}</p>
   <form class="form" data-form="setup" novalidate>${inp('u_user',t('username'),{max:20,def:p.uname||'',hint:t('unameHint')})}${inp('u_phone',t('phone'),{type:'tel',im:'tel',max:16,def:p.phone||''})}
   <div class="grid2">${inp('u_ffn',t('ffName'),{max:20})}${inp('u_ffu',t('ffUid'),{im:'numeric',max:12})}</div>
   ${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form><p style="margin:8px 0 0"><button class="lnk" data-a="logout">${t('logout')} (${esc(st.user.email||'')})</button></p></div></div>`}
@@ -904,13 +936,28 @@ function resForm(m,regs){
 
 function admModes(){const list=st.modes.slice().sort((a,b)=>(+a.order||0)-(+b.order||0));
   return `<div class="sh"><h2>${t('aMode')}</h2><button class="btn sm" data-a="mnew">+ ${t('modeNew')}</button></div>`
-   +(list.length?`<div class="modes">${list.map(m=>{const img=safeImg(m.img); return `<div class="mcard" ${btnRole('medit2',m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small>${t('teamName')[+m.team||1]||''}${m.active===false?' · OFF':''}</small></div></div>`}).join('')}</div>`:empty(t('noMatch')))}
+   +(list.length?`<div class="modes">${list.map(m=>{const img=safeImg(m.img); return `<div class="mcard" ${btnRole('medit2',m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small>${t('teamName')[+m.team||1]||''}${m.active===false?' · OFF':''}</small>${modeLine(m)}</div></div>`}).join('')}</div>`:empty(t('noMatch')))}
+
+const DEF_SLOTS={1:48,2:24,4:12};
+function prizeFields(pre,prizes){
+  const base=Array.isArray(prizes)&&prizes.length?prizes:[0,0,0];
+  const np=Math.min(10,Math.max(1,parseInt(fv(pre+'_np',String(base.length)),10)||3));
+  const sel=`<label class="fld" for="${pre}_np"><span>${t('prizeCount')}</span><select id="${pre}_np" name="${pre}_np" data-f data-live="1">${Array.from({length:10},(_,i)=>`<option value="${i+1}"${i+1===np?' selected':''}>${N(i+1)}</option>`).join('')}</select></label>`;
+  const grid=`<div class="grid3">${Array.from({length:np},(_,i)=>inp(pre+'_p'+i,t('place')[i]+' (৳)',{im:'numeric',max:6,def:String(base[i]??0)})).join('')}</div>`;
+  return {sel,grid}}
+const mapList=id=>`<datalist id="${id}">${MAPS.map(x=>`<option value="${x}">`).join('')}</datalist>`;
 
 function modeSheet(id){const m=id?st.modes.find(x=>x.id===id):null,img=fv('mo_img',m?m.img||'':''),team=String(fv('mo_team',m?m.team||1:1)),act=st.f.mo_act!==undefined?st.f.mo_act:(m?m.active!==false:true);
+  const pf=prizeFields('mo',m&&m.prizes);
   return `<h2 class="sh2">${m?esc(m.title):t('modeNew')}</h2><form class="form" data-form="mode" data-v="${esc(id||'')}">${inp('mo_title',t('modeTitle'),{def:m?m.title:'',max:30})}
   <div class="grid2"><label class="fld" for="mo_team"><span>${t('teamSize')}</span><select id="mo_team" name="mo_team" data-f>${[1,2,4].map(n=>`<option value="${n}"${String(n)===team?' selected':''}>${t('teamName')[n]} (${N(n)})</option>`).join('')}</select></label>${inp('mo_order',t('order'),{im:'numeric',def:m?m.order||1:st.modes.length+1,max:3})}</div>
   <div class="imgpick"><span class="fld"><span>${t('image')}</span></span><div class="mimg">${safeImg(img)?`<img src="${esc(img)}" alt="">`:`<span>${esc(fv('mo_title',m?m.title:'')||'—')}</span>`}</div><label class="btn ghost sm" style="width:max-content">${I.img}${t('pickImg')}<input type="file" accept="image/*" id="mo_file" hidden></label><span class="hint">${t('imgTip')}</span></div>
+  <div class="box"><h3 style="font-size:20px;font-weight:800">${t('modeMoney')}</h3><p class="hint" style="margin:4px 0 12px">${t('modePrizeHint')}</p><div class="form" style="margin:0">
+  <div class="grid2">${inp('mo_fee',t('fee')+' (৳)',{im:'numeric',max:6,def:String(m&&m.fee!==undefined?m.fee:0)})}${inp('mo_slots',t('slots'),{im:'numeric',max:3,def:String(m&&m.slots?m.slots:DEF_SLOTS[+team]||12)})}</div>
+  <div class="grid2">${pf.sel}${inp('mo_pk',t('perKill')+' (৳)',{im:'numeric',max:5,def:String(m&&m.perKill!==undefined?m.perKill:0)})}</div>
+  ${pf.grid}${inp('mo_map',t('map'),{def:m&&m.map?m.map:'Bermuda',list:'maps2',max:20})}${mapList('maps2')}</div></div>
   <label class="chk"><input type="checkbox" id="mo_act" name="mo_act" data-f${act?' checked':''}><span>${t('active')}</span></label>
+  ${m?`<label class="chk"><input type="checkbox" id="mo_apply" name="mo_apply" data-f${st.f.mo_apply?' checked':''}><span>${t('applyOpen')}</span></label>`:''}
   ${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('save')}</button>${m?two('mdel'+m.id,t('del'),t('delSure'),'bad','mdel',m.id):''}</div></form>`}
 
 function admUsers(){const A=st.adm,q=(A.q||'').toLowerCase().trim();
@@ -942,25 +989,34 @@ function admSettings(){const c=st.cfg;
   ${errLine()}<button class="btn"${busyA()}>${t('save')}</button></form>`}
 
 function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId||'':(st.modes[0]||{}).id||''),mo=st.modes.find(x=>x.id===modeId),team=mo?+mo.team||1:(m?teamOf(m):4);
-  const defSlots={1:48,2:24,4:12}[team]||12;
+  const src=m||mo||{},has=k=>src[k]!==undefined&&src[k]!=='';
+  const pf=prizeFields('m',m?m.prizes:(mo&&mo.prizes&&mo.prizes.length?mo.prizes:[500,250,100]));
+  const locked=m&&(+m.filled||0)>0;
   return `<h2 class="sh2">${m?t('editM'):t('newM')}</h2><form class="form" data-form="match" data-v="${esc(mid||'')}">
-  <label class="fld" for="m_mode"><span>${t('mMode')}</span><select id="m_mode" name="m_mode" data-f>${st.modes.map(x=>`<option value="${esc(x.id)}"${x.id===modeId?' selected':''}>${esc(x.title)} (${t('teamName')[+x.team||1]})</option>`).join('')}<option value=""${!modeId?' selected':''}>${t('noModeOpt')}</option></select></label>
+  <label class="fld" for="m_mode"><span>${t('mMode')}</span><select id="m_mode" name="m_mode" data-f>${st.modes.map(x=>`<option value="${esc(x.id)}"${x.id===modeId?' selected':''}>${esc(x.title)} (${t('teamName')[+x.team||1]})</option>`).join('')}<option value=""${!modeId?' selected':''}>${t('noModeOpt')}</option></select>${m?'':`<span class="hint">${t('fromMode')}</span>`}</label>
   ${inp('m_title',t('mTitle'),{def:m?m.title:'',max:40})}
-  <div class="grid2">${inp('m_map',t('map'),{def:m?m.map:'Bermuda',list:'maps',max:20})}${inp('m_time',t('mTime'),{type:'datetime-local',def:toLocal(m?m.time:nextNine())})}</div><datalist id="maps">${MAPS.map(x=>`<option value="${x}">`).join('')}</datalist>
-  <div class="grid2">${inp('m_fee',t('fee')+' (৳)',{im:'numeric',def:m?m.fee:50})}${inp('m_slots',t('slots'),{im:'numeric',def:m?m.slots:defSlots})}</div>
-  <div class="grid3">${[0,1,2].map(i=>inp('m_p'+i,t('place')[i]+' (৳)',{im:'numeric',def:m?((m.prizes||[])[i]??0):[500,250,100][i]})).join('')}</div>
-  ${inp('m_pk',t('perKill')+' (৳)',{im:'numeric',def:m?m.perKill||0:5})}${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
+  <div class="grid2">${inp('m_map',t('map'),{def:has('map')?src.map:'Bermuda',list:'maps',max:20})}${inp('m_time',t('mTime'),{type:'datetime-local',def:toLocal(m?m.time:nextNine())})}</div>${mapList('maps')}
+  <div class="grid2">${inp('m_fee',t('fee')+' (৳)',{im:'numeric',max:6,def:String(has('fee')?src.fee:50),ro:locked,hint:locked?t('feeLocked'):''})}${inp('m_slots',t('slots'),{im:'numeric',max:3,def:String(has('slots')?src.slots:DEF_SLOTS[team]||12)})}</div>
+  <div class="grid2">${pf.sel}${inp('m_pk',t('perKill')+' (৳)',{im:'numeric',max:5,def:String(has('perKill')?src.perKill:5)})}</div>
+  ${pf.grid}${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
 
 /* ---------- render ---------- */
 function sheet(){if(!st.sheet) return ''; const s=st.sheet;
   const body=s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
   return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${I.x}</button>${body}</section>`}
+function gateView(){
+  if(!st.authChecked||(st.user&&!st.meReady)) return splash();
+  if(!st.user) return viewAuth();
+  if(!st.me) return st.busy?splash():viewSetup();
+  return ''}
 function view(){return st.tab==='my'?viewMy():st.tab==='results'?viewResults():st.tab==='profile'?viewProfile():st.tab==='admin'?viewAdmin():viewPlay()}
 function render(){
   const a=document.activeElement,fid=a&&a.id,sel=a&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null;
   const sh=$('#sheet'),sTop=sh?sh.scrollTop:0;
   document.documentElement.lang=st.lang; document.documentElement.dataset.th=st.th;
-  $('#app').innerHTML=header()+`<main class="wrap">${view()}</main>`+nav()+sheet();
+  const g=gateView();
+  $('#app').innerHTML=g?(DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<main class="gate">${g}</main>`+sheet():header()+`<main class="wrap">${view()}</main>`+nav()+sheet();
+  document.body.classList.toggle('gated',!!g);
   document.body.classList.toggle('lock',!!st.sheet);
   const sh2=$('#sheet'); if(sh2&&sh) sh2.scrollTop=sTop;
   if(fid){const e=document.getElementById(fid); if(e){e.focus({preventScroll:true}); try{if(sel) e.setSelectionRange(sel[0],sel[1])}catch(x){}}}
@@ -977,7 +1033,6 @@ function watchRoom(mid){if(subs.room.has(mid)) return; subs.room.set(mid,api.wat
 function watchRegs(mid){if(subs.regs.has(mid)) return; subs.regs.set(mid,api.watchCol(`matches/${mid}/regs`,{},a=>{st.regs[mid]=a;sched()},e=>{onErr(e);subs.regs.delete(mid)}))}
 function watchMe(){const uid=st.user.uid; off(subs.me);
   subs.me=api.watchDoc(`users/${uid}`,async d=>{st.me=d; st.meReady=true;
-    if(!d&&st.pendingProfile&&!st.busy){const p=st.pendingProfile; st.pendingProfile=null; const ok=await run(()=>createProfile(p)); if(!ok) st.setupPre=p}
     if(d&&st.sub==='setup') go(ls.get('fft_next')||'profile');
     sched()},e=>{onErr(e); st.meReady=true; sched()})}
 function syncMy(){if(!st.user||!api) return; const uid=st.user.uid,cut=Date.now()-14*864e5;
@@ -1105,9 +1160,11 @@ function act(a,v){
   case 'mm': st.mm=v; render(); break;
   case 'rtog': st.open[v]=!st.open[v]; render(); break;
   case 'amode': st.authMode=st.authMode==='login'?'signup':'login'; st.err=''; render(); break;
+  case 'amode2': st.authMode=v; st.err=''; render(); scrollTo(0,0); break;
+  case 'reload': location.reload(); break;
   case 'google': run(()=>api.google()); break;
   case 'forgot': {const e=(($('#a_email')||{}).value||'').trim(); if(!e){st.err=t('needEmail'); render(); break} run(()=>api.reset(e),t('resetSent')); break}
-  case 'logout': run(()=>api.logout()).then(()=>go('play')); break;
+  case 'logout': run(()=>api.logout()).then(()=>{st.authMode='login'; go('play')}); break;
   case 'dmeth': st.f.d_method=v; render(); break;
   case 'wmeth': st.f.w_method=v; render(); break;
   /* admin */
@@ -1140,12 +1197,15 @@ function act(a,v){
 async function submit(form){
   const g=k=>((form.elements[k]||{}).value||'').trim(),kind=form.dataset.form,v=form.dataset.v,uid=st.user&&st.user.uid;
   if(kind==='auth'){const e=g('a_email'),p=g('a_pass'),su=st.authMode==='signup';
-    await run(async()=>{ if(!e||!p) bad(t('req'));
+    const ok=await run(async()=>{ if(!e||!p) bad(t('req'));
       if(su){const uname=g('a_user').toLowerCase(),phone=normPhone(g('a_phone'));
         if(!/^[a-z0-9_.]{3,20}$/.test(uname)) bad(t('badUname')); if(!okPhone(phone)) bad(t('badPhone')); if(!form.elements.a_agree.checked) bad(t('mustAgree'));
-        st.pendingProfile={uname,phone}; try{await api.signup(e,p)}catch(x){st.pendingProfile=null; throw x}}
+        const pre={uname,phone}; st.setupPre=pre;
+        await api.signup(e,p);
+        for(let i=0;i<50&&!st.user;i++) await new Promise(r=>setTimeout(r,100));
+        await createProfile(pre)}
       else await api.login(e,p)});
-    delete st.f.a_pass; return}
+    if(ok) delete st.f.a_pass; return}
   if(kind==='setup'){await run(()=>createProfile({uname:g('u_user'),phone:g('u_phone'),ffName:g('u_ffn'),ffUid:g('u_ffu')})); return}
   if(kind==='join') return doJoin(form);
   if(kind==='dep'){const c=st.cfg,min=+c.minDeposit||0;
@@ -1184,23 +1244,36 @@ async function submit(form){
   if(kind==='match'){
     const ok=await run(async()=>{const title=g('m_title'),time=new Date(g('m_time')).getTime(),modeId=g('m_mode'); if(!title||!time) bad(t('req'));
       const mo=st.modes.find(x=>x.id===modeId),old=v?byId(v):null,team=mo?+mo.team||1:(old?teamOf(old):4);
-      const data={title,modeId,team,map:g('m_map')||'Bermuda',time,fee:toInt(g('m_fee')),slots:Math.max(1,toInt(g('m_slots'))||12),prizes:[0,1,2].map(i=>toInt(g('m_p'+i))),perKill:toInt(g('m_pk'))};
+      const np=Math.min(10,Math.max(1,parseInt(g('m_np'),10)||3));
+      const data={title,modeId,team,map:g('m_map')||'Bermuda',time,fee:toInt(g('m_fee')),slots:Math.max(1,toInt(g('m_slots'))||12),prizes:Array.from({length:np},(_,i)=>toInt(g('m_p'+i))),perKill:toInt(g('m_pk'))};
       if(old&&(+old.filled||0)>0&&data.fee!==(+old.fee||0)) data.fee=+old.fee||0;
       if(v) await api.merge(`matches/${v}`,data); else await api.set(`matches/${api.newId('matches')}`,{...data,filled:0,status:'open',createdAt:Date.now()})},t('saved'));
     if(ok){clearF('m_'); closeSheet()} return}
   if(kind==='mode'){
     const ok=await run(async()=>{const title=g('mo_title'); if(!title) bad(t('req'));
       const old=v?st.modes.find(x=>x.id===v):null,img=st.f.mo_img!==undefined?st.f.mo_img:(old?old.img||'':'');
-      const data={title,team:parseInt(g('mo_team'),10)||1,order:toInt(g('mo_order'))||1,active:!!form.elements.mo_act.checked,img};
-      await api.set(`modes/${v||api.newId('modes')}`,data)},t('saved'));
-    if(ok){clearF('mo_'); closeSheet()} return}
+      const team=parseInt(g('mo_team'),10)||1,np=Math.min(10,Math.max(1,parseInt(g('mo_np'),10)||3));
+      const data={title,team,order:toInt(g('mo_order'))||1,active:!!form.elements.mo_act.checked,img,
+        fee:toInt(g('mo_fee')),slots:Math.max(1,toInt(g('mo_slots'))||{1:48,2:24,4:12}[team]||12),prizes:Array.from({length:np},(_,i)=>toInt(g('mo_p'+i))),perKill:toInt(g('mo_pk')),map:g('mo_map')||'Bermuda'};
+      await api.set(`modes/${v||api.newId('modes')}`,data);
+      if(v&&form.elements.mo_apply&&form.elements.mo_apply.checked){
+        const ids=st.matches.filter(x=>x.modeId===v&&x.status==='open'&&!(+x.filled)).map(x=>x.id);
+        if(ids.length) await api.tx(async T=>{const cur=[]; for(const id of ids) cur.push([id,await T.get(`matches/${id}`)]);
+          for(const [id,c] of cur) if(c&&c.status==='open'&&!(+c.filled)) T.update(`matches/${id}`,{team,fee:data.fee,slots:data.slots,prizes:data.prizes,perKill:data.perKill})});
+        st.applied=ids.length}},t('saved'));
+    if(ok){if(st.applied!==undefined){toast(t('appliedN')(N(st.applied))); delete st.applied} clearF('mo_'); closeSheet()} return}
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; e.preventDefault(); act(b.dataset.a,b.dataset.v)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault(); act(e.target.dataset.a,e.target.dataset.v)} if(e.key==='Escape'&&st.sheet) closeSheet()});
 document.addEventListener('input',e=>{const x=e.target; if(x.id&&x.hasAttribute('data-f')){st.f[x.id]=x.type==='checkbox'?x.checked:x.value; if(x.dataset.q){st.adm.q=x.value; sched()} else if(x.dataset.live) sched()}});
 document.addEventListener('change',async e=>{const x=e.target;
-  if(x.id==='m_mode'){st.f.m_mode=x.value; const mo=st.modes.find(y=>y.id===x.value); if(mo) st.f.m_slots=String({1:48,2:24,4:12}[+mo.team||1]||12); render()}
+  if(x.id==='m_mode'){st.f.m_mode=x.value; const mo=st.modes.find(y=>y.id===x.value);
+    if(mo){for(let i=0;i<10;i++) delete st.f['m_p'+i];
+      st.f.m_slots=String(mo.slots||{1:48,2:24,4:12}[+mo.team||1]||12);
+      if(mo.fee!==undefined) st.f.m_fee=String(mo.fee); if(mo.perKill!==undefined) st.f.m_pk=String(mo.perKill); if(mo.map) st.f.m_map=mo.map;
+      if(Array.isArray(mo.prizes)&&mo.prizes.length){st.f.m_np=String(mo.prizes.length); mo.prizes.forEach((p,i)=>st.f['m_p'+i]=String(p))}}
+    render()}
   if(x.id==='mo_file'&&x.files&&x.files[0]){try{st.f.mo_img=await shrinkImage(x.files[0]); render()}catch(err){toast(t('imgBig'),'bad')}}});
 document.addEventListener('submit',e=>{e.preventDefault(); submit(e.target)});
 setInterval(()=>{if(!st.sheet||st.sheet.t==='match') sched()},30000);
@@ -1211,6 +1284,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!DEMO){try{naviga
 
 /* ---------- boot ---------- */
 async function boot(){
+  const slowT=setTimeout(()=>{if(!st.authChecked||!st.ready){st.slow=true; sched()}},12000);
   render();
   try{api=DEMO?demoApi():await liveApi(FIREBASE_CONFIG)}catch(e){console.error(e); st.slow=true; render(); return}
   const timer=setTimeout(()=>{if(!st.ready){st.slow=true; sched()}},10000);
@@ -1218,10 +1292,10 @@ async function boot(){
   api.watchCol('modes',{},a=>{st.modes=a; sched()},onErr);
   api.watchCol('matches',{order:['time','desc'],limit:60},a=>{st.matches=a; st.ready=true; st.slow=false; clearTimeout(timer); syncMy(); sched()},e=>{onErr(e); st.slow=true; sched()});
   api.watchCol('notices',{order:['at','desc'],limit:10},a=>{st.notices=a; sched()},onErr);
-  api.onAuth(u=>{st.user=u;
-    st.admin=!!u&&(DEMO||(u.verified&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase())));
+  api.onAuth(u=>{st.user=u; st.authChecked=true; if(st.ready) clearTimeout(slowT);
+    st.admin=!!u&&(DEMO?u.uid==='demo-admin':(u.verified&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase())));
     resetUser();
-    if(u){watchMe(); syncMy(); if(st.admin) watchAdmin(); if(st.sub==='login'){const nx=ls.get('fft_next')||'profile'; ls.set('fft_next',''); go(nx)}}
+    if(u){watchMe(); syncMy(); if(st.admin) watchAdmin(); if(st.sub==='login'||st.sub==='setup'){const nx=ls.get('fft_next')||'play'; ls.set('fft_next',''); go(nx)}}
     if(!st.admin&&st.tab==='admin') go('play');
     onRoute(); sched()});
 }
