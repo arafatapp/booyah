@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-th="red">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ff4f12">
-<title>ফ্রি ফায়ার টুর্নামেন্ট</title>
+<meta name="theme-color" content="#150f11">
+<title>RXV TOUR</title>
+<meta name="description" content="RXV TOUR – ফ্রি ফায়ার টুর্নামেন্ট: ম্যাচে জয়েন, ওয়ালেট, রুম আইডি আর রেজাল্ট।">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,228 +13,411 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,500..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: an esports lobby, loud colour, tidy working parts
-   IDEA the tournament lobby board and its match ticket
-   PICTURE next-match card: big countdown and prize pool, every slot drawn as a square that fills up
-   COLOUR fire orange band, white or night ground, ember ink, booyah yellow for 1st place
-   TYPE Anek Bangla condensed 800 for display + Hind Siliguri for text
-   LAYOUT one 760px app column under an orange band, bottom tab bar; sheets slide up on phones, centre on laptops */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#110b09);--ink:light-dark(#1d1411,#f7efea);--mut:light-dark(#6e5f58,#b8a89f);--card:light-dark(#fff3ec,#1f1612);--line:light-dark(#f0dbd0,#382822);--fire:#ff4f12;--gold:#ffc21a;--ok:light-dark(#0b7f43,#45d68b);--bad:light-dark(#c2261d,#ff7d73);--warn:light-dark(#8f5400,#ffbb55);--hero:light-dark(#1d1411,#24170f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: an esports lobby at night, loud accent, tidy money screens
+   IDEA the tournament app on a player's phone: lobby of game modes, match tickets, a wallet card
+   PICTURE game-mode posters in a grid, the wallet card as a bank card with the balance large
+   COLOUR near-black ground, one theme accent (red default, orange, purple), booyah yellow for 1st, green for money in
+   TYPE Anek Bangla condensed 800 for figures and titles + Hind Siliguri for text
+   LAYOUT one 760px column, sticky top bar, bottom tab bar; sheets slide up on phones, centre on laptops */
+:root{color-scheme:dark;--bg:#0e0a0b;--bg2:#150f11;--card:#1b1416;--card2:#251b1e;--line:#352629;--ink:#f6f1f2;--mut:#ab9b9f;--acc:#ef2b3c;--acc2:#ff7a3d;--gold:#ffc21a;--ok:#33d17a;--bad:#ff6b6b;--warn:#ffb648}
+:root[data-th=orange]{--bg:#100c0a;--bg2:#17110e;--card:#1d1613;--card2:#281e19;--line:#3a2b23;--mut:#b3a197;--acc:#ff5a1f;--acc2:#ffa21f}
+:root[data-th=purple]{--bg:#0a0c18;--bg2:#0f1226;--card:#151933;--card2:#1d2244;--line:#2a3062;--mut:#a5aad2;--acc:#7b61ff;--acc2:#c07bff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 body.lock{overflow:hidden}
-h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",sans-serif;font-stretch:88%;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",sans-serif;font-stretch:88%;line-height:1.12;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+img{max-width:100%}
 .muted{color:var(--mut)}
 .small{font-size:14px}
-.demo{background:light-dark(#fff1bf,#3a2c05);color:light-dark(#574000,#ffe08a);font-size:14px;padding:8px 16px;text-align:center}
-.top{background:var(--fire);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 26px max(16px,env(safe-area-inset-left,0px))}
-.top.ov{padding-bottom:70px}
-.topin,.top h1{max-width:728px;margin-inline:auto}
-.topin{display:flex;align-items:center;gap:8px;min-height:44px}
-.brand{font:800 20px "Anek Bangla",sans-serif;font-stretch:85%;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chipb{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.chipb svg{width:18px;height:18px}
-.chipb:hover{background:rgba(255,255,255,.14)}
-.top h1{font-size:clamp(32px,7vw,44px);font-weight:800;margin-top:10px}
-.wrap{max-width:760px;margin:0 auto;padding:22px 16px 32px}
-.wrap.ov{margin-top:-52px;padding-top:0}
-.hero{background:var(--hero);color:#fff;border-radius:18px;padding:22px;display:grid;gap:20px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;background:radial-gradient(closest-side,rgba(255,79,18,.5),transparent);pointer-events:none}
-.hero>*{position:relative;z-index:1}
-.kick{font-size:14px;color:#ffb497;font-weight:600;margin:0}
-.hero h2{font-size:clamp(28px,5.4vw,38px);font-weight:800;margin:6px 0 4px}
-.meta{font-size:15px;color:#ead8cf;margin:0}
-.cd{font:800 clamp(38px,8.5vw,56px)/1 "Anek Bangla",sans-serif;font-stretch:78%;margin-top:18px;white-space:nowrap}
-.cd small{display:block;font:600 14px "Hind Siliguri",sans-serif;color:#ffb497;margin-top:6px}
-.pool{font:800 clamp(44px,9vw,64px)/1 "Anek Bangla",sans-serif;font-stretch:78%;color:var(--gold);margin-top:4px;white-space:nowrap}
-.slots{display:grid;grid-template-columns:repeat(var(--c),minmax(0,38px));gap:5px;margin:16px 0 8px}
-.slots i{aspect-ratio:1;border-radius:4px;border:1.5px solid rgba(255,255,255,.3)}
-.slots i.on{background:var(--fire);border-color:var(--fire);animation:pop .35s both;animation-delay:calc(var(--i)*16ms)}
-@keyframes pop{from{transform:scale(.3);opacity:0}}
-.hacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
-.hero .hacts .tag{background:rgba(255,255,255,.14);color:#fff;font-size:15px;padding:12px 16px;border-radius:12px}
-.hero .hacts .tag.approved{background:#45d68b;color:#04210f}
-.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--fire);color:#fff;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
-.btn:hover{filter:brightness(1.07)}
+.num{font-family:"Anek Bangla",sans-serif;font-weight:800;font-stretch:82%;white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.kick{font-size:14px;font-weight:600;color:var(--acc2);margin:0}
+.hint{font-size:13px;font-weight:500;color:var(--mut)}
+.wcard>svg,.wcard div>svg{width:40px;height:40px}
+.demo{background:#3a2c05;color:#ffe08a;font-size:14px;padding:8px 16px;text-align:center}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.topin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;overflow:hidden}
+.brand img{width:38px;height:38px;border-radius:11px;object-fit:cover;flex:none}
+.brand b{font:800 21px "Anek Bangla",sans-serif;font-stretch:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{position:relative;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}
+.ib svg{width:21px;height:21px}
+.ib .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:5px;background:var(--acc);border:2px solid var(--card)}
+.wchip{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border-radius:22px;background:color-mix(in srgb,var(--acc) 22%,var(--card));border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);font-weight:700;flex:none}
+.wchip svg{width:19px;height:19px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+.chip.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 32px}
+/* buttons */
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(1px)}
+.btn svg{width:19px;height:19px}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ok{background:var(--ok);color:light-dark(#fff,#04210f)}
+.btn.soft{background:var(--card2);color:var(--ink)}
+.btn.ok{background:var(--ok);color:#04210f}
 .btn.bad{background:transparent;color:var(--bad);border:1.5px solid currentColor}
 .btn.sm{min-height:44px;padding:0 14px;font-size:15px}
 .btn.full{width:100%}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.btn svg{width:18px;height:18px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.lnk{background:none;border:0;color:var(--fire);font-weight:600;padding:10px 0;min-height:44px}
-.sec{margin-top:30px}
-.sec>h2,.abar h2{font-size:26px;font-weight:800;margin-bottom:6px}
-.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:16px 2px;cursor:pointer}
-.row:hover h3{color:var(--fire)}
-.when b{display:block;font:800 28px/1 "Anek Bangla",sans-serif;font-stretch:78%;white-space:nowrap}
-.when small{font-size:13px;color:var(--mut);display:block;margin-top:4px}
-.row h3{font-size:20px;font-weight:700}
-.row p{margin:2px 0 8px;color:var(--mut);font-size:14px}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:240px}
-.bar i{display:block;height:100%;background:var(--fire);border-radius:3px}
-.row small.muted{font-size:13px}
-.end{text-align:end;display:grid;gap:6px;justify-items:end}
-.end b{font:800 24px/1 "Anek Bangla",sans-serif;font-stretch:80%;white-space:nowrap}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--card);color:var(--mut)}
-.tag.open,.tag.approved{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.tag.live{background:var(--fire);color:#fff}
-.tag.pending{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.tag.rejected{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
-.hero .tag{background:rgba(255,255,255,.12);color:#fff}
-.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;display:grid;gap:12px;justify-items:center}
+.lnk{background:none;border:0;color:var(--acc2);font-weight:600;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+/* section heads */
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.sh h2{font-size:23px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sh h2 svg{width:22px;height:22px;color:var(--acc)}
+.sh .muted{font-size:14px;font-weight:600;white-space:nowrap}
+.pagehead{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.pagehead h1{font-size:28px;font-weight:800}
+.back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}
+.back svg{width:22px;height:22px}
+/* notice strip */
+.notice{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:14px;padding:12px 14px;font-size:15px}
+.notice svg{width:20px;height:20px;color:var(--gold);margin-top:2px}
+.notice p{margin:0;white-space:pre-line}
+/* game modes */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:620px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:grid}
+.mcard:hover{border-color:var(--acc)}
+.mimg{aspect-ratio:1/.86;background:linear-gradient(150deg,var(--acc),var(--bg) 85%);display:grid;place-items:center;overflow:hidden}
+.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mimg span{font:800 clamp(26px,7vw,38px)/1 "Anek Bangla",sans-serif;font-stretch:75%;text-align:center;padding:10px;text-transform:uppercase;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.mcard .mb{padding:10px 10px 12px;text-align:center}
+.mcard h3{font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.mcard small{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;font-weight:600}
+.live{width:8px;height:8px;border-radius:4px;background:var(--acc);display:inline-block}
+/* match ticket */
+.mt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;cursor:pointer;display:grid;gap:12px}
+.mth{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mth h3{font-size:20px;font-weight:800}
+.mth p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.cdn{font:800 18px "Anek Bangla",sans-serif;color:var(--gold);white-space:nowrap;text-align:end}
+.cdn small{display:block;font:600 12px "Hind Siliguri",sans-serif;color:var(--mut)}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:12px;padding:10px 4px}
+.m3 div{text-align:center;border-inline-start:1px solid var(--line)}
+.m3 div:first-child{border:0}
+.m3 small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.m3 b{font:800 21px/1.15 "Anek Bangla",sans-serif;font-stretch:84%;white-space:nowrap}
+.m3 .g b{color:var(--gold)}
+.mtf{display:flex;align-items:center;gap:12px}
+.spots{flex:1;display:grid;gap:4px}
+.spots small{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--card2);color:var(--mut)}
+.tag.open,.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.live{background:var(--acc);color:#fff}
+.tag.pending{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.tag.bad,.tag.rejected{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.tag.big{font-size:15px;padding:10px 16px;border-radius:12px}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;display:grid;gap:12px;justify-items:center;color:var(--mut)}
 .empty p{margin:0}
-.scrim{position:fixed;inset:0;background:rgba(17,11,9,.55);z-index:40;animation:fade .2s both}
-.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));animation:up .28s cubic-bezier(.2,.8,.2,1) both}
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;animation:fade .2s both}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;overscroll-behavior:contain;background:var(--bg2);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px max(18px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px));animation:up .28s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:translateY(48px);opacity:0}}
 @keyframes fade{from{opacity:0}}
-@media(min-width:720px){.sheet{left:50%;right:auto;bottom:auto;top:5vh;width:640px;margin-left:-320px;border-radius:20px;max-height:90vh;padding:26px 28px 30px;animation:fade .2s both}}
-.x{position:sticky;top:0;z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);display:grid;place-items:center;margin:-6px -6px -38px auto}
-.sheet .x+.kick,.sheet .x+.sh{padding-right:50px}
+@media(min-width:720px){.sheet{left:50%;right:auto;bottom:auto;top:5vh;width:640px;margin-left:-320px;border:1px solid var(--line);border-radius:20px;max-height:90vh;padding:26px 28px 30px;animation:fade .2s both}}
+.x{position:sticky;top:0;z-index:2;width:44px;height:44px;border-radius:22px;border:0;background:var(--card2);display:grid;place-items:center;margin:-6px -6px -38px auto;color:var(--ink)}
 .x svg{width:20px;height:20px}
-.sh{font-size:clamp(28px,6vw,36px);font-weight:800;margin:4px 0 6px}
-.h3{font-size:20px;font-weight:800;margin:24px 0 10px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:16px}
-.stats div{padding:12px 10px 12px 0}
+.sheet .x+*{padding-right:50px}
+.sh2{font-size:clamp(26px,6vw,34px);font-weight:800;margin:4px 0 6px}
+.h3{font-size:20px;font-weight:800;margin:22px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:14px}
+.stats div{padding:12px 8px 12px 0}
 .stats small{display:block;font-size:13px;color:var(--mut)}
-.stats b{font:800 22px/1.15 "Anek Bangla",sans-serif;font-stretch:85%;white-space:nowrap}
+.stats b{font:800 21px/1.15 "Anek Bangla",sans-serif;font-stretch:85%;white-space:nowrap}
 .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
 .ladder div{background:var(--card);border-radius:12px;padding:12px 14px}
 .ladder div.g{background:var(--gold);color:#2a1a00}
 .ladder small{display:block;font-size:13px;font-weight:600;opacity:.85}
-.ladder b{font:800 28px/1.1 "Anek Bangla",sans-serif;font-stretch:80%;white-space:nowrap}
-.cta{margin-top:20px}
-.stbox{border-radius:14px;padding:16px;background:var(--card);display:grid;gap:10px}
+.ladder b{font:800 27px/1.1 "Anek Bangla",sans-serif;font-stretch:80%;white-space:nowrap}
+.stbox{border-radius:14px;padding:14px;background:var(--card);display:grid;gap:10px;margin-top:16px}
 .stbox p{margin:0}
 .teams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:0 18px}
 .teams li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-.teams li>b{font:800 18px "Anek Bangla",sans-serif;color:var(--fire);text-align:end}
+.teams li>b{font:800 18px "Anek Bangla",sans-serif;color:var(--acc2);text-align:end}
 .teams strong{display:block;font-weight:700}
 .teams small{display:block;color:var(--mut);font-size:13px}
-.rules{white-space:pre-line;margin:0;color:var(--ink)}
+.rules{white-space:pre-line;margin:0}
+/* forms */
 .form{display:grid;gap:14px;margin-top:8px}
 .fld{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
-.fld input,.fld select,.fld textarea,.ni{font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:10px 12px;width:100%}
-.fld textarea{min-height:130px;resize:vertical;line-height:1.5}
-.fld input:focus,.fld select:focus,.fld textarea:focus,.ni:focus{outline:none;border-color:var(--fire);box-shadow:0 0 0 3px color-mix(in srgb,var(--fire) 25%,transparent)}
+.fld input,.fld select,.fld textarea,.ni{font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:50px;padding:10px 13px;width:100%}
+.fld input[readonly]{opacity:.7}
+.fld textarea{min-height:120px;resize:vertical;line-height:1.5}
+.fld input:focus,.fld select:focus,.fld textarea:focus,.ni:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 fieldset.mem{border:0;margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
 fieldset.mem legend{font:800 17px "Anek Bangla",sans-serif;padding:0 8px 0 0}
-.pay{border:1.5px dashed var(--fire);border-radius:14px;padding:14px;display:grid;gap:10px;background:color-mix(in srgb,var(--fire) 7%,var(--bg))}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.err{color:var(--bad);font-weight:600;margin:0}
+.or{text-align:center;color:var(--mut);font-size:14px;margin:14px 0 0}
+.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.pay{border:1.5px dashed var(--acc);border-radius:14px;padding:14px;display:grid;gap:10px;background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
 .pay p{margin:0}
 .paynum{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .paynum b{font:800 30px/1 "Anek Bangla",sans-serif;letter-spacing:.02em;white-space:nowrap}
-.err{color:var(--bad);font-weight:600;margin:0}
-.or{text-align:center;color:var(--mut);font-size:14px;margin:16px 0 0}
-.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;overflow-x:auto}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:1 0 auto;min-height:42px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px;padding:0 14px;color:var(--mut);white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.pay .seg{background:var(--bg)}
-.pay .seg button[aria-pressed=true]{background:var(--fire);color:#fff}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg.sub{margin-top:14px}
+/* room */
 .roombox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .roombox div{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;justify-items:start}
 .roombox small{font-size:13px;color:var(--mut)}
-.roombox b{font:800 26px/1 "Anek Bangla",sans-serif;letter-spacing:.03em;overflow-wrap:anywhere}
-.mc{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;margin-bottom:14px}
-.mch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.mch h3{font-size:21px;font-weight:800}
-.mch p{margin:2px 0 0;font-size:14px}
-.acc p{margin:0 0 10px;overflow-wrap:anywhere}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;border-bottom:3px solid var(--ink)}
+.roombox b{font:800 25px/1 "Anek Bangla",sans-serif;letter-spacing:.03em;overflow-wrap:anywhere}
+/* profile */
+.prof{text-align:center;display:grid;justify-items:center;gap:4px;padding:10px 0 6px}
+.ava{width:96px;height:96px;border-radius:48px;background:color-mix(in srgb,var(--acc) 30%,var(--card));display:grid;place-items:center;font:800 44px "Anek Bangla",sans-serif;color:#fff;border:3px solid var(--acc)}
+.prof h2{font-size:28px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}
+.prof p{margin:0;color:var(--mut);overflow-wrap:anywhere}
+.s3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 6px;margin-top:16px}
+.s3 div{text-align:center;display:grid;gap:2px}
+.s3 b{font:800 26px/1.1 "Anek Bangla",sans-serif;font-stretch:84%;white-space:nowrap}
+.s3 small{color:var(--mut);font-size:14px}
+.refcard{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--acc) 22%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:18px;padding:16px;margin-top:14px;cursor:pointer}
+.refcard svg{width:34px;height:34px;color:var(--acc2)}
+.refcard div{flex:1}
+.refcard b{display:block;font:800 21px "Anek Bangla",sans-serif;color:var(--ink)}
+.refcard small{color:var(--mut)}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:14px;overflow:hidden}
+.menu a,.menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:start;font-size:17px;font-weight:600;color:var(--ink)}
+.menu>:last-child{border-bottom:0}
+.menu svg{width:22px;height:22px;color:var(--acc2)}
+.menu span{flex:1}
+.menu .chev{color:var(--mut);width:18px;height:18px}
+.menu em{font-style:normal;color:var(--mut);font-size:14px;font-weight:500}
+/* wallet card */
+.wcard{position:relative;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc2) 80%,var(--acc)) 70%,var(--acc2));color:#fff;overflow:hidden;display:grid;gap:14px}
+.wcard::after{content:"";position:absolute;width:300px;height:300px;right:-90px;top:-120px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.wcard>*{position:relative;z-index:1}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrow small{font-size:13px;font-weight:600;opacity:.88}
+.wbal{font:800 clamp(46px,12vw,64px)/1 "Anek Bangla",sans-serif;font-stretch:80%;white-space:nowrap}
+.wcard .btn{background:#fff;color:#111}
+.wsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wsplit div{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px}
+.wsplit b{display:block;font:800 24px/1.1 "Anek Bangla",sans-serif;white-space:nowrap}
+.wsplit small{font-size:13px;opacity:.9}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 8px;margin-top:14px}
+.qa a,.qa button{display:grid;justify-items:center;gap:6px;border:0;background:none;font-size:14px;font-weight:600;color:var(--ink)}
+.qa i{width:56px;height:56px;border-radius:28px;background:var(--card2);display:grid;place-items:center;color:var(--acc2)}
+.qa i svg{width:24px;height:24px}
+.winfo{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.winfo .tro{width:46px;height:46px;border-radius:23px;background:color-mix(in srgb,var(--gold) 20%,transparent);display:grid;place-items:center;color:var(--gold)}
+.winfo .tro svg{width:24px;height:24px}
+.winfo>div:not(.tro){flex:1}
+.winfo .tro{flex:none}
+.winfo small{display:block;color:var(--mut);font-size:13px}
+/* ledger & request lists */
+.lst{display:grid;gap:8px}
+.li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.li .ic{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;background:var(--card2);color:var(--mut);flex:none}
+.li .ic svg{width:20px;height:20px}
+.li .ic.in{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.li .ic.out{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.li div{flex:1}
+.li b{display:block;font-weight:700}
+.li small{color:var(--mut);font-size:13px}
+.amt{font:800 20px "Anek Bangla",sans-serif;white-space:nowrap;text-align:end}
+.amt.in{color:var(--ok)}
+.amt.out{color:var(--bad)}
+.amt small{display:block;text-align:end}
+/* results */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;border-bottom:3px solid var(--acc)}
 .pd{text-align:center;display:grid;gap:2px}
 .pd strong{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
 .pd span{font-size:13px;color:var(--mut);margin-bottom:6px}
-.blk{border-radius:10px 10px 0 0;display:grid;place-items:center;background:color-mix(in srgb,var(--fire) 22%,var(--bg))}
-.blk b{font:800 32px "Anek Bangla",sans-serif;font-stretch:80%}
-.p1 .blk{height:150px;background:var(--gold);color:#2a1a00}
-.p2 .blk{height:112px}
-.p3 .blk{height:84px;background:var(--card)}
+.blk{border-radius:10px 10px 0 0;display:grid;place-items:center;background:var(--card2)}
+.blk b{font:800 30px "Anek Bangla",sans-serif;font-stretch:80%}
+.p1 .blk{height:140px;background:var(--gold);color:#2a1a00}
+.p2 .blk{height:106px;background:color-mix(in srgb,var(--acc) 40%,var(--card))}
+.p3 .blk{height:80px}
 .scroll{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
-.tbl th{font-size:13px;color:var(--mut);font-weight:600;text-align:start;padding:8px 6px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.tbl th{font-size:13px;color:var(--mut);font-weight:600;text-align:start;padding:8px 6px;border-bottom:1.5px solid var(--line);white-space:nowrap}
 .tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl .n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl tr.g1 td{background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.tbl tr.g1 td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .tm{font-weight:700;max-width:16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pts{font:800 19px "Anek Bangla",sans-serif}
-.ni{width:4.2em;min-height:44px;text-align:center;padding:6px}
+.pts{font:800 18px "Anek Bangla",sans-serif}
+.ni{width:4.4em;min-height:44px;text-align:center;padding:6px}
+.ni.w{width:5.6em}
 .rb{border-bottom:1px solid var(--line)}
 .rbh{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 2px;cursor:pointer}
 .rbh h3{font-size:19px;font-weight:700}
 .rbh p{margin:2px 0 0;font-size:14px}
-.rbh .end b{font-size:19px}
-.rbh .end small{font-size:13px;color:var(--mut)}
-.abar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 4px;flex-wrap:wrap}
-.back{display:inline-flex;margin-top:14px}
-.mh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:6px 0 16px}
-.mh h2{font-size:30px;font-weight:800}
-.mh p{margin:4px 0 0;font-size:14px}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.lab{font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px}
-.seg.sub{margin-top:18px}
-.rl{display:grid;gap:12px;margin-top:16px}
-.rc{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
-.rc.pending{border-color:color-mix(in srgb,var(--warn) 55%,transparent);border-width:1.5px}
-.rc.rejected{opacity:.75}
-.mem2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:4px 16px;font-size:15px}
-.mem2 li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
-code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:0 12px;align-items:center;font-size:15px;background:var(--card);border-radius:10px;padding:4px 4px 4px 12px}
+.end{text-align:end;display:grid;gap:4px;justify-items:end}
+.end b{font:800 19px/1.1 "Anek Bangla",sans-serif;white-space:nowrap}
+.end small{font-size:13px;color:var(--mut)}
+/* auth */
+.auth{max-width:460px;margin:0 auto;display:grid;gap:14px;justify-items:center;padding-top:10px}
+.auth .logo{width:104px;height:104px;border-radius:26px;object-fit:cover;border:2px solid var(--line)}
+.auth .an{font:800 30px "Anek Bangla",sans-serif;font-stretch:85%;text-align:center}
+.authbox{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.authbox h1{font-size:34px;font-weight:800}
+.authbox>p{margin:4px 0 6px;color:var(--mut)}
+/* admin */
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.rc.pending{border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.rc .big{font:800 30px/1 "Anek Bangla",sans-serif;white-space:nowrap}
+.mch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mch h3{font-size:20px;font-weight:800}
+.mch p{margin:2px 0 0;font-size:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:0 12px;align-items:center;font-size:15px;background:var(--bg);border-radius:10px;padding:4px 4px 4px 12px}
 .kv span{color:var(--mut);font-size:14px;white-space:nowrap}
 .kv b{overflow-wrap:anywhere}
 .cp{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--mut)}
 .cp svg{width:18px;height:18px}
-.cp:hover{color:var(--fire)}
-.box{background:var(--card);border-radius:16px;padding:16px}
-.mt{margin-top:16px}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
-.nav button{background:none;border:0;min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);position:relative}
-.nav button svg{width:24px;height:24px}
-.nav button[aria-current=page]{color:var(--fire)}
-.nav button[aria-current=page]::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--fire)}
-.dot{position:absolute;top:7px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--fire);color:#fff;font-size:11px;line-height:18px;padding:0 5px}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.cp:hover{color:var(--acc2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.warn{color:var(--warn);font-weight:600;font-size:14px;margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mt16{margin-top:16px}
+.mem2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:4px 16px;font-size:15px}
+.mem2 li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.imgpick{display:grid;gap:8px}
+.imgpick .mimg{border-radius:14px;max-width:260px}
+.ulist .li{cursor:pointer}
+/* install card */
+.inst{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;margin-top:14px;padding:14px 54px 14px 14px;border-radius:16px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.inst img{border-radius:13px;display:block}
+.inst h3{font-size:19px;font-weight:800}
+.inst p{margin:4px 0 0;font-size:15px}
+.inst .acts{margin-top:10px}
+.inst .x{position:absolute;top:8px;right:8px;margin:0}
+/* theme swatches */
+.ths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ths button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;display:grid;justify-items:center;gap:8px;font-weight:600}
+.ths button[aria-pressed=true]{border-color:var(--ink)}
+.ths i{width:44px;height:44px;border-radius:22px}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg2);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:760px;margin:0 auto}
+.nav a{min-height:58px;border-radius:16px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);position:relative}
+.nav a svg{width:24px;height:24px}
+.nav a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px}
+.nav a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--acc) 26%,var(--card))}
+.nav a[aria-current=page] svg{color:var(--acc2)}
+.nav .badge{position:absolute;top:5px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:18px;padding:0 5px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.bad{background:var(--bad);color:#fff}
 @media(max-width:600px){
-.hero{grid-template-columns:minmax(0,1fr);padding:18px;gap:14px}
-.cd{margin-top:12px}
-.row{grid-template-columns:62px minmax(0,1fr) auto;gap:10px}
-.when b{font-size:23px}
-.row h3{font-size:18px}
-.end b{font-size:20px}
+.ni{width:3.1em}
+.ni.w{width:4.3em}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tbl{font-size:13px}
 .tbl th,.tbl td{padding:8px 4px}
 .tm{max-width:8.5em}
-.roombox b{font-size:22px}
-.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.roombox b{font-size:21px}
+.mth h3{font-size:18px}
+.m3 b{font-size:19px}
+.brand b{font-size:19px}
 }
+@media(max-width:380px){.wchip{padding:0 10px}.brand img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
-<div id="app"><header class="top"><div class="topin"><span class="brand">ফ্রি ফায়ার টুর্নামেন্ট</span></div><h1>লোড হচ্ছে…</h1></header></div>
+<div id="app"><header class="top"><div class="topin"><span class="brand"><b>RXV TOUR</b></span></div></header><main class="wrap"><p class="muted">লোড হচ্ছে…</p></main></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:16px">এই অ্যাপ চালাতে JavaScript চালু করুন। Please enable JavaScript.</p></noscript>
 <script type="module">
-/* ===== আপনার Firebase সেটিংস (Your Firebase settings) =====
-   FIREBASE_CONFIG null থাকলে অ্যাপ ডেমো মোডে চলে (নমুনা তথ্য)।
-   Firebase console থেকে firebaseConfig এখানে বসান, আর অ্যাডমিনের Gmail ADMIN_EMAILS-এ দিন। */
+const L = {
+bn:{appDefault:'RXV TOUR',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
+tPlay:'খেলা',tMy:'আমার ম্যাচ',tRes:'রেজাল্ট',tProf:'প্রোফাইল',tAdm:'অ্যাডমিন',
+login:'লগইন',logout:'লগআউট',loading:'লোড হচ্ছে…',slow:'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।',err:'কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।',denied:'এই কাজের অনুমতি নেই।',req:'সব ঘর পূরণ করুন।',saved:'সেভ হয়েছে',copied:'কপি হয়েছে',copy:'কপি',details:'বিস্তারিত',
+modesTitle:'গেম মোড',nAvail:n=>`${n}টি মোড`,activeN:n=>`${n}টি ম্যাচ চালু`,allMatches:'সব ম্যাচ দেখুন',noModeMatch:'এই মোডে এখন কোনো ম্যাচ নেই। নতুন ম্যাচ এলে এখানে দেখাবে।',noMatch:'এখনো কোনো ম্যাচ নেই।',otherMatches:'অন্যান্য ম্যাচ',
+winPrize:'জয়ের পুরস্কার',perKill:'প্রতি কিল',fee:'এন্ট্রি ফি',free:'ফ্রি',spotsLeft:n=>`${n}টি স্লট বাকি`,join:'জয়েন',joined:'জয়েন করেছেন',full:'স্লট পূর্ণ',
+st:{open:'রেজিস্ট্রেশন চলছে',closed:'রেজিস্ট্রেশন বন্ধ',live:'খেলা চলছে',done:'শেষ'},startsIn:'শুরু হতে বাকি',started:'শুরু হয়ে গেছে',pool:'মোট পুরস্কার',slots:'স্লট',map:'ম্যাপ',prize:'পুরস্কার',place:['১ম','২য়','৩য়'],rules:'নিয়মকানুন',joinedList:'যারা জয়েন করেছে',none:'এখনো কেউ জয়েন করেনি।',
+teamName:{1:'সলো',2:'ডুও',4:'স্কোয়াড'},
+joinTitle:'ম্যাচে জয়েন',yourBal:'আপনার ব্যালেন্স',lowBal:'ব্যালেন্স কম। আগে টাকা অ্যাড করুন।',addMoney:'অ্যাড মানি',team:'টিমের নাম',pl:i=>`প্লেয়ার ${i}`,ign:'গেমের নাম (IGN)',ffid:'ফ্রি ফায়ার UID',
+joinPay:f=>`${f} দিয়ে জয়েন করুন`,joinFree:'ফ্রি জয়েন করুন',joinedOk:'জয়েন হয়েছে! ম্যাচের আগে রুম আইডি এখানে পাবেন।',closedMsg:'এই ম্যাচের রেজিস্ট্রেশন বন্ধ।',already:'আপনি আগেই জয়েন করেছেন।',badUid:'ফ্রি ফায়ার UID শুধু সংখ্যা, ৮ থেকে ১২ অঙ্ক।',feeFrom:'এন্ট্রি ফি আগে ডিপোজিট থেকে কাটবে, তারপর জেতা টাকা থেকে।',
+roomWait:'ম্যাচের আগে রুম আইডি আর পাসওয়ার্ড এখানে আসবে।',roomId:'রুম আইডি',pass:'পাসওয়ার্ড',room:'রুম',
+myLogin:'আপনার ম্যাচ আর রুম আইডি দেখতে লগইন করুন।',myEmpty:'এখনো কোনো ম্যাচে জয়েন করেননি।',upcoming:'আসছে',completed:'শেষ হয়েছে',myRes:(p,k,w)=>`পজিশন ${p} · কিল ${k}${w?` · জিতেছেন ${w}`:''}`,noResYet:'রেজাল্ট এখনো আসেনি।',
+lb:'টপ প্লেয়ার',lbSub:'সব শেষ হওয়া ম্যাচ মিলিয়ে, জেতা টাকা অনুযায়ী',cols:['#','প্লেয়ার','ম্যাচ','বুইয়াহ','কিল','জিতেছে'],finished:'শেষ হওয়া ম্যাচ',winner:'বিজয়ী',noRes:'এখনো কোনো রেজাল্ট নেই।',pos:'পজিশন',kills:'কিল',pts:'পয়েন্ট',
+matches:'ম্যাচ',balance:'ব্যালেন্স',won:'জিতেছে',referT:'রেফার করুন, আয় করুন',referS:'বন্ধুকে আনুন, বোনাস পান',wallet:'ওয়ালেট',history:'লেনদেনের হিস্টরি',withdraw:'উইথড্র',myProfile:'আমার প্রোফাইল',top:'টপ প্লেয়ার',help:'সাহায্য',contact:'অ্যাডমিনকে WhatsApp',language:'ভাষা',theme:'থিম',langName:'বাংলা',
+totalBal:'মোট ব্যালেন্স',depCash:'ডিপোজিট',winCash:'জেতা টাকা',addMore:'অ্যাড মানি',winOnly:'শুধু জেতা টাকা উইথড্র করা যায়',memberSince:'সদস্য',qAdd:'অ্যাড',qWd:'উইথড্র',qHist:'হিস্টরি',qRef:'রেফার',
+helpAdd:'কীভাবে টাকা অ্যাড করবেন?',helpJoin:'কীভাবে ম্যাচে জয়েন করবেন?',helpRoom:'কীভাবে রুম আইডি পাবেন?',helpWd:'কীভাবে টাকা তুলবেন?',
+hAdd:'১. ওয়ালেট → অ্যাড মানি চাপুন।\n২. বিকাশ/নগদ বেছে দেখানো নম্বরে "সেন্ড মানি" করুন।\n৩. কত টাকা পাঠালেন, কোন নম্বর থেকে, আর TrxID লিখে অনুরোধ পাঠান।\n৪. অ্যাডমিন যাচাই করলে টাকা ব্যালেন্সে যোগ হবে।',
+hJoin:'১. খেলা ট্যাব থেকে গেম মোড বাছুন।\n২. ম্যাচের "জয়েন" চাপুন।\n৩. টিমের নাম, গেমের নাম আর ফ্রি ফায়ার UID দিন।\n৪. এন্ট্রি ফি ওয়ালেট থেকে কেটে সাথে সাথে জয়েন হবে।',
+hRoom:'১. জয়েন করার পর "আমার ম্যাচ" ট্যাবে যান।\n২. ম্যাচ শুরুর আগে অ্যাডমিন রুম আইডি আর পাসওয়ার্ড দেবেন, সেখানেই দেখাবে।\n৩. কপি করে গেমে Custom Room-এ ঢুকুন।',
+hWd:'১. ম্যাচ জিতলে পুরস্কার "জেতা টাকা"-য় যোগ হয়।\n২. ওয়ালেট → উইথড্র চাপুন, পরিমাণ আর বিকাশ/নগদ নম্বর দিন।\n৩. অ্যাডমিন টাকা পাঠালে অনুরোধে "পাঠানো হয়েছে" দেখাবে।',
+addTitle:'অ্যাড মানি',amount:'পরিমাণ (৳)',sendTo:m=>`নিচের ${m} নম্বরে "সেন্ড মানি" করুন:`,sender:'যে নম্বর থেকে পাঠিয়েছেন',trx:'ট্রানজেকশন আইডি (TrxID)',submitDep:'অনুরোধ পাঠান',depSent:'অনুরোধ পাঠানো হয়েছে। অ্যাডমিন যাচাই করলে ব্যালেন্সে যোগ হবে।',myReqs:'আমার অনুরোধ',noPay:'অ্যাডমিন এখনো পেমেন্ট নম্বর দেননি।',badPhone:'১১ অঙ্কের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।',badTrx:'সঠিক TrxID দিন।',lowAmt:n=>`কমপক্ষে ${n} দিন।`,minIs:n=>`সর্বনিম্ন ${n}`,
+rs:{pending:'যাচাই হচ্ছে',approved:'সফল',rejected:'বাতিল',paid:'পাঠানো হয়েছে'},
+wdTitle:'উইথড্র',wdAvail:'উইথড্র করা যাবে',wdNum:'যে নম্বরে টাকা নেবেন',wdSubmit:'উইথড্র অনুরোধ পাঠান',wdSent:'অনুরোধ পাঠানো হয়েছে। অ্যাডমিন টাকা পাঠালে এখানে দেখাবে।',wdMore:'জেতা টাকার চেয়ে বেশি তোলা যাবে না।',wdNote:'শুধু ম্যাচ জিতে পাওয়া টাকা তোলা যায়। ডিপোজিটের টাকা দিয়ে ম্যাচ খেলা যায়।',method:'মাধ্যম',
+histEmpty:'এখনো কোনো লেনদেন নেই।',lt:{deposit:'অ্যাড মানি',withdraw:'উইথড্র',join:'ম্যাচ জয়েন',prize:'পুরস্কার',refund:'রিফান্ড',bonus:'বোনাস',adjust:'অ্যাডমিন সমন্বয়',wd_refund:'উইথড্র ফেরত'},welcomeB:'স্বাগতম বোনাস',
+refTitle:'রেফার করুন, আয় করুন',yourCode:'আপনার রেফার কোড',copyLink:'লিংক কপি',copyCode:'কোড কপি',refHow:(r,n)=>`বন্ধু আপনার কোড দিয়ে অ্যাকাউন্ট খুলে প্রথমবার অ্যাড মানি করলে আপনি পাবেন ${r}${n?`, আর বন্ধু পাবে ${n}`:''}। বোনাস ডিপোজিট ব্যালেন্সে যোগ হয়।`,refOff:'রেফার বোনাস এখন চালু নেই। তবু কোড শেয়ার করতে পারেন।',
+editTitle:'আমার প্রোফাইল',username:'ইউজারনেম',email:'ইমেইল',phone:'মোবাইল নম্বর',ffName:'গেমের নাম (IGN)',ffUid:'ফ্রি ফায়ার UID',save:'সেভ করুন',
+welcome:'আবার স্বাগতম',signInSub:'আপনার অ্যাকাউন্টে লগইন করুন',create:'চলুন শুরু করি',createSub:'নতুন অ্যাকাউন্ট খুলুন',google:'Google দিয়ে লগইন',orEmail:'অথবা ইমেইল দিয়ে',password:'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',doLogin:'লগইন করুন',doSignup:'অ্যাকাউন্ট খুলুন',toSignup:'নতুন? অ্যাকাউন্ট খুলুন',toLogin:'অ্যাকাউন্ট আছে? লগইন করুন',forgot:'পাসওয়ার্ড ভুলে গেছেন?',resetSent:'পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।',
+fbNote:'Facebook বা Messenger-এর ভেতর থেকে খুললে Google লগইন কাজ নাও করতে পারে। তখন ইমেইল দিয়ে লগইন করুন বা Chrome-এ খুলুন।',refCode:'রেফার কোড (ঐচ্ছিক)',agree:'আমি টুর্নামেন্টের নিয়মকানুন মেনে চলব',mustAgree:'নিয়মকানুনে টিক দিন।',unameHint:'ছোট হাতের ইংরেজি অক্ষর, সংখ্যা, _ বা . (৩ থেকে ২০ অক্ষর)',badUname:'ইউজারনেম ঠিক নেই। ছোট হাতের ইংরেজি অক্ষর আর সংখ্যা দিন।',nameTaken:'এই ইউজারনেম আগেই নেওয়া হয়েছে, অন্যটা দিন।',badRef:'এই রেফার কোড পাওয়া যায়নি।',selfRef:'নিজের কোড দেওয়া যাবে না।',
+setupTitle:'প্রোফাইল সম্পূর্ণ করুন',setupSub:'ম্যাচে জয়েন আর ওয়ালেট ব্যবহারের জন্য এটা একবার লাগবে।',badPass:'ইমেইল বা পাসওয়ার্ড ভুল।',popup:'Google লগইন খোলা যায়নি। ইমেইল দিয়ে চেষ্টা করুন বা Chrome-এ খুলুন।',emailUsed:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন।',weak:'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।',needEmail:'আগে ইমেইল লিখুন।',demoAuth:'ডেমো মোডে আপনি অ্যাডমিন হিসেবে লগইন করা আছেন।',
+install:'ইনস্টল',instTitle:'অ্যাপটা ফোনে ইনস্টল করুন',instBtn:'ইনস্টল করুন',instReady:'এক চাপেই ইনস্টল হবে। তারপর হোম স্ক্রিনের আইকন থেকে আসল অ্যাপের মতো খুলবে।',instInApp:'Facebook বা Messenger-এর ভেতরে ইনস্টল হয় না। উপরের ⋮ মেনু থেকে "Open in Chrome" চাপুন, অথবা লিংক কপি করে Chrome-এ খুলুন।',instIos:'Safari-তে নিচের Share বোতাম চাপুন, তারপর "Add to Home Screen" বেছে নিন।',instMenu:'Chrome-এর উপরের ⋮ মেনু থেকে "Install app" বা "Add to Home screen" চাপুন।',
+notices:'নোটিশ',noNotice:'কোনো নোটিশ নেই।',themeTitle:'থিম বাছুন',th:{red:'লাল',orange:'কমলা',purple:'বেগুনি'},
+today:'আজ',tom:'আগামীকাল',d:'দিন ',h:'ঘ ',m:'মি',dp:['ভোর','সকাল','দুপুর','বিকাল','সন্ধ্যা','রাত'],
+aDep:'অ্যাড মানি',aWd:'উইথড্র',aMatch:'ম্যাচ',aMode:'গেম মোড',aUser:'প্লেয়ার',aNote:'নোটিশ',aSet:'সেটিংস',approve:'অনুমোদন',reject:'বাতিল',paidBtn:'টাকা পাঠিয়েছি',rejRefund:'বাতিল ও ফেরত',noPend:'কোনো অপেক্ষমাণ অনুরোধ নেই।',recent:'সাম্প্রতিক',dupTrx:'⚠ এই TrxID আগেও এসেছে, ভালো করে মিলিয়ে দেখুন',approvedOk:'অনুমোদন হয়েছে, ব্যালেন্সে যোগ হয়েছে',checkBkash:'অনুমোদনের আগে বিকাশ/নগদ অ্যাপে TrxID আর টাকার পরিমাণ মিলিয়ে নিন।',
+newM:'নতুন ম্যাচ',editM:'ম্যাচ এডিট',edit:'এডিট',del:'ডিলিট',delSure:'আবার চাপলে ডিলিট হবে',mTitle:'ম্যাচের নাম',mMode:'গেম মোড',noModeOpt:'মোড ছাড়া',mTime:'তারিখ ও সময়',status:'স্ট্যাটাস',players:'প্লেয়ার',results:'রেজাল্ট',
+remove:'রিমুভ ও রিফান্ড',removeSure:'আবার চাপুন',cancelAll:'সবাইকে রিফান্ড করে বাতিল',cancelSure:'আবার চাপলে সবাই টাকা ফেরত পাবে',cancelled:'ম্যাচ বাতিল, সবাই টাকা ফেরত পেয়েছে',delBlocked:'প্লেয়ার থাকা ম্যাচ ডিলিট করা যায় না। আগে সবাইকে রিফান্ড করুন।',refunded:'রিফান্ড হয়েছে',
+sendRoom:'রুম পাঠান',roomSent:'জয়েন করা প্লেয়াররা এখন রুম আইডি দেখতে পাবে।',roomNote:'শুধু জয়েন করা প্লেয়াররা নিজের অ্যাপে রুম আইডি আর পাসওয়ার্ড দেখবে।',copyWa:'WhatsApp-এর জন্য কপি',
+resHint:'পজিশন আর কিল দিন। পুরস্কার নিজে থেকে হিসাব হবে, দরকার হলে বদলাতে পারবেন।',saveRes:'রেজাল্ট সেভ',payPrizes:'পুরস্কার ওয়ালেটে দিন',payDone:'পুরস্কার দেওয়া হয়েছে ✓',paySure:'আবার চাপলে সবার ওয়ালেটে টাকা যাবে',resSaved:'রেজাল্ট সেভ হয়েছে',paidOk:'সবার ওয়ালেটে পুরস্কার গেছে',dupPos:'একই পজিশন দুই জনকে দেওয়া হয়েছে।',noTeams:'এই ম্যাচে এখনো কেউ জয়েন করেনি।',saveFirst:'আগে রেজাল্ট সেভ করুন।',
+modeNew:'নতুন মোড',modeTitle:'মোডের নাম',teamSize:'টিম সাইজ',image:'ছবি',pickImg:'ছবি বাছুন',order:'ক্রম (ছোট সংখ্যা আগে দেখাবে)',active:'চালু রাখুন',imgBig:'ছবিটা পড়া গেল না, অন্য ছবি দিন।',imgTip:'চওড়া বা বর্গাকার ছবি ভালো মানায়।',
+search:'খুঁজুন: ইউজারনেম, ইমেইল বা নম্বর',adjust:'ব্যালেন্স সমন্বয়',field:'কোন ব্যালেন্স',delta:'পরিমাণ (+ দিলে যোগ, − দিলে কাটবে)',note:'কারণ',apply:'প্রয়োগ করুন',negBal:'ব্যালেন্স শূন্যের নিচে যেতে পারবে না।',userCount:n=>`${n} জন প্লেয়ার`,refresh:'রিফ্রেশ',
+noticeNew:'নতুন নোটিশ',publish:'প্রকাশ করুন',appName:'অ্যাপের নাম',bkash:'বিকাশ নম্বর',nagad:'নগদ নম্বর',rocket:'রকেট নম্বর',wa:'অ্যাডমিনের WhatsApp নম্বর',minDep:'সর্বনিম্ন অ্যাড মানি (৳)',minWd:'সর্বনিম্ন উইথড্র (৳)',refBonus:'রেফারকারীর বোনাস (৳)',newBonus:'নতুন প্লেয়ারের বোনাস (৳)',rulesTxt:'টুর্নামেন্টের নিয়ম',ptsT:'পজিশন পয়েন্ট (১ম থেকে, কমা দিয়ে)',killPt:'প্রতি কিলে পয়েন্ট',notAdmin:'এই পাতা শুধু অ্যাডমিনের জন্য।',noUser:'প্লেয়ার পাওয়া যায়নি।',alreadyDone:'এটা আগেই করা হয়েছে।'},
+en:{appDefault:'RXV TOUR',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
+tPlay:'Play',tMy:'My Matches',tRes:'Results',tProf:'Profile',tAdm:'Admin',
+login:'Log in',logout:'Log out',loading:'Loading…',slow:'Cannot reach the server. Check your internet.',err:'Something went wrong, please try again.',denied:'You do not have permission for this.',req:'Please fill in every field.',saved:'Saved',copied:'Copied',copy:'Copy',details:'Details',
+modesTitle:'Game modes',nAvail:n=>`${n} available`,activeN:n=>`${n} matches active`,allMatches:'See all matches',noModeMatch:'No matches in this mode right now. New ones will show up here.',noMatch:'No matches yet.',otherMatches:'Other matches',
+winPrize:'Win prize',perKill:'Per kill',fee:'Entry fee',free:'Free',spotsLeft:n=>`${n} spots left`,join:'Join',joined:'Joined',full:'Full',
+st:{open:'Registration open',closed:'Registration closed',live:'Live',done:'Finished'},startsIn:'Starts in',started:'Started',pool:'Prize pool',slots:'Slots',map:'Map',prize:'Prize',place:['1st','2nd','3rd'],rules:'Rules',joinedList:'Players joined',none:'No one has joined yet.',
+teamName:{1:'Solo',2:'Duo',4:'Squad'},
+joinTitle:'Join match',yourBal:'Your balance',lowBal:'Not enough balance. Add money first.',addMoney:'Add money',team:'Team name',pl:i=>`Player ${i}`,ign:'In-game name (IGN)',ffid:'Free Fire UID',
+joinPay:f=>`Join for ${f}`,joinFree:'Join for free',joinedOk:'Joined! Your room ID will show here before the match.',closedMsg:'Registration for this match is closed.',already:'You have already joined.',badUid:'Free Fire UID must be 8 to 12 digits.',feeFrom:'The fee comes from your deposit first, then from winnings.',
+roomWait:'The room ID and password will appear here before the match.',roomId:'Room ID',pass:'Password',room:'Room',
+myLogin:'Log in to see your matches and room IDs.',myEmpty:'You have not joined any match yet.',upcoming:'Upcoming',completed:'Completed',myRes:(p,k,w)=>`Position ${p} · Kills ${k}${w?` · Won ${w}`:''}`,noResYet:'Result not out yet.',
+lb:'Top players',lbSub:'All finished matches, ranked by winnings',cols:['#','Player','M','Booyah','Kills','Won'],finished:'Finished matches',winner:'Winner',noRes:'No results yet.',pos:'Pos',kills:'Kills',pts:'Pts',
+matches:'Matches',balance:'Balance',won:'Won',referT:'Refer and Earn',referS:'Bring friends, get a bonus',wallet:'Wallet',history:'Transaction history',withdraw:'Withdraw',myProfile:'My profile',top:'Top players',help:'Help',contact:'WhatsApp the admin',language:'Language',theme:'Theme',langName:'English',
+totalBal:'Total balance',depCash:'Deposit',winCash:'Winnings',addMore:'Add money',winOnly:'Only winnings can be withdrawn',memberSince:'Member since',qAdd:'Add',qWd:'Withdraw',qHist:'History',qRef:'Refer',
+helpAdd:'How to add money?',helpJoin:'How to join a match?',helpRoom:'How to get the room ID?',helpWd:'How to withdraw?',
+hAdd:'1. Tap Wallet → Add money.\n2. Pick bKash/Nagad and Send Money to the number shown.\n3. Enter the amount, the number you sent from and the TrxID, then send the request.\n4. Once the admin checks it, the money is added to your balance.',
+hJoin:'1. Pick a game mode on the Play tab.\n2. Tap Join on a match.\n3. Enter your team name, in-game name and Free Fire UID.\n4. The entry fee is taken from your wallet and you join at once.',
+hRoom:'1. After joining, open My Matches.\n2. Before the match the admin adds the room ID and password; they show there.\n3. Copy them and enter the Custom Room in the game.',
+hWd:'1. Prizes from matches go to your Winnings.\n2. Tap Wallet → Withdraw, enter the amount and your bKash/Nagad number.\n3. When the admin sends the money, the request shows Sent.',
+addTitle:'Add money',amount:'Amount (৳)',sendTo:m=>`Send Money to this ${m} number:`,sender:'Number you sent from',trx:'Transaction ID (TrxID)',submitDep:'Send request',depSent:'Request sent. It is added to your balance once the admin checks it.',myReqs:'My requests',noPay:'The admin has not added a payment number yet.',badPhone:'Enter an 11-digit number starting with 01.',badTrx:'Enter a valid TrxID.',lowAmt:n=>`Enter at least ${n}.`,minIs:n=>`Minimum ${n}`,
+rs:{pending:'Checking',approved:'Done',rejected:'Rejected',paid:'Sent'},
+wdTitle:'Withdraw',wdAvail:'Available to withdraw',wdNum:'Number to receive money',wdSubmit:'Send withdraw request',wdSent:'Request sent. It shows here when the admin sends the money.',wdMore:'You cannot withdraw more than your winnings.',wdNote:'Only prize money can be withdrawn. Deposit money is for joining matches.',method:'Method',
+histEmpty:'No transactions yet.',lt:{deposit:'Add money',withdraw:'Withdraw',join:'Match join',prize:'Prize',refund:'Refund',bonus:'Bonus',adjust:'Admin adjustment',wd_refund:'Withdraw returned'},welcomeB:'Welcome bonus',
+refTitle:'Refer and Earn',yourCode:'Your refer code',copyLink:'Copy link',copyCode:'Copy code',refHow:(r,n)=>`When a friend signs up with your code and adds money for the first time, you get ${r}${n?` and your friend gets ${n}`:''}. Bonuses go to the deposit balance.`,refOff:'The refer bonus is off right now. You can still share your code.',
+editTitle:'My profile',username:'Username',email:'Email',phone:'Mobile number',ffName:'In-game name (IGN)',ffUid:'Free Fire UID',save:'Save',
+welcome:'Welcome back',signInSub:'Sign in to your account',create:"Let's start",createSub:'Create an account',google:'Continue with Google',orEmail:'or with email',password:'Password (at least 6 characters)',doLogin:'Sign in',doSignup:'Create account',toSignup:"I'm a new user. Register",toLogin:'Have an account? Sign in',forgot:'Forgot your password?',resetSent:'A password reset link was sent to your email.',
+fbNote:'Google login may not work inside Facebook or Messenger. Use email, or open the link in Chrome.',refCode:'Refer code (optional)',agree:'I will follow the tournament rules',mustAgree:'Tick the rules box.',unameHint:'Lowercase letters, numbers, _ or . (3 to 20 characters)',badUname:'Username is not valid. Use lowercase letters and numbers.',nameTaken:'That username is taken, try another.',badRef:'That refer code was not found.',selfRef:'You cannot use your own code.',
+setupTitle:'Complete your profile',setupSub:'Needed once to join matches and use the wallet.',badPass:'Wrong email or password.',popup:'Could not open Google login. Try email, or open the link in Chrome.',emailUsed:'An account with this email exists. Sign in instead.',weak:'Use a password of at least 6 characters.',needEmail:'Type your email first.',demoAuth:'In demo mode you are signed in as the admin.',
+install:'Install',instTitle:'Install the app on your phone',instBtn:'Install',instReady:'One tap to install. It then opens from your home screen like a real app.',instInApp:'Apps cannot be installed inside Facebook or Messenger. Tap ⋮ and choose "Open in Chrome", or copy the link into Chrome.',instIos:'In Safari, tap Share, then "Add to Home Screen".',instMenu:'In Chrome, tap ⋮, then "Install app" or "Add to Home screen".',
+notices:'Notices',noNotice:'No notices.',themeTitle:'Pick a theme',th:{red:'Red',orange:'Orange',purple:'Purple'},
+today:'Today',tom:'Tomorrow',d:'d ',h:'h ',m:'m',dp:['AM','AM','PM','PM','PM','PM'],
+aDep:'Add money',aWd:'Withdraw',aMatch:'Matches',aMode:'Game modes',aUser:'Players',aNote:'Notices',aSet:'Settings',approve:'Approve',reject:'Reject',paidBtn:'Money sent',rejRefund:'Reject & return',noPend:'No pending requests.',recent:'Recent',dupTrx:'⚠ This TrxID came before, check carefully',approvedOk:'Approved and added to the balance',checkBkash:'Before approving, match the TrxID and amount in your bKash/Nagad app.',
+newM:'New match',editM:'Edit match',edit:'Edit',del:'Delete',delSure:'Tap again to delete',mTitle:'Match title',mMode:'Game mode',noModeOpt:'No mode',mTime:'Date and time',status:'Status',players:'Players',results:'Results',
+remove:'Remove & refund',removeSure:'Tap again',cancelAll:'Refund all & cancel',cancelSure:'Tap again to refund everyone',cancelled:'Match cancelled, everyone refunded',delBlocked:'A match with players cannot be deleted. Refund everyone first.',refunded:'Refunded',
+sendRoom:'Send room',roomSent:'Joined players can now see the room ID.',roomNote:'Only joined players see the room ID and password in their app.',copyWa:'Copy for WhatsApp',
+resHint:'Enter position and kills. The prize is worked out for you; you can change it.',saveRes:'Save results',payPrizes:'Pay prizes to wallets',payDone:'Prizes paid ✓',paySure:'Tap again to pay everyone',resSaved:'Results saved',paidOk:'Prizes added to wallets',dupPos:'Two players have the same position.',noTeams:'No one has joined this match yet.',saveFirst:'Save the results first.',
+modeNew:'New mode',modeTitle:'Mode name',teamSize:'Team size',image:'Picture',pickImg:'Pick a picture',order:'Order (smaller shows first)',active:'Active',imgBig:'Could not read that picture, try another.',imgTip:'Wide or square pictures fit best.',
+search:'Search: username, email or number',adjust:'Adjust balance',field:'Which balance',delta:'Amount (+ adds, − takes away)',note:'Reason',apply:'Apply',negBal:'Balance cannot go below zero.',userCount:n=>`${n} players`,refresh:'Refresh',
+noticeNew:'New notice',publish:'Publish',appName:'App name',bkash:'bKash number',nagad:'Nagad number',rocket:'Rocket number',wa:'Admin WhatsApp number',minDep:'Minimum add money (৳)',minWd:'Minimum withdraw (৳)',refBonus:'Referrer bonus (৳)',newBonus:'New player bonus (৳)',rulesTxt:'Tournament rules',ptsT:'Position points (from 1st, comma separated)',killPt:'Points per kill',notAdmin:'This page is for the admin only.',noUser:'Player not found.',alreadyDone:'This was already done.'}
+};
+
+/* ===== Firebase settings ===== */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAL80Iv6nIk7ITky8OtWAo635Iaa3NZA-Q",
   authDomain: "arafat-84400.firebaseapp.com",
@@ -243,120 +427,200 @@ const FIREBASE_CONFIG = {
   appId: "1:730334731686:web:804f5b7d05add515604367"
 };
 const ADMIN_EMAILS = ['tokit1263@gmail.com'];
-/* ========================================================== */
+/* ============================= */
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2';
 const DEMO = !FIREBASE_CONFIG;
-const MODES = {solo:{n:1,s:48},duo:{n:2,s:24},squad:{n:4,s:12},cs:{n:4,s:2}};
+const TEAM_OF = {solo:1,duo:2,squad:4,cs:4};
 const DEF_PTS = [12,9,8,7,6,5,4,3,2,1,0,0];
-const MAPS = ['Bermuda','Purgatory','Kalahari','Alpine','NeXTerra'];
+const MAPS = ['Bermuda','Purgatory','Kalahari','Alpine','NeXTerra','Solara'];
+const THEMES = {red:'#ef2b3c',orange:'#ff5a1f',purple:'#7b61ff'};
 
-const L = {
-bn:{appDefault:'ফ্রি ফায়ার টুর্নামেন্ট',install:'ইনস্টল',demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে। Firebase যুক্ত করলে আসল অ্যাপ চালু হবে।',
-tM:'ম্যাচ',tMy:'আমার ম্যাচ',tR:'রেজাল্ট',tA:'অ্যাডমিন',hM:'ম্যাচ লবি',hMy:'আমার ম্যাচ',hR:'রেজাল্ট ও পয়েন্ট',hA:'অ্যাডমিন প্যানেল',
-login:'লগইন',logout:'লগআউট',next:'পরের ম্যাচ',startsIn:'শুরু হতে বাকি',started:'শুরু হয়ে গেছে',pool:'মোট পুরস্কার',
-filled:(a,b)=>`${a} / ${b} স্লট পূর্ণ`,fee:'এন্ট্রি ফি',free:'ফ্রি',perKill:'প্রতি কিল',map:'ম্যাপ',slots:'স্লট',details:'বিস্তারিত',
-join:'রেজিস্টার করুন',full:'সব স্লট পূর্ণ',upcoming:'আসছে যেসব ম্যাচ',noMatch:'এখনো কোনো ম্যাচ নেই। নতুন ম্যাচ এলে এখানে দেখাবে।',
-st:{open:'রেজিস্ট্রেশন চলছে',closed:'রেজিস্ট্রেশন বন্ধ',live:'খেলা চলছে',done:'শেষ'},
-rs:{pending:'যাচাই হচ্ছে',approved:'কনফার্মড',rejected:'বাতিল'},
-mode:{solo:'সলো',duo:'ডুও',squad:'স্কোয়াড',cs:'ক্ল্যাশ স্কোয়াড'},
-place:['১ম','২য়','৩য়'],rules:'নিয়মকানুন',joined:'কনফার্মড টিম',joinedSolo:'কনফার্মড প্লেয়ার',none:'এখনো কেউ কনফার্মড হয়নি।',
-team:'টিমের নাম',pl:i=>`প্লেয়ার ${i}`,ign:'গেমের নাম (IGN)',ffid:'ফ্রি ফায়ার UID',phone:'আপনার WhatsApp নম্বর',
-payHow:(f,m)=>`নিচের ${m} নম্বরে ${f} "সেন্ড মানি" করুন, তারপর বাকি ঘরগুলো পূরণ করুন।`,bkashL:'বিকাশ',nagadL:'নগদ',
-sender:'যে নম্বর থেকে পাঠিয়েছেন',trx:'ট্রানজেকশন আইডি (TrxID)',submit:'রেজিস্ট্রেশন জমা দিন',
-noPay:'অ্যাডমিন এখনো পেমেন্ট নম্বর দেননি, তাই এখন রেজিস্টার করা যাবে না।',needLogin:'রেজিস্টার করতে আগে লগইন করুন।',
-regSent:'রেজিস্ট্রেশন জমা হয়েছে। পেমেন্ট মিললে কনফার্ম হবে।',cancelReg:'রেজিস্ট্রেশন বাতিল করুন',cancelled:'রেজিস্ট্রেশন বাতিল হয়েছে',
-roomWait:'ম্যাচের আগে রুম আইডি আর পাসওয়ার্ড এখানে আসবে।',roomId:'রুম আইডি',pass:'পাসওয়ার্ড',copy:'কপি',copied:'কপি হয়েছে',
-myEmpty:'আপনি এখনো কোনো ম্যাচে রেজিস্টার করেননি।',myLogin:'আপনার রেজিস্ট্রেশন আর রুম আইডি দেখতে লগইন করুন।',slot:'স্লট',
-rejMsg:'পেমেন্ট মেলেনি বা তথ্য ভুল ছিল। দরকার হলে অ্যাডমিনের সাথে যোগাযোগ করুন।',pendMsg:'অ্যাডমিন পেমেন্ট মিলিয়ে কনফার্ম করবেন। কনফার্ম হলে রুম আইডি এখানে পাবেন।',
-lb:'পয়েন্ট টেবিল',lbSub:'সব শেষ হওয়া ম্যাচ মিলিয়ে',cols:['#','টিম','ম্যাচ','বুইয়াহ','কিল','পয়েন্ট'],
-pos:'পজিশন',kills:'কিল',pts:'পয়েন্ট',prize:'পুরস্কার',noRes:'এখনো কোনো রেজাল্ট নেই। ম্যাচ শেষ হলে এখানে আসবে।',finished:'শেষ হওয়া ম্যাচ',winner:'বিজয়ী',
-google:'Google দিয়ে লগইন',orEmail:'অথবা ইমেইল দিয়ে',email:'ইমেইল',password:'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',doLogin:'লগইন করুন',doSignup:'অ্যাকাউন্ট খুলুন',
-toSignup:'নতুন? অ্যাকাউন্ট খুলুন',toLogin:'অ্যাকাউন্ট আছে? লগইন করুন',forgot:'পাসওয়ার্ড ভুলে গেছেন?',resetSent:'পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।',
-fbNote:'Facebook বা Messenger-এর ভেতর থেকে খুললে Google লগইন কাজ নাও করতে পারে। তখন ইমেইল দিয়ে লগইন করুন বা Chrome-এ খুলুন।',
-demoAuth:'ডেমো মোডে আপনি অ্যাডমিন হিসেবে লগইন করা আছেন। আসল অ্যাপে এখানে Google আর ইমেইল দিয়ে লগইন থাকবে।',
-acc:'আপনার অ্যাকাউন্ট',aM:'ম্যাচ',aS:'সেটিংস',newM:'নতুন ম্যাচ',editM:'ম্যাচ এডিট',edit:'এডিট',del:'ডিলিট',delSure:'আবার চাপলে ডিলিট হবে',save:'সেভ করুন',saved:'সেভ হয়েছে',
-mTitle:'ম্যাচের নাম',mMode:'মোড',mTime:'তারিখ ও সময়',status:'স্ট্যাটাস',back:'সব ম্যাচ',
-regs:'রেজিস্ট্রেশন',room:'রুম',results:'রেজাল্ট',approve:'কনফার্ম',reject:'বাতিল',remove:'মুছে দিন',noRegs:'এখনো কোনো রেজিস্ট্রেশন নেই।',
-sendRoom:'রুম পাঠান',roomSent:'কনফার্মড প্লেয়াররা এখন রুম আইডি দেখতে পাবে।',roomNote:'শুধু কনফার্মড প্লেয়াররা নিজের অ্যাপে রুম আইডি আর পাসওয়ার্ড দেখবে।',copyWa:'WhatsApp-এর জন্য কপি',
-resHint:'প্রতিটি টিমের পজিশন আর কিল লিখুন। পয়েন্ট নিজে থেকে হিসাব হবে।',pubRes:'রেজাল্ট প্রকাশ করুন',resDone:'রেজাল্ট প্রকাশ হয়েছে',dupPos:'একই পজিশন দুই টিমকে দেওয়া হয়েছে।',noTeams:'আগে রেজিস্ট্রেশন থেকে টিম কনফার্ম করুন।',
-appName:'অ্যাপের নাম',bkash:'বিকাশ নম্বর',nagad:'নগদ নম্বর',wa:'অ্যাডমিনের WhatsApp নম্বর',rulesTxt:'টুর্নামেন্টের নিয়ম',ptsT:'পজিশন পয়েন্ট (১ম থেকে, কমা দিয়ে)',killPt:'প্রতি কিলে পয়েন্ট',
-notAdmin:'এই পাতা শুধু অ্যাডমিনের জন্য।',err:'কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।',denied:'এই কাজের অনুমতি নেই।',slow:'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।',
-req:'সব ঘর পূরণ করুন।',badUid:'ফ্রি ফায়ার UID শুধু সংখ্যা, ৮ থেকে ১২ অঙ্ক।',badPhone:'১১ অঙ্কের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।',badTrx:'সঠিক TrxID দিন।',
-contact:'অ্যাডমিনকে WhatsApp করুন',today:'আজ',tom:'আগামীকাল',d:'দিন ',h:'ঘ ',m:'মি',left:'বাকি',loading:'লোড হচ্ছে…',
-dp:['ভোর','সকাল','দুপুর','বিকাল','সন্ধ্যা','রাত'],sample:'নমুনা তথ্য',full2:'এই ম্যাচের সব স্লট ভরে গেছে।',
-badPass:'ইমেইল বা পাসওয়ার্ড ভুল।',popup:'Google লগইন খোলা যায়নি। ইমেইল দিয়ে চেষ্টা করুন বা Chrome-এ খুলুন।',emailUsed:'এই ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন।',weak:'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।',needEmail:'আগে ইমেইল লিখুন।'},
-en:{appDefault:'Free Fire Tournament',install:'Install',demo:'Demo mode: showing sample data. Connect Firebase to make the app live.',
-tM:'Matches',tMy:'My matches',tR:'Results',tA:'Admin',hM:'Match lobby',hMy:'My matches',hR:'Results & points',hA:'Admin panel',
-login:'Log in',logout:'Log out',next:'Next match',startsIn:'Starts in',started:'Started',pool:'Prize pool',
-filled:(a,b)=>`${a} of ${b} slots filled`,fee:'Entry fee',free:'Free',perKill:'Per kill',map:'Map',slots:'Slots',details:'Details',
-join:'Register',full:'Slots full',upcoming:'Upcoming matches',noMatch:'No matches yet. New matches will show up here.',
-st:{open:'Registration open',closed:'Registration closed',live:'Live',done:'Finished'},
-rs:{pending:'Checking payment',approved:'Confirmed',rejected:'Rejected'},
-mode:{solo:'Solo',duo:'Duo',squad:'Squad',cs:'Clash Squad'},
-place:['1st','2nd','3rd'],rules:'Rules',joined:'Confirmed teams',joinedSolo:'Confirmed players',none:'No one is confirmed yet.',
-team:'Team name',pl:i=>`Player ${i}`,ign:'In-game name (IGN)',ffid:'Free Fire UID',phone:'Your WhatsApp number',
-payHow:(f,m)=>`Send Money ${f} to the ${m} number below, then fill in the rest.`,bkashL:'bKash',nagadL:'Nagad',
-sender:'Number you sent from',trx:'Transaction ID (TrxID)',submit:'Submit registration',
-noPay:'The admin has not added a payment number yet, so registration is not possible right now.',needLogin:'Log in first to register.',
-regSent:'Registration sent. It will be confirmed once the payment is checked.',cancelReg:'Cancel registration',cancelled:'Registration cancelled',
-roomWait:'The room ID and password will appear here before the match.',roomId:'Room ID',pass:'Password',copy:'Copy',copied:'Copied',
-myEmpty:'You have not registered for any match yet.',myLogin:'Log in to see your registrations and room IDs.',slot:'Slot',
-rejMsg:'The payment did not match or the details were wrong. Contact the admin if needed.',pendMsg:'The admin will check your payment and confirm. Your room ID will appear here after that.',
-lb:'Points table',lbSub:'Across all finished matches',cols:['#','Team','M','Booyah','Kills','Pts'],
-pos:'Pos',kills:'Kills',pts:'Pts',prize:'Prize',noRes:'No results yet. They will appear here when matches finish.',finished:'Finished matches',winner:'Winner',
-google:'Continue with Google',orEmail:'or with email',email:'Email',password:'Password (at least 6 characters)',doLogin:'Log in',doSignup:'Create account',
-toSignup:'New here? Create an account',toLogin:'Have an account? Log in',forgot:'Forgot password?',resetSent:'A password reset link was sent to your email.',
-fbNote:'Google login may not work inside Facebook or Messenger. Use email instead, or open the link in Chrome.',
-demoAuth:'In demo mode you are logged in as the admin. The live app has Google and email login here.',
-acc:'Your account',aM:'Matches',aS:'Settings',newM:'New match',editM:'Edit match',edit:'Edit',del:'Delete',delSure:'Tap again to delete',save:'Save',saved:'Saved',
-mTitle:'Match title',mMode:'Mode',mTime:'Date and time',status:'Status',back:'All matches',
-regs:'Registrations',room:'Room',results:'Results',approve:'Approve',reject:'Reject',remove:'Remove',noRegs:'No registrations yet.',
-sendRoom:'Send room',roomSent:'Confirmed players can now see the room ID.',roomNote:'Only confirmed players see the room ID and password in their app.',copyWa:'Copy for WhatsApp',
-resHint:'Enter each team\'s position and kills. Points are worked out for you.',pubRes:'Publish results',resDone:'Results published',dupPos:'Two teams have the same position.',noTeams:'Approve teams under Registrations first.',
-appName:'App name',bkash:'bKash number',nagad:'Nagad number',wa:'Admin WhatsApp number',rulesTxt:'Tournament rules',ptsT:'Position points (from 1st, comma separated)',killPt:'Points per kill',
-notAdmin:'This page is for the admin only.',err:'Something went wrong, please try again.',denied:'You do not have permission for this.',slow:'Cannot reach the server. Check your internet connection.',
-req:'Please fill in every field.',badUid:'Free Fire UID must be 8 to 12 digits.',badPhone:'Enter an 11-digit mobile number starting with 01.',badTrx:'Enter a valid TrxID.',
-contact:'WhatsApp the admin',today:'Today',tom:'Tomorrow',d:'d ',h:'h ',m:'m',left:'left',loading:'Loading…',
-dp:['AM','AM','PM','PM','PM','PM'],sample:'Sample data',full2:'All slots for this match are taken.',
-badPass:'Wrong email or password.',popup:'Could not open Google login. Try email, or open the link in Chrome.',emailUsed:'An account with this email already exists. Log in instead.',weak:'Use a password of at least 6 characters.',needEmail:'Type your email first.'}
-};
-
-const ICON = {
-target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>',
-ticket:'<svg viewBox="0 0 24 24"><path d="M3 6.5h18v3.2a2.3 2.3 0 0 0 0 4.6v3.2H3v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M14.5 7v10" stroke-dasharray="1.5 2.2"/></svg>',
+const I = {
+play:'<svg viewBox="0 0 24 24"><path d="M7 8.5h10a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 .9L14.6 16H9.4l-1.5 1.9a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 7 8.5z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.6" r=".9" fill="currentColor"/><circle cx="17.3" cy="13.4" r=".9" fill="currentColor"/></svg>',
+trophy:'<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4l.5 3.5h-5z"/></svg>',
 podium:'<svg viewBox="0 0 24 24"><path d="M2.5 20.5h19M4 20.5v-6h5v6M9.5 20.5V8.5h5v12M15 20.5v-8.5h5v8.5"/><path d="M12 3.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg>',
-shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>',
-x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>',
+wallet:'<svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M20.5 11.5H17a2 2 0 0 0 0 4h3.5"/><circle cx="17.2" cy="13.5" r=".8" fill="currentColor"/></svg>',
+bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
+palette:'<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-.9 1.4-1.9-.5-1.2.3-2.6 1.6-2.6H17a3.5 3.5 0 0 0 3.5-3.5c0-5-3.8-9-8.5-9z"/><circle cx="7.8" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.6" r="1.2" fill="currentColor"/><circle cx="15" cy="8" r="1.2" fill="currentColor"/></svg>',
+plus:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>',
+down:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v8M8.5 12.5 12 16l3.5-3.5"/></svg>',
+clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+gift:'<svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1.5-3.5-5.5-4-5.5-1.5 0 1.3 1.6 1.5 5.5 1.5zM12 8.5c1.5-3.5 5.5-4 5.5-1.5 0 1.3-1.6 1.5-5.5 1.5z"/></svg>',
+doc:'<svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M8.5 12.5h7M8.5 16h7"/></svg>',
+chev:'<svg class="chev" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></svg>',
+backA:'<svg viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 5.5 4 12l6.5 6.5"/></svg>',
 copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5.5A1.5 1.5 0 0 1 6.5 4H15"/></svg>',
-user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg>'
+x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>',
+phone:'<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><circle cx="12" cy="15" r="2.2"/><path d="M8.5 19.5c.6-1.5 1.9-2.3 3.5-2.3s2.9.8 3.5 2.3"/></svg>',
+help:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.3"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>',
+chat:'<svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>',
+globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></svg>',
+out:'<svg viewBox="0 0 24 24"><path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14M10 12h10.5M17 8.5l3.5 3.5-3.5 3.5"/></svg>',
+layers:'<svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M3.5 12 12 16.5 20.5 12M3.5 16 12 20.5 20.5 16"/></svg>',
+in:'<svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg>',
+outA:'<svg viewBox="0 0 24 24"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>',
+img:'<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17.5l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>',
+mega:'<svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5V5.5L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
 };
-
-/* ---------- state ---------- */
-const st = {lang:'bn',tab:'matches',user:null,admin:false,cfg:{},matches:[],ready:false,slow:false,my:{},room:{},teams:{},regs:{},
-  sheet:null,f:{},err:'',busy:false,authMode:'login',amid:null,asub:'regs',atab:'m',open:{},confirm:null};
-try{ const l=localStorage.getItem('fft_lang'); if(l==='en'||l==='bn') st.lang=l }catch(e){}
-const TABS=['matches','my','results','admin'];
-const fromHash=()=>{const h=location.hash.slice(1); if(TABS.includes(h)) st.tab=h};
-fromHash();
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
-const t=k=>{const v=L[st.lang][k]; return v===undefined?L.bn[k]:v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bnd=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const N=x=>{const s=Number(x||0).toLocaleString('en-IN'); return st.lang==='bn'?bnd(s):s};
-const tk=x=>'৳'+N(x);
-const byId=id=>st.matches.find(m=>m.id===id);
-const fv=(id,def='')=>st.f[id]!==undefined?st.f[id]:def;
-const sum=a=>(a||[]).reduce((x,y)=>x+(+y||0),0);
-const prizePool=m=>sum(m.prizes);
-const won=(m,r)=>((m.prizes||[])[r.pos-1]||0)+(r.kills||0)*(m.perKill||0);
-const ptsTable=()=>Array.isArray(st.cfg.points)&&st.cfg.points.length?st.cfg.points:DEF_PTS;
-const killPt=()=>st.cfg.killPt===undefined||st.cfg.killPt===''?1:+st.cfg.killPt;
-const calcPts=(pos,k)=>pos>0?(ptsTable()[pos-1]||0)+(k||0)*killPt():0;
 const digits=s=>String(s||'').replace(/\D/g,'');
 const normPhone=s=>{let d=digits(s); if(d.startsWith('88')) d=d.slice(2); return d};
+const okPhone=s=>/^01\d{9}$/.test(s);
+const sum=a=>(a||[]).reduce((x,y)=>x+(+y||0),0);
+const teamOf=m=>+m.team||TEAM_OF[m.mode]||1;
+const bad=msg=>{throw {val:msg}};
+const toInt=v=>{const n=parseInt(digits(v),10); return isNaN(n)?0:n};
+const intSigned=v=>{const s=String(v||'').trim().replace(/[−–]/g,'-'); const n=parseInt(s.replace(/[^\d-]/g,''),10); return isNaN(n)?0:n};
+const toLocal=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+const nextNine=()=>{const d=new Date(); d.setHours(21,0,0,0); if(d<Date.now()) d.setDate(d.getDate()+1); return d.getTime()};
+const waUrl=n=>{let d=digits(n); if(d.startsWith('01')) d='88'+d; return d.length>=12?'https://wa.me/'+d:''};
+const UA=navigator.userAgent||'';
+const IN_APP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|musical_ly|TikTok|Bytedance|Snapchat|Telegram/i.test(UA);
+const IOS=/iPhone|iPad|iPod/i.test(UA);
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* compress a picked image to a small JPEG data URL */
+function shrinkImage(file,maxW=720){return new Promise((res,rej)=>{
+  const fr=new FileReader(); fr.onerror=()=>rej(new Error('read'));
+  fr.onload=()=>{const im=new Image(); im.onerror=()=>rej(new Error('img'));
+    im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight; if(!w||!h) return rej(new Error('size'));
+      const sc=Math.min(1,maxW/w); w=Math.round(w*sc); h=Math.round(h*sc);
+      const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h);
+      let q=.78,u=c.toDataURL('image/jpeg',q); while(u.length>180000&&q>.4){q-=.1; u=c.toDataURL('image/jpeg',q)}
+      res(u)}; im.src=fr.result};
+  fr.readAsDataURL(file)})}
+
+/* ---------- data layer ---------- */
+async function liveApi(cfg){
+  const [A,U,F]=await Promise.all([import(FB+'/firebase-app.js'),import(FB+'/firebase-auth.js'),import(FB+'/firebase-firestore.js')]);
+  const app=A.initializeApp(cfg),auth=U.getAuth(app),fs=F.getFirestore(app),d=p=>F.doc(fs,p);
+  const one=s=>s.exists()?{id:s.id,...s.data()}:null;
+  const q=(p,o={})=>{const parts=[]; for(const w of (o.where||[])) parts.push(F.where(w[0],w[1],w[2]));
+    if(o.order) parts.push(F.orderBy(o.order[0],o.order[1]||'asc')); if(o.limit) parts.push(F.limit(o.limit));
+    const c=F.collection(fs,p); return parts.length?F.query(c,...parts):c};
+  const many=s=>s.docs.map(x=>({id:x.id,...x.data()}));
+  return {
+    onAuth:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email||'',verified:!!u.emailVerified}:null)),
+    google:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),
+    login:(e,p)=>U.signInWithEmailAndPassword(auth,e,p),
+    signup:(e,p)=>U.createUserWithEmailAndPassword(auth,e,p),
+    reset:e=>U.sendPasswordResetEmail(auth,e),
+    logout:()=>U.signOut(auth),
+    watchDoc:(p,cb,err)=>F.onSnapshot(d(p),s=>cb(one(s)),err),
+    watchCol:(p,o,cb,err)=>F.onSnapshot(q(p,o),s=>cb(many(s)),err),
+    getDoc:async p=>one(await F.getDoc(d(p))),
+    getCol:async(p,o)=>many(await F.getDocs(q(p,o||{}))),
+    set:(p,x)=>F.setDoc(d(p),x),
+    merge:(p,x)=>F.setDoc(d(p),x,{merge:true}),
+    del:p=>F.deleteDoc(d(p)),
+    newId:col=>F.doc(F.collection(fs,col)).id,
+    tx:fn=>F.runTransaction(fs,async tr=>{const T={
+      get:async p=>one(await tr.get(d(p))),
+      set:(p,x)=>{tr.set(d(p),x)}, merge:(p,x)=>{tr.set(d(p),x,{merge:true})},
+      update:(p,x)=>{tr.update(d(p),x)}, del:p=>{tr.delete(d(p))}}; return fn(T)})
+  }}
+
+function demoApi(){
+  const S=new Map(),Ls=new Set(),seg=p=>p.split('/'),cl=x=>JSON.parse(JSON.stringify(x));
+  seedDemo(S);
+  const notify=()=>queueMicrotask(()=>Ls.forEach(l=>l()));
+  const put=(p,d,merge)=>S.set(p,merge?{...(S.get(p)||{}),...cl(d)}:cl(d));
+  const wait=()=>new Promise(r=>setTimeout(r,200));
+  const cmp=(a,op,b)=>op==='=='?a===b:op==='!='?a!==b:op==='<'?a<b:op==='<='?a<=b:op==='>'?a>b:op==='>='?a>=b:op==='in'?b.includes(a):false;
+  const list=(p,o={})=>{const n=seg(p).length+1; let a=[...S].filter(([k])=>k.startsWith(p+'/')&&seg(k).length===n).map(([k,v])=>({id:seg(k).pop(),...cl(v)}));
+    for(const w of (o.where||[])) a=a.filter(x=>cmp(x[w[0]],w[1],w[2]));
+    if(o.order){const [f,dir]=o.order; a.sort((x,y)=>((x[f]>y[f])-(x[f]<y[f]))*(dir==='desc'?-1:1))}
+    if(o.limit) a=a.slice(0,o.limit); return a};
+  const one=p=>{const v=S.get(p); return v?{id:seg(p).pop(),...cl(v)}:null};
+  let n=0;
+  return {
+    onAuth:cb=>{cb({uid:'demo-admin',email:'admin@demo.app',verified:true}); return ()=>{}},
+    google:async()=>{},login:async()=>{},signup:async()=>{},reset:async()=>{},logout:async()=>{},
+    watchDoc:(p,cb)=>{const l=()=>cb(one(p)); Ls.add(l); l(); return ()=>Ls.delete(l)},
+    watchCol:(p,o,cb)=>{const l=()=>cb(list(p,o)); Ls.add(l); l(); return ()=>Ls.delete(l)},
+    getDoc:async p=>{await wait(); return one(p)},
+    getCol:async(p,o)=>{await wait(); return list(p,o)},
+    set:async(p,x)=>{await wait(); put(p,x); notify()},
+    merge:async(p,x)=>{await wait(); put(p,x,true); notify()},
+    del:async p=>{await wait(); S.delete(p); notify()},
+    newId:()=>'id'+Date.now().toString(36)+(n++),
+    tx:async fn=>{await wait(); const ops=[];
+      const T={get:async p=>one(p),set:(p,x)=>ops.push(()=>put(p,x)),merge:(p,x)=>ops.push(()=>put(p,x,true)),
+        update:(p,x)=>ops.push(()=>{if(!S.has(p)) throw {code:'not-found'}; put(p,x,true)}),del:p=>ops.push(()=>S.delete(p))};
+      const r=await fn(T); ops.forEach(f=>f()); notify(); return r}
+  }}
+
+function seedDemo(S){
+  let sd=20261203; const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  const now=Date.now(),H=3600e3,at=(off,h,mi)=>{const d=new Date(); d.setDate(d.getDate()+off); d.setHours(h,mi,0,0); return d.getTime()};
+  const soon=Math.ceil((now+100*60e3)/3e5)*3e5;
+  const art=(a,b,txt)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 258"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="258" fill="url(#g)"/><g fill="#fff" opacity=".12">${Array.from({length:9},(_,i)=>`<rect x="${i*36-20}" y="-20" width="14" height="320" transform="rotate(24 150 129)"/>`).join('')}</g><text x="150" y="150" font-family="Arial Black,Arial" font-weight="900" font-size="46" fill="#fff" text-anchor="middle" font-style="italic">${txt}</text></svg>`);
+  S.set('config/app',{name:'RXV TOUR',bkash:'017XX-XXXXXX',nagad:'018XX-XXXXXX',rocket:'',whatsapp:'017XX-XXXXXX',minDeposit:20,minWithdraw:50,points:DEF_PTS,killPt:1,
+    rules:'• ম্যাচ শুরুর ১০ মিনিট আগে রুম আইডি দেওয়া হবে।\n• হ্যাক, প্যানেল বা টিমিং ধরা পড়লে সাথে সাথে বাতিল, টাকা ফেরত হবে না।\n• জয়েন করার সময় দেওয়া গেমের নাম আর রুমের নাম মিলতে হবে।'});
+  const modes=[['brsolo','BR SOLO',1,'#1e5bff','#0a1440','BR SOLO'],['brduo','BR DUO',2,'#00a6c8','#06223a','BR DUO'],['brsquad','BR SQUAD',4,'#ef2b3c','#2a0710','SQUAD'],['lw','LONE WOLF',1,'#7b61ff','#140b3a','LONE WOLF'],['cs','CLASH SQUAD',4,'#ff7a1a','#2a1004','CS 4v4']];
+  modes.forEach(([id,t,team,a,b,txt],i)=>S.set('modes/'+id,{title:t,team,order:i+1,active:true,img:art(a,b,txt)}));
+  const NM=['Rakib','Sakib','Shadow','Nafis','Tanvir','Arafat','Mahin','Rifat','Siam','Joy','Rafi','Ayon','Fahim','Sabbir','Tamim','Imran','Hridoy','Shuvo','Riyad','Nayeem'];
+  const SUF=['FF','07','BD','OP','X','99','YT','Pro'];
+  const ign=i=>NM[i%NM.length]+SUF[(i*3+Math.floor(i/NM.length))%SUF.length];
+  const users={};
+  const mkUser=(uid,uname,dep,win,extra={})=>{users[uid]={username:uname,email:uname+'@mail.com',phone:'01XXX-XXXXXX',ffName:ign(uname.length*3),ffUid:String(1000000000+Math.floor(rnd()*8e9)),deposit:dep,winning:win,joined:0,earned:0,wins:0,createdAt:now-30*24*H,...extra}; S.set('usernames/'+uname,{uid})};
+  mkUser('demo-admin','rxvadmin',150,320,{ffName:'RXV•Arafat',ffUid:'2345678901',joined:4,earned:520,wins:1,createdAt:now-60*24*H});
+  for(let i=0;i<40;i++) mkUser('p'+i,'player'+i,Math.floor(rnd()*200),Math.floor(rnd()*150));
+  const tmNames=['Team Agun','Dhaka Raiders','Sylhet Snipers','Booyah Bros','Night Wolves','Royal Bengal','Ctg Kings','Red Cobra','Silent Killers','Padma Strikers','Khulna Tigers','Storm Squad'];
+  const add=(id,m,n,extra={})=>{const team=m.team; let slot=0; const rows=[];
+    for(let i=0;i<n;i++){const uid=i===0&&extra.me?'demo-admin':'p'+i; slot++;
+      const name=team===1?(uid==='demo-admin'?'RXV•Arafat':ign(i+id.length)):(uid==='demo-admin'?'RXV Esports':tmNames[i%tmNames.length]);
+      const mem=Array.from({length:team},(_,j)=>({ign:j===0&&team===1?name:ign(i*team+j+3),ffid:String(1000000000+Math.floor(rnd()*8e9))}));
+      S.set(`matches/${id}/teams/${uid}`,{team:name,members:mem.map(x=>x.ign),slot});
+      S.set(`matches/${id}/regs/${uid}`,{uid,mid:id,team:name,members:mem,slot,fee:m.fee,at:m.time-20*H+i*6e5});
+      users[uid].joined++; rows.push({uid,team:name})}
+    if(extra.results){const order=rows.slice().sort(()=>rnd()-.5); m.results=order.map((e,i)=>{const pos=i+1,k=Math.max(0,Math.round((Math.min(12,n)+1-pos)*.6+rnd()*4-1)),pz=((m.prizes||[])[i]||0)+k*(m.perKill||0); return {uid:e.uid,team:e.team,pos,kills:k,pts:(DEF_PTS[i]||0)+k,prize:pz}}); m.paid=true;
+      for(const r of m.results){const u=users[r.uid]; u.earned+=r.prize; if(r.pos===1) u.wins++}}
+    S.set('matches/'+id,{...m,filled:slot})};
+  add('m1',{modeId:'brsquad',title:'সন্ধ্যার স্কোয়াড কাপ',team:4,map:'Bermuda',time:soon,fee:100,prizes:[800,400,200],perKill:10,slots:12,status:'open'},9,{me:true});
+  S.set('matches/m1/private/room',{roomId:'4829173',pass:'boo42',at:now});
+  add('m2',{modeId:'brsolo',title:'সলো রাশ',team:1,map:'Purgatory',time:at(1,20,30),fee:20,prizes:[300,150,80],perKill:5,slots:48,status:'open'},31);
+  add('m3',{modeId:'brduo',title:'ডুও নাইট',team:2,map:'Kalahari',time:at(1,22,0),fee:50,prizes:[500,250,120],perKill:5,slots:24,status:'open'},24);
+  add('m4',{modeId:'cs',title:'ক্ল্যাশ স্কোয়াড শোডাউন',team:4,map:'Bermuda',time:at(2,21,0),fee:200,prizes:[1500,0,0],perKill:0,slots:2,status:'open'},1);
+  add('m5',{modeId:'lw',title:'লোন উলফ ১ বনাম ১',team:1,map:'Bermuda',time:at(0,23,0)+H,fee:10,prizes:[18,0,0],perKill:0,slots:2,status:'open'},0);
+  add('m6',{modeId:'brsquad',title:'উইকেন্ড স্কোয়াড ওয়ার',team:4,map:'Bermuda',time:at(-1,21,0),fee:100,prizes:[800,400,200],perKill:10,slots:12,status:'done'},12,{results:1,me:true});
+  add('m7',{modeId:'brsolo',title:'মর্নিং সলো',team:1,map:'Alpine',time:at(-2,11,0),fee:20,prizes:[300,150,80],perKill:5,slots:48,status:'done'},20,{results:1});
+  for(const [uid,u] of Object.entries(users)) S.set('users/'+uid,u);
+  const lg=(uid,type,amount,note,ago)=>S.set(`users/${uid}/ledger/l${ago}`,{type,amount,note,at:now-ago*H});
+  lg('demo-admin','deposit',300,'bKash',70); lg('demo-admin','join',-100,'উইকেন্ড স্কোয়াড ওয়ার',50); lg('demo-admin','prize',520,'উইকেন্ড স্কোয়াড ওয়ার',24); lg('demo-admin','withdraw',-200,'bKash',20); lg('demo-admin','join',-100,'সন্ধ্যার স্কোয়াড কাপ',3);
+  S.set('deposits/d1',{uid:'p4',uname:'player4',amount:200,method:'bKash',sender:'01711000004',trx:'9K7MZ2QX1A',status:'pending',at:now-40*60e3});
+  S.set('deposits/d2',{uid:'p7',uname:'player7',amount:100,method:'Nagad',sender:'01811000007',trx:'7HN3XQ9P2C',status:'pending',at:now-25*60e3});
+  S.set('deposits/d3',{uid:'p3',uname:'player3',amount:50,method:'bKash',sender:'01711000003',trx:'9K7MZ2QX1A',status:'pending',at:now-10*60e3});
+  S.set('deposits/d0',{uid:'demo-admin',uname:'rxvadmin',amount:300,method:'bKash',sender:'01711000000',trx:'5AB2CD3EF4',status:'approved',at:now-70*H});
+  S.set('withdraws/w1',{uid:'p9',uname:'player9',amount:120,method:'bKash',number:'01711000009',status:'pending',at:now-3*H});
+  S.set('withdraws/w0',{uid:'demo-admin',uname:'rxvadmin',amount:200,method:'bKash',number:'01711000000',status:'paid',at:now-20*H});
+  S.set('notices/n1',{text:'আজ রাত ৯টায় স্কোয়াড কাপ! ৳৮০০ পুরস্কার। এখনই জয়েন করুন।',at:now-2*H});
+}
+
+/* ---------- state ---------- */
+const st={lang:'bn',th:'red',tab:'play',sub:null,user:null,me:null,meReady:false,admin:false,cfg:{},modes:[],matches:[],notices:[],ready:false,slow:false,
+  my:{},room:{},teams:{},regs:{},ledger:null,myDeps:null,myWds:null,
+  adm:{tab:'dep',deps:null,depsRecent:null,wds:null,wdsRecent:null,mid:null,msub:'players',users:null,q:'',uled:null},
+  sheet:null,f:{},err:'',busy:false,authMode:'login',open:{},confirm:null,mm:'up',pendingProfile:null,setupPre:null};
+{const l=ls.get('fft_lang'); if(l==='bn'||l==='en') st.lang=l; const th=ls.get('fft_th'); if(THEMES[th]) st.th=th}
+
+const t=k=>{const v=L[st.lang][k]; return v===undefined?L.bn[k]:v};
+const N=x=>{const s=Number(x||0).toLocaleString('en-IN'); return st.lang==='bn'?bnd(s):s};
+const tk=x=>'৳'+N(x);
+const mName=k=>(t('mN')||{})[k]||k;
+const byId=id=>st.matches.find(m=>m.id===id);
+const fv=(id,def='')=>st.f[id]!==undefined?st.f[id]:def;
+const bal=()=>st.me?(+st.me.deposit||0)+(+st.me.winning||0):0;
+const upcoming=()=>st.matches.filter(m=>m.status!=='done').sort((a,b)=>a.time-b.time);
+const safeImg=u=>typeof u==='string'&&(u.startsWith('data:image/')||u.startsWith('https://'))?u:'';
 function hm(ms){const d=new Date(ms),h=d.getHours(),mi=String(d.getMinutes()).padStart(2,'0'),c=`${h%12||12}:${mi}`;
   if(st.lang==='bn'){const p=t('dp'); return {clock:bnd(c),p:h<4?p[5]:h<6?p[0]:h<12?p[1]:h<15?p[2]:h<18?p[3]:h<20?p[4]:p[5]}}
   return {clock:c,p:h<12?'AM':'PM'}}
@@ -367,394 +631,575 @@ const when=ms=>{const x=hm(ms); return `${day(ms)}, ${st.lang==='bn'?x.p+' '+x.c
 function cdText(ms){const s=Math.floor((ms-Date.now())/1000); if(s<=0) return '';
   const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),o=[];
   if(d) o.push(N(d)+t('d')); if(d||h) o.push(N(h)+t('h')); o.push(N(m)+t('m')); return o.join('').trim()}
-const toLocal=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
-const nextNine=()=>{const d=new Date(); d.setHours(21,0,0,0); if(d<Date.now()) d.setDate(d.getDate()+1); return d.getTime()};
-const waUrl=n=>{let d=digits(n); if(d.startsWith('01')) d='88'+d; return d.length>=12?'https://wa.me/'+d:''};
 function clearF(prefix){for(const k of Object.keys(st.f)) if(k.startsWith(prefix)) delete st.f[k]}
 let toastT;
-function toast(msg,kind){const el=$('#toast'); el.textContent=msg; el.className='on'+(kind?' '+kind:''); clearTimeout(toastT); toastT=setTimeout(()=>el.className='',2800)}
+function toast(msg,kind){const el=$('#toast'); el.textContent=msg; el.className='on'+(kind?' '+kind:''); clearTimeout(toastT); toastT=setTimeout(()=>el.className='',3000)}
 async function copyText(v){
   try{await navigator.clipboard.writeText(v); toast(t('copied')); return}catch(e){}
-  try{const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(t('copied'))}catch(e){toast(v)}
-}
+  try{const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(t('copied'))}catch(e){toast(v)}}
 function inp(id,label,o={}){const v=fv(id,o.def??'');
-  return `<label class="fld" for="${id}"><span>${label}</span><input id="${id}" name="${id}" data-f type="${o.type||'text'}" value="${esc(v)}"${o.im?` inputmode="${o.im}"`:''}${o.list?` list="${o.list}"`:''}${o.max?` maxlength="${o.max}"`:''} autocomplete="${o.ac||'off'}"></label>`}
+  return `<label class="fld" for="${id}"><span>${label}</span><input id="${id}" name="${id}" data-f type="${o.type||'text'}" value="${esc(v)}"${o.im?` inputmode="${o.im}"`:''}${o.list?` list="${o.list}"`:''}${o.max?` maxlength="${o.max}"`:''}${o.ro?' readonly':''} autocomplete="${o.ac||'off'}">${o.hint?`<span class="hint">${o.hint}</span>`:''}</label>`}
 function area(id,label,def){return `<label class="fld" for="${id}"><span>${label}</span><textarea id="${id}" name="${id}" data-f>${esc(fv(id,def))}</textarea></label>`}
 const statusTag=m=>`<span class="tag ${m.status}">${t('st')[m.status]||''}</span>`;
 const errLine=()=>st.err?`<p class="err" role="alert">${esc(st.err)}</p>`:'';
+const busyA=()=>st.busy?' disabled':'';
 const btnRole=(a,v)=>`role="button" tabindex="0" data-a="${a}" data-v="${esc(v)}"`;
+const empty=(msg,extra='')=>`<div class="empty"><p>${msg}</p>${extra}</div>`;
+const pagehead=(title,back)=>`<div class="pagehead"><a class="back" href="#${back}" aria-label="Back">${I.backA}</a><h1>${esc(title)}</h1></div>`;
+const loadingBox=()=>empty(st.slow?t('slow'):t('loading'));
+const ledgerP=uid=>`users/${uid}/ledger/${api.newId('users/'+uid+'/ledger')}`;
+const HELPK={add:['helpAdd','hAdd'],join:['helpJoin','hJoin'],room:['helpRoom','hRoom'],wd:['helpWd','hWd']};
 
-/* ---------- views ---------- */
-function header(){const k={matches:'hM',my:'hMy',results:'hR',admin:'hA'}[st.tab];
-  return (DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<header class="top${st.tab==='matches'?' ov':''}"><div class="topin"><span class="brand">${esc(st.cfg.name||t('appDefault'))}</span>${installEv?`<button class="chipb" data-a="install">${t('install')}</button>`:''}<button class="chipb" data-a="lang" lang="${st.lang==='bn'?'en':'bn'}">${st.lang==='bn'?'English':'বাংলা'}</button>${st.user?'':`<button class="chipb" data-a="auth">${ICON.user}${t('login')}</button>`}</div><h1>${t(k)}</h1></header>`}
+/* ---------- routing ---------- */
+const ROUTES={play:['play',null],all:['play','all'],my:['my',null],results:['results',null],profile:['profile',null],wallet:['profile','wallet'],add:['profile','add'],withdraw:['profile','withdraw'],history:['profile','history'],edit:['profile','edit'],help:['profile','help'],login:['profile','login'],setup:['profile','setup'],admin:['admin',null]};
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'play';
+  if(h.startsWith('mode-')){st.tab='play'; st.sub='mode:'+h.slice(5); return}
+  const r=ROUTES[h]||ROUTES.play; st.tab=r[0]; st.sub=r[1]}
+function go(h){if(location.hash==='#'+h){route(); onRoute(); render(); scrollTo(0,0)} else location.hash=h}
+route();
 
-function nav(){const items=[['matches','tM',ICON.target],['my','tMy',ICON.ticket],['results','tR',ICON.podium]];
-  if(st.admin) items.push(['admin','tA',ICON.shield]);
-  const rooms=Object.keys(st.room).filter(id=>st.my[id]&&st.my[id].status==='approved'&&byId(id)&&byId(id).status!=='done').length;
-  return `<nav class="nav" aria-label="Tabs"><div>${items.map(([id,k,ic])=>`<button data-a="tab" data-v="${id}"${st.tab===id?' aria-current="page"':''}>${ic}<span>${t(k)}</span>${id==='my'&&rooms?`<span class="dot">${N(rooms)}</span>`:''}</button>`).join('')}</div></nav>`}
+/* ---------- player views ---------- */
+function header(){
+  const name=st.cfg.name||t('appDefault'),unread=st.notices.length&&st.notices[0].at>(+ls.get('fft_seen')||0);
+  const right=st.user&&st.me?`<a class="wchip" href="#wallet">${I.wallet}<span class="num">${tk(bal())}</span></a>`:st.user?'':`<a class="chip acc" href="#login">${t('login')}</a>`;
+  return (DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<header class="top"><div class="topin"><a class="brand" href="#play"><img src="icon-192.png" alt=""><b>${esc(name)}</b></a><button class="ib" data-a="theme" aria-label="${t('theme')}">${I.palette}</button><button class="ib" data-a="notices" aria-label="${t('notices')}">${I.bell}${unread?'<i class="dot"></i>':''}</button>${right}</div></header>`}
 
-function slotGrid(m){const n=Math.max(1,Math.min(+m.slots||1,64)),f=Math.min(+m.filled||0,n),c=n<=4?n:n<=12?6:12;
-  return `<div class="slots" style="--c:${c}" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<f?'on':''}" style="--i:${i}"></i>`).join('')}</div>`}
+function nav(){const it=[['play','tPlay',I.play],['my','tMy',I.trophy],['results','tRes',I.podium],['profile','tProf',I.user]];
+  if(st.admin) it.push(['admin','tAdm',I.shield]);
+  const rooms=Object.keys(st.room).filter(id=>st.my[id]&&byId(id)&&byId(id).status!=='done').length;
+  const pend=st.admin?(st.adm.deps||[]).length+(st.adm.wds||[]).length:0;
+  const badge=n=>`<span class="badge">${N(n)}</span>`;
+  return `<nav class="nav" aria-label="Tabs"><div>${it.map(([id,k,ic])=>`<a href="#${id}"${st.tab===id?' aria-current="page"':''}>${ic}<span>${t(k)}</span>${id==='my'&&rooms?badge(rooms):''}${id==='admin'&&pend?badge(pend):''}</a>`).join('')}</div></nav>`}
 
-function cta(m){const r=st.my[m.id];
-  if(r) return `<span class="tag ${r.status}">${t('rs')[r.status]}</span>`;
-  if(m.status!=='open') return '';
-  if((m.filled||0)>=m.slots) return `<span class="tag">${t('full')}</span>`;
-  return `<button class="btn" data-a="reg" data-v="${esc(m.id)}">${t('join')} · ${m.fee?tk(m.fee):t('free')}</button>`}
+let installEv=null,instHidden=ls.get('fft_inst_hide')==='1';
+function instCard(){
+  if(isStandalone()||instHidden||(DEMO&&!installEv)) return '';
+  let how,btn='';
+  if(installEv){how=t('instReady'); btn=`<button class="btn sm" data-a="install">${t('instBtn')}</button>`}
+  else if(IN_APP){how=t('instInApp'); btn=`<button class="btn ghost sm" data-a="copy" data-v="${esc(location.href.split('#')[0])}">${I.copy}${t('copyLink')}</button>`}
+  else if(IOS) how=t('instIos'); else how=t('instMenu');
+  return `<aside class="inst"><img src="icon-192.png" alt="" width="52" height="52"><div><h3>${t('instTitle')}</h3><p>${how}</p>${btn?`<div class="acts">${btn}</div>`:''}</div><button class="x" data-a="insthide" aria-label="Close">${I.x}</button></aside>`}
 
-function viewMatches(){
-  if(!st.ready) return `<div class="hero"><p class="meta">${st.slow?t('slow'):t('loading')}</p></div>`;
-  const now=Date.now(),up=st.matches.filter(m=>m.status!=='done').sort((a,b)=>a.time-b.time);
-  const nx=up.find(m=>m.time>now-3*3600e3)||up[0];
-  if(!nx) return `<div class="hero"><div><p class="kick">${t('next')}</p><h2>${t('noMatch')}</h2></div></div>`;
-  const cd=cdText(nx.time);
-  return `<article class="hero"><div><p class="kick">${t('next')} · ${t('mode')[nx.mode]}</p><h2>${esc(nx.title)}</h2><p class="meta">${esc(nx.map)} · ${when(nx.time)}</p>
-  <div class="cd">${cd||t('started')}<small>${cd?t('startsIn'):statusTag(nx)}</small></div></div>
-  <div><p class="kick">${t('pool')}</p><div class="pool">${tk(prizePool(nx))}</div>${slotGrid(nx)}<p class="meta">${t('filled')(N(nx.filled||0),N(nx.slots))}</p>
-  <div class="hacts">${cta(nx)}<button class="btn ghost" data-a="open" data-v="${esc(nx.id)}">${t('details')}</button></div></div></article>
-  <section class="sec"><h2>${t('upcoming')}</h2>${up.map(row).join('')}</section>`}
+function modeCard(m){const c=st.matches.filter(x=>x.modeId===m.id&&x.status!=='done').length,img=safeImg(m.img);
+  return `<div class="mcard" ${btnRole('go','mode-'+m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small><i class="live"></i>${t('activeN')(N(c))}</small></div></div>`}
 
-function row(m){const x=hm(m.time),pct=Math.min(100,Math.round((m.filled||0)/(m.slots||1)*100)),r=st.my[m.id];
-  return `<div class="row" ${btnRole('open',m.id)}><div class="when"><b>${x.clock}</b><small>${x.p} · ${day(m.time)}</small></div>
-  <div><h3>${esc(m.title)}</h3><p>${t('mode')[m.mode]} · ${esc(m.map)} · ${t('fee')} ${m.fee?tk(m.fee):t('free')}</p><div class="bar"><i style="width:${pct}%"></i></div><small class="muted">${t('filled')(N(m.filled||0),N(m.slots))}</small></div>
-  <div class="end"><b>${tk(prizePool(m))}</b>${r?`<span class="tag ${r.status}">${t('rs')[r.status]}</span>`:statusTag(m)}</div></div>`}
+function matchCard(m){const r=st.my[m.id],left=Math.max(0,(+m.slots||0)-(+m.filled||0)),pct=Math.min(100,Math.round((+m.filled||0)/(+m.slots||1)*100)),cd=m.status==='done'?'':cdText(m.time),win=(m.prizes||[])[0]||0;
+  let act;
+  if(r) act=`<span class="tag ok">✓ ${t('joined')}</span>`;
+  else if(m.status==='open'&&left>0) act=`<button class="btn sm" data-a="join" data-v="${esc(m.id)}">${t('join')}</button>`;
+  else if(m.status==='open') act=`<span class="tag">${t('full')}</span>`;
+  else act=statusTag(m);
+  return `<article class="mt" ${btnRole('open',m.id)}><div class="mth"><div><h3>${esc(m.title)}</h3><p>${t('teamName')[teamOf(m)]||''} · ${esc(m.map||'')} · ${when(m.time)}</p></div><div class="cdn">${cd?`${cd}<small>${t('startsIn')}</small>`:''}</div></div>
+  <div class="m3"><div class="g"><small>${t('winPrize')}</small><b>${tk(win)}</b></div><div><small>${t('perKill')}</small><b>${m.perKill?tk(m.perKill):'—'}</b></div><div><small>${t('fee')}</small><b>${m.fee?tk(m.fee):t('free')}</b></div></div>
+  <div class="mtf"><div class="spots"><div class="bar"><i style="width:${pct}%"></i></div><small><span>${t('spotsLeft')(N(left))}</span><span>${N(m.filled||0)}/${N(m.slots)}</span></small></div>${act}</div></article>`}
+
+function viewPlay(){
+  if(st.sub&&st.sub.startsWith('mode:')){const id=st.sub.slice(5),mo=st.modes.find(x=>x.id===id),list=upcoming().filter(m=>m.modeId===id);
+    return pagehead(mo?mo.title:t('allMatches'),'play')+(st.ready?(list.map(matchCard).join('')||empty(t('noModeMatch'))):loadingBox())}
+  if(st.sub==='all') return pagehead(t('allMatches'),'play')+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
+  if(!st.ready) return loadingBox();
+  const mods=st.modes.filter(m=>m.active!==false).sort((a,b)=>(+a.order||0)-(+b.order||0)),n=st.notices[0];
+  let h=n?`<div class="notice">${I.mega}<p>${esc(n.text)}</p></div>`:'';
+  h+=instCard();
+  if(mods.length) h+=`<div class="sh"><h2>${I.layers}${t('modesTitle')}</h2><span class="muted">${t('nAvail')(N(mods.length))}</span></div><div class="modes">${mods.map(modeCard).join('')}</div><p style="text-align:center;margin:10px 0 0"><a class="lnk" href="#all">${t('allMatches')} →</a></p>`;
+  else h+=`<div class="sh"><h2>${I.layers}${t('allMatches')}</h2></div>`+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
+  return h}
 
 function roomBox(mid){const r=st.room[mid];
-  if(!r) return `<p class="muted">${t('roomWait')}</p>`;
-  return `<div class="roombox">${[['roomId',r.roomId],['pass',r.pass]].map(([k,v])=>`<div><small>${t(k)}</small><b>${esc(v)}</b><button class="btn ghost sm" data-a="copy" data-v="${esc(v)}">${ICON.copy}${t('copy')}</button></div>`).join('')}</div>`}
-
-function myStatus(m){const r=st.my[m.id]; if(!r) return '';
-  let b=`<div class="mch"><strong>${esc(r.team)}${r.status==='approved'&&r.slot?` · ${t('slot')} ${N(r.slot)}`:''}</strong><span class="tag ${r.status}">${t('rs')[r.status]}</span></div>`;
-  if(r.status==='approved') b+=roomBox(m.id);
-  else if(r.status==='pending') b+=`<p class="muted">${t('pendMsg')}</p><div><button class="btn bad sm" data-a="cancel" data-v="${esc(m.id)}"${st.busy?' disabled':''}>${t('cancelReg')}</button></div>`;
-  else b+=`<p class="muted">${t('rejMsg')}</p>`;
-  return `<div class="stbox">${b}</div>`}
-
-function waBtn(){const u=waUrl(st.cfg.whatsapp); return u?`<p class="mt"><a class="btn ghost full" href="${u}" target="_blank" rel="noopener">${t('contact')} · ${esc(st.cfg.whatsapp)}</a></p>`:''}
+  if(!r) return `<p class="muted" style="margin:0">${t('roomWait')}</p>`;
+  return `<div class="roombox">${[['roomId',r.roomId],['pass',r.pass]].map(([k,v])=>`<div><small>${t(k)}</small><b>${esc(v)}</b><button class="btn ghost sm" data-a="copy" data-v="${esc(v)}">${I.copy}${t('copy')}</button></div>`).join('')}</div>`}
+function myResultLine(m){const uid=st.user&&st.user.uid,r=(m.results||[]).find(x=>x.uid===uid);
+  return r?t('myRes')(N(r.pos),N(r.kills),r.prize?tk(r.prize):''):t('noResYet')}
 
 function matchSheet(mid){const m=byId(mid); if(!m) return `<p>${t('loading')}</p>`;
-  const tm=(st.teams[mid]||[]).slice().sort((a,b)=>a.slot-b.slot),pl=t('place'),cd=cdText(m.time);
-  let action=myStatus(m);
-  if(!action){ if(m.status==='open'&&(m.filled||0)>=m.slots) action=`<p class="muted">${t('full2')}</p>`; else action=cta(m) }
-  return `<p class="kick" style="color:var(--fire)">${t('mode')[m.mode]} · ${esc(m.map)}</p><h2 class="sh">${esc(m.title)}</h2>
-  <p class="muted" style="margin:0">${when(m.time)}${cd?` · ${cd} ${t('left')}`:''} · ${statusTag(m)}</p>
-  <div class="stats"><div><small>${t('fee')}</small><b>${m.fee?tk(m.fee):t('free')}</b></div><div><small>${t('perKill')}</small><b>${m.perKill?tk(m.perKill):'—'}</b></div><div><small>${t('pool')}</small><b>${tk(prizePool(m))}</b></div><div><small>${t('slots')}</small><b>${N(m.filled||0)}/${N(m.slots)}</b></div></div>
+  const tm=(st.teams[mid]||[]).slice().sort((a,b)=>a.slot-b.slot),r=st.my[mid],pl=t('place'),cd=m.status==='done'?'':cdText(m.time),left=Math.max(0,(+m.slots||0)-(+m.filled||0)),n=teamOf(m);
+  let action='';
+  if(r) action=`<div class="stbox"><div class="mch"><strong>${esc(r.team)} · ${t('slot')} ${N(r.slot)}</strong><span class="tag ok">✓ ${t('joined')}</span></div>${m.status==='done'?`<p>${myResultLine(m)}</p>`:roomBox(mid)}</div>`;
+  else if(m.status==='open'&&left>0) action=`<button class="btn full" data-a="join" data-v="${esc(mid)}">${m.fee?t('joinPay')(tk(m.fee)):t('joinFree')}</button>`;
+  else if(m.status==='open') action=`<p class="muted">${t('full')}</p>`;
+  const wa=waUrl(st.cfg.whatsapp);
+  return `<p class="kick">${t('teamName')[n]||''} · ${esc(m.map||'')}</p><h2 class="sh2">${esc(m.title)}</h2>
+  <p class="muted" style="margin:0">${when(m.time)}${cd?` · ${cd} ${t('startsIn')}`:''} · ${statusTag(m)}</p>
+  <div class="stats"><div><small>${t('fee')}</small><b>${m.fee?tk(m.fee):t('free')}</b></div><div><small>${t('perKill')}</small><b>${m.perKill?tk(m.perKill):'—'}</b></div><div><small>${t('pool')}</small><b>${tk(sum(m.prizes))}</b></div><div><small>${t('slots')}</small><b>${N(m.filled||0)}/${N(m.slots)}</b></div></div>
   <h3 class="h3">${t('prize')}</h3><div class="ladder">${(m.prizes||[]).map((p,i)=>p?`<div class="${i?'':'g'}"><small>${pl[i]}</small><b>${tk(p)}</b></div>`:'').join('')}${m.perKill?`<div><small>${t('perKill')}</small><b>${tk(m.perKill)}</b></div>`:''}</div>
-  <div class="cta">${action}</div>
-  <h3 class="h3">${m.mode==='solo'?t('joinedSolo'):t('joined')} <span class="muted">(${N(tm.length)})</span></h3>
-  ${tm.length?`<ol class="teams">${tm.map(x=>`<li><b>${N(x.slot)}</b><div><strong>${esc(x.team)}</strong>${m.mode==='solo'?'':`<small>${(x.members||[]).map(esc).join(', ')}</small>`}</div></li>`).join('')}</ol>`:`<p class="muted">${t('none')}</p>`}
-  ${st.cfg.rules?`<h3 class="h3">${t('rules')}</h3><p class="rules">${esc(st.cfg.rules)}</p>`:''}${waBtn()}`}
+  <div style="margin-top:18px">${action}</div>
+  <h3 class="h3">${t('joinedList')} <span class="muted">(${N(tm.length)})</span></h3>
+  ${tm.length?`<ol class="teams">${tm.map(x=>`<li><b>${N(x.slot)}</b><div><strong>${esc(x.team)}</strong>${n>1?`<small>${(x.members||[]).map(esc).join(', ')}</small>`:''}</div></li>`).join('')}</ol>`:`<p class="muted">${t('none')}</p>`}
+  ${st.cfg.rules?`<h3 class="h3">${t('rules')}</h3><p class="rules">${esc(st.cfg.rules)}</p>`:''}
+  ${wa?`<p style="margin-top:18px"><a class="btn ghost full" href="${wa}" target="_blank" rel="noopener">${I.chat}${t('contact')}</a></p>`:''}`}
 
-function regSheet(mid){const m=byId(mid); if(!m) return '';
-  const n=(MODES[m.mode]||MODES.squad).n,c=st.cfg,fee=+m.fee||0;
-  const methods=[c.bkash&&['bKash',c.bkash],c.nagad&&['Nagad',c.nagad]].filter(Boolean);
-  let h=`<p class="kick" style="color:var(--fire)">${t('mode')[m.mode]} · ${when(m.time)}</p><h2 class="sh">${esc(m.title)}</h2>`;
-  if(st.my[mid]) return h+myStatus(m);
-  if(fee&&!methods.length) return h+`<p class="err">${t('noPay')}</p>${waBtn()}`;
-  const meth=fv('g_method',methods[0]?methods[0][0]:''),cur=methods.find(x=>x[0]===meth)||methods[0],ml=k=>k==='bKash'?t('bkashL'):t('nagadL');
-  h+=`<form class="form" data-form="reg" data-v="${esc(mid)}" novalidate>`;
-  if(n>1) h+=inp('g_team',t('team'),{max:24});
-  for(let i=0;i<n;i++) h+=`<fieldset class="mem"><legend>${n>1?t('pl')(N(i+1)):t('ign')}</legend><div class="grid2">${inp('g_ign'+i,t('ign'),{max:20})}${inp('g_id'+i,t('ffid'),{im:'numeric',max:12})}</div></fieldset>`;
-  h+=inp('g_phone',t('phone'),{type:'tel',im:'tel',max:16,ac:'tel'});
-  if(fee) h+=`<div class="pay">${methods.length>1?`<div class="seg" role="group">${methods.map(([k])=>`<button type="button" data-a="meth" data-v="${k}" aria-pressed="${k===cur[0]}">${ml(k)}</button>`).join('')}</div>`:''}
-    <p>${t('payHow')(tk(fee),ml(cur[0]))}</p><div class="paynum"><b>${esc(cur[1])}</b><button type="button" class="btn ghost sm" data-a="copy" data-v="${esc(digits(cur[1])||cur[1])}">${ICON.copy}${t('copy')}</button></div>
-    <div class="grid2">${inp('g_sender',t('sender'),{type:'tel',im:'tel',max:16})}${inp('g_trx',t('trx'),{max:24})}</div></div>`;
-  return h+`${errLine()}<button class="btn full"${st.busy?' disabled':''}>${t('submit')}</button></form>`}
-
-function authSheet(){
-  if(DEMO) return `<h2 class="sh">${t('login')}</h2><p>${t('demoAuth')}</p>`;
-  const su=st.authMode==='signup',why=st.sheet&&st.sheet.why;
-  return `<h2 class="sh">${su?t('doSignup'):t('login')}</h2>${why?`<p class="muted">${t(why)}</p>`:''}
-  <button class="btn full" data-a="google"${st.busy?' disabled':''}>${t('google')}</button><p class="or">${t('orEmail')}</p>
-  <form class="form" data-form="auth" novalidate>${inp('a_email',t('email'),{type:'email',im:'email',ac:'email'})}${inp('a_pass',t('password'),{type:'password',ac:su?'new-password':'current-password'})}${errLine()}
-  <button class="btn full"${st.busy?' disabled':''}>${su?t('doSignup'):t('doLogin')}</button></form>
-  <div class="links"><button class="lnk" data-a="amode">${su?t('toLogin'):t('toSignup')}</button>${su?'':`<button class="lnk" data-a="forgot">${t('forgot')}</button>`}</div>
-  <p class="muted small">${t('fbNote')}</p>`}
+function joinSheet(mid){const m=byId(mid); if(!m||!st.me) return '';
+  const n=teamOf(m),fee=+m.fee||0,b=bal();
+  let h=`<p class="kick">${t('joinTitle')} · ${t('teamName')[n]||''}</p><h2 class="sh2">${esc(m.title)}</h2><p class="muted" style="margin:0">${when(m.time)}</p>`;
+  if(st.my[mid]) return h+`<p>${t('already')}</p>`;
+  h+=`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>${t('fee')}</small><b>${fee?tk(fee):t('free')}</b></div><div><small>${t('yourBal')}</small><b>${tk(b)}</b></div></div>`;
+  if(b<fee) return h+`<div class="stbox"><p class="err">${t('lowBal')}</p><a class="btn full" href="#add">${I.plus}${t('addMoney')}</a></div>`;
+  h+=`<form class="form" data-form="join" data-v="${esc(mid)}" novalidate>`;
+  if(n>1) h+=inp('j_team',t('team'),{max:24});
+  for(let i=0;i<n;i++) h+=`<fieldset class="mem"><legend>${n>1?t('pl')(N(i+1)):t('ign')}</legend><div class="grid2">${inp('j_ign'+i,t('ign'),{max:20,def:i===0?(st.me.ffName||''):''})}${inp('j_id'+i,t('ffid'),{im:'numeric',max:12,def:i===0?(st.me.ffUid||''):''})}</div></fieldset>`;
+  return h+`${fee?`<p class="muted small" style="margin:0">${t('feeFrom')}</p>`:''}${errLine()}<button class="btn full"${busyA()}>${fee?t('joinPay')(tk(fee)):t('joinFree')}</button></form>`}
 
 function viewMy(){
-  if(!st.user) return `<div class="empty"><p>${t('myLogin')}</p><button class="btn" data-a="auth">${t('login')}</button></div>`;
-  const list=st.matches.filter(m=>st.my[m.id]).sort((a,b)=>(a.status==='done')-(b.status==='done')||a.time-b.time);
-  const cards=list.map(m=>`<article class="mc"><div class="mch"><div><h3>${esc(m.title)}</h3><p class="muted">${t('mode')[m.mode]} · ${esc(m.map)} · ${when(m.time)}</p></div>${statusTag(m)}</div>${myStatus(m)}<div><button class="lnk" data-a="open" data-v="${esc(m.id)}">${t('details')} →</button></div></article>`).join('');
-  return (cards||`<div class="empty"><p>${t('myEmpty')}</p><button class="btn" data-a="tab" data-v="matches">${t('tM')}</button></div>`)
-    +`<section class="sec acc"><h2>${t('acc')}</h2><p>${esc(st.user.email||'')}</p>${DEMO?'':`<button class="btn ghost" data-a="logout">${t('logout')}</button>`}</section>`}
+  if(!st.user) return empty(t('myLogin'),`<a class="btn" href="#login">${t('login')}</a>`);
+  const list=st.matches.filter(m=>st.my[m.id]),up=list.filter(m=>m.status!=='done').sort((a,b)=>a.time-b.time),dn=list.filter(m=>m.status==='done').sort((a,b)=>b.time-a.time),arr=st.mm==='done'?dn:up;
+  const seg=`<div class="seg">${[['up','upcoming',up.length],['done','completed',dn.length]].map(([k,l,c])=>`<button data-a="mm" data-v="${k}" aria-pressed="${st.mm===k}">${t(l)} (${N(c)})</button>`).join('')}</div>`;
+  const card=m=>{const r=st.my[m.id]; return `<article class="mt" ${btnRole('open',m.id)}><div class="mth"><div><h3>${esc(m.title)}</h3><p>${esc(r.team)} · ${t('slot')} ${N(r.slot)} · ${when(m.time)}</p></div>${statusTag(m)}</div>${m.status==='done'?`<p style="margin:0">${myResultLine(m)}</p>`:roomBox(m.id)}</article>`};
+  return seg+`<div style="margin-top:14px">${arr.map(card).join('')||empty(t('myEmpty'),`<a class="btn" href="#play">${t('tPlay')}</a>`)}</div>`}
 
 function viewResults(){
   const done=st.matches.filter(m=>m.status==='done'&&(m.results||[]).length).sort((a,b)=>b.time-a.time);
-  if(!done.length) return `<div class="empty"><p>${st.ready?t('noRes'):t('loading')}</p></div>`;
+  if(!done.length) return `<div class="pagehead"><h1>${t('lb')}</h1></div>`+empty(st.ready?t('noRes'):t('loading'));
   const agg=new Map();
-  for(const m of done.slice().reverse()) for(const r of m.results){const k=r.uid||r.team,a=agg.get(k)||{team:r.team,mp:0,b:0,k:0,p:0}; a.team=r.team; a.mp++; if(r.pos===1) a.b++; a.k+=+r.kills||0; a.p+=+r.pts||0; agg.set(k,a)}
-  const lb=[...agg.values()].sort((a,b)=>b.p-a.p||b.b-a.b||b.k-a.k).slice(0,30),c=t('cols');
-  const pod=`<div class="podium" aria-hidden="true">${[1,0,2].filter(i=>lb[i]).map(i=>`<div class="pd p${i+1}"><strong>${esc(lb[i].team)}</strong><span>${N(lb[i].p)} ${t('pts')}</span><div class="blk"><b>${t('place')[i]}</b></div></div>`).join('')}</div>`;
-  return pod+`<section class="sec"><h2>${t('lb')}</h2><p class="muted" style="margin:0 0 8px">${t('lbSub')}</p><div class="scroll"><table class="tbl"><thead><tr>${c.map((h,i)=>`<th class="${i!==1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>
-  ${lb.map((r,i)=>`<tr class="${i===0?'g1':''}"><td class="n">${N(i+1)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.mp)}</td><td class="n">${N(r.b)}</td><td class="n">${N(r.k)}</td><td class="n pts">${N(r.p)}</td></tr>`).join('')}</tbody></table></div></section>
-  <section class="sec"><h2>${t('finished')}</h2>${done.map(resBlock).join('')}</section>`}
-
+  for(const m of done.slice().reverse()) for(const r of m.results){const k=r.uid||r.team,a=agg.get(k)||{team:r.team,mp:0,b:0,k:0,w:0};
+    a.team=r.team; a.mp++; if(r.pos===1) a.b++; a.k+=+r.kills||0; a.w+=+(r.prize??0)||0; agg.set(k,a)}
+  const lb=[...agg.values()].sort((a,b)=>b.w-a.w||b.b-a.b||b.k-a.k).slice(0,30),c=t('cols');
+  const pod=`<div class="podium" aria-hidden="true">${[1,0,2].filter(i=>lb[i]).map(i=>`<div class="pd p${i+1}"><strong>${esc(lb[i].team)}</strong><span>${tk(lb[i].w)}</span><div class="blk"><b>${t('place')[i]}</b></div></div>`).join('')}</div>`;
+  return `<div class="pagehead"><h1>${t('lb')}</h1></div>`+pod+`<p class="muted small">${t('lbSub')}</p><div class="scroll"><table class="tbl"><thead><tr>${c.map((h,i)=>`<th class="${i!==1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>
+  ${lb.map((r,i)=>`<tr class="${i===0?'g1':''}"><td class="n">${N(i+1)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.mp)}</td><td class="n">${N(r.b)}</td><td class="n">${N(r.k)}</td><td class="n pts">${tk(r.w)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="sh"><h2>${t('finished')}</h2></div>${done.map(resBlock).join('')}`}
 function resBlock(m){const o=!!st.open[m.id],rows=m.results.slice().sort((a,b)=>a.pos-b.pos),w=rows[0];
-  return `<article class="rb"><div class="rbh" ${btnRole('rtog',m.id)} aria-expanded="${o}"><div><h3>${esc(m.title)}</h3><p class="muted">${t('mode')[m.mode]} · ${esc(m.map)} · ${when(m.time)}</p></div><div class="end"><small>${t('winner')}</small><b>${esc(w?w.team:'')}</b></div></div>
-  ${o?`<div class="scroll"><table class="tbl"><thead><tr><th class="n">${t('pos')}</th><th>${c1()}</th><th class="n">${t('kills')}</th><th class="n">${t('pts')}</th><th class="n">${t('prize')}</th></tr></thead><tbody>${rows.map(r=>{const p=won(m,r); return `<tr class="${r.pos===1?'g1':''}"><td class="n">${N(r.pos)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.kills)}</td><td class="n pts">${N(r.pts)}</td><td class="n">${p?tk(p):'—'}</td></tr>`}).join('')}</tbody></table></div>`:''}</article>`}
-const c1=()=>t('cols')[1];
+  return `<article class="rb"><div class="rbh" ${btnRole('rtog',m.id)} aria-expanded="${o}"><div><h3>${esc(m.title)}</h3><p class="muted">${t('teamName')[teamOf(m)]||''} · ${esc(m.map||'')} · ${when(m.time)}</p></div><div class="end"><small>${t('winner')}</small><b>${esc(w?w.team:'')}</b></div></div>
+  ${o?`<div class="scroll"><table class="tbl"><thead><tr><th class="n">${t('pos')}</th><th>${t('cols')[1]}</th><th class="n">${t('kills')}</th><th class="n">${t('pts')}</th><th class="n">${t('prize')}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.pos===1?'g1':''}"><td class="n">${N(r.pos)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.kills)}</td><td class="n pts">${N(r.pts)}</td><td class="n">${r.prize?tk(r.prize):'—'}</td></tr>`).join('')}</tbody></table></div>`:''}</article>`}
 
-/* ---------- admin ---------- */
+/* profile & wallet */
+function viewProfile(){const s=st.sub;
+  if(!st.user) return s==='help'?viewHelp():viewAuth();
+  if(!st.meReady) return loadingBox();
+  if(!st.me) return viewSetup();
+  switch(s){case 'wallet':return viewWallet(); case 'add':return viewAdd(); case 'withdraw':return viewWd(); case 'history':return viewHist(); case 'edit':return viewEdit(); case 'help':return viewHelp(); default:return viewMe()}}
+
+function viewMe(){const me=st.me,wa=waUrl(st.cfg.whatsapp);
+  return `<div class="prof"><div class="ava">${esc((me.username||'?')[0].toUpperCase())}</div><h2>${esc(me.username)}</h2><p>${esc(st.user.email||'')}</p></div>
+  <div class="s3"><div><b>${N(me.joined||0)}</b><small>${t('matches')}</small></div><div><b>${tk(bal())}</b><small>${t('balance')}</small></div><div><b>${tk(me.earned||0)}</b><small>${t('won')}</small></div></div>
+  <div class="menu"><a href="#wallet">${I.wallet}<span>${t('wallet')}</span>${I.chev}</a><a href="#history">${I.clock}<span>${t('history')}</span>${I.chev}</a><a href="#withdraw">${I.down}<span>${t('withdraw')}</span>${I.chev}</a></div>
+  <div class="menu"><a href="#edit">${I.phone}<span>${t('myProfile')}</span>${I.chev}</a><a href="#results">${I.podium}<span>${t('top')}</span>${I.chev}</a><a href="#help">${I.help}<span>${t('help')}</span>${I.chev}</a>${wa?`<a href="${wa}" target="_blank" rel="noopener">${I.chat}<span>${t('contact')}</span>${I.chev}</a>`:''}</div>
+  <div class="menu"><button data-a="lang">${I.globe}<span>${t('language')}</span><em>${t('langName')}</em></button><button data-a="theme">${I.palette}<span>${t('theme')}</span><em>${t('th')[st.th]}</em></button>${DEMO?'':`<button data-a="logout">${I.out}<span>${t('logout')}</span></button>`}</div>`}
+
+function viewWallet(){const me=st.me,since=new Intl.DateTimeFormat(st.lang==='bn'?'bn-BD':'en-GB',{month:'short',year:'numeric'}).format(new Date(me.createdAt||Date.now()));
+  return pagehead(t('wallet'),'profile')+`<div class="wcard"><div class="wrow"><small>@${esc(me.username)}</small><small>${t('memberSince')} ${since}</small></div><div><small>${t('totalBal')}</small><div class="wbal">${tk(bal())}</div></div>
+  <div class="wsplit"><div><small>${t('depCash')}</small><b>${tk(me.deposit||0)}</b></div><div><small>${t('winCash')}</small><b>${tk(me.winning||0)}</b></div></div><a class="btn" href="#add">${I.plus}${t('addMore')}</a></div>
+  <div class="winfo"><div class="tro">${I.trophy}</div><div><b>${t('winCash')}</b><small>${t('winOnly')}</small></div><b class="num" style="font-size:24px">${tk(me.winning||0)}</b></div>
+  <div class="qa" style="grid-template-columns:repeat(3,minmax(0,1fr))"><a href="#add"><i>${I.plus}</i>${t('qAdd')}</a><a href="#withdraw"><i>${I.down}</i>${t('qWd')}</a><a href="#history"><i>${I.clock}</i>${t('qHist')}</a></div>
+  <div class="menu">${Object.keys(HELPK).map(k=>`<button data-a="helpk" data-v="${k}">${I.doc}<span>${t(HELPK[k][0])}</span>${I.chev}</button>`).join('')}</div>`}
+
+function reqList(list,kind){
+  if(list===null) return empty(t('loading'));
+  if(!list.length) return empty(t('histEmpty'));
+  return `<div class="lst">${list.slice().sort((a,b)=>b.at-a.at).map(x=>`<div class="li"><span class="ic ${kind==='dep'?'in':'out'}">${kind==='dep'?I.in:I.outA}</span><div><b>${tk(x.amount)} · ${mName(x.method)}</b><small>${esc(kind==='dep'?x.trx:x.number)} · ${when(x.at)}</small></div><span class="tag ${x.status==='approved'||x.status==='paid'?'ok':x.status}">${t('rs')[x.status]||x.status}</span></div>`).join('')}</div>`}
+
+function viewAdd(){const c=st.cfg,min=+c.minDeposit||0,methods=[['bKash',c.bkash],['Nagad',c.nagad],['Rocket',c.rocket]].filter(x=>x[1]);
+  let h=pagehead(t('addTitle'),'wallet');
+  if(!methods.length) h+=empty(t('noPay'));
+  else{const cur=methods.find(x=>x[0]===fv('d_method'))||methods[0];
+    h+=`<form class="form box" data-form="dep" data-m="${cur[0]}" novalidate>${methods.length>1?`<div class="seg" role="group">${methods.map(([k])=>`<button type="button" data-a="dmeth" data-v="${k}" aria-pressed="${k===cur[0]}">${mName(k)}</button>`).join('')}</div>`:''}
+    <div class="pay"><p>${t('sendTo')(mName(cur[0]))}</p><div class="paynum"><b>${esc(cur[1])}</b><button type="button" class="btn ghost sm" data-a="copy" data-v="${esc(digits(cur[1])||cur[1])}">${I.copy}${t('copy')}</button></div></div>
+    ${inp('d_amt',t('amount')+(min?` · ${t('minIs')(tk(min))}`:''),{im:'numeric',max:6})}<div class="grid2">${inp('d_sender',t('sender'),{type:'tel',im:'tel',max:16})}${inp('d_trx',t('trx'),{max:24})}</div>
+    ${errLine()}<button class="btn full"${busyA()}>${t('submitDep')}</button></form>`}
+  return h+`<div class="sh"><h2>${t('myReqs')}</h2></div>`+reqList(st.myDeps,'dep')}
+
+function viewWd(){const me=st.me,min=+st.cfg.minWithdraw||0,ms=['bKash','Nagad','Rocket'],cur=ms.includes(fv('w_method'))?fv('w_method'):'bKash';
+  return pagehead(t('wdTitle'),'wallet')+`<div class="winfo"><div class="tro">${I.trophy}</div><div><b>${t('wdAvail')}</b><small>${t('wdNote')}</small></div><b class="num" style="font-size:26px">${tk(me.winning||0)}</b></div>
+  <form class="form box mt16" data-form="wd" data-m="${cur}" novalidate><div class="seg" role="group">${ms.map(k=>`<button type="button" data-a="wmeth" data-v="${k}" aria-pressed="${k===cur}">${mName(k)}</button>`).join('')}</div>
+  ${inp('w_amt',t('amount')+(min?` · ${t('minIs')(tk(min))}`:''),{im:'numeric',max:6})}${inp('w_num',t('wdNum'),{type:'tel',im:'tel',max:16,def:me.phone||''})}${errLine()}<button class="btn full"${busyA()}>${t('wdSubmit')}</button></form>
+  <div class="sh"><h2>${t('myReqs')}</h2></div>${reqList(st.myWds,'wd')}`}
+
+function viewHist(){const l=st.ledger;
+  const body=l===null?empty(t('loading')):!l.length?empty(t('histEmpty')):`<div class="lst">${l.map(x=>{const a=+x.amount||0,inn=a>=0,note=x.type==='bonus'&&x.note==='welcome'?t('welcomeB'):(x.type==='deposit'||x.type==='withdraw')?mName(x.note):x.note;
+    return `<div class="li"><span class="ic ${inn?'in':'out'}">${inn?I.in:I.outA}</span><div><b>${(t('lt')||{})[x.type]||esc(x.type)}</b><small>${note?esc(note)+' · ':''}${when(x.at)}</small></div><span class="amt ${inn?'in':'out'}">${inn?'+':'−'}${tk(Math.abs(a))}</span></div>`}).join('')}</div>`;
+  return pagehead(t('history'),'wallet')+body}
+
+function viewEdit(){const me=st.me;
+  return pagehead(t('editTitle'),'profile')+`<form class="form box" data-form="edit" novalidate>${inp('e_u',t('username'),{def:me.username,ro:1})}${inp('e_e',t('email'),{def:st.user.email||'',ro:1})}${inp('e_p',t('phone'),{type:'tel',im:'tel',max:16,def:me.phone||''})}
+  <div class="grid2">${inp('e_n',t('ffName'),{def:me.ffName||'',max:20})}${inp('e_i',t('ffUid'),{im:'numeric',max:12,def:me.ffUid||''})}</div>${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
+
+function viewHelp(){
+  return pagehead(t('help'),st.user?'profile':'play')+Object.keys(HELPK).map(k=>`<div class="box" style="margin-bottom:12px"><h3 style="font-size:20px;font-weight:800">${t(HELPK[k][0])}</h3><p class="rules" style="margin-top:8px">${esc(t(HELPK[k][1]))}</p></div>`).join('')
+   +(st.cfg.rules?`<div class="box"><h3 style="font-size:20px;font-weight:800">${t('rules')}</h3><p class="rules" style="margin-top:8px">${esc(st.cfg.rules)}</p></div>`:'')}
+
+function viewAuth(){const su=st.authMode==='signup',name=st.cfg.name||t('appDefault');
+  const lang=`<button class="chip" data-a="lang">${I.globe}${st.lang==='bn'?'English':'বাংলা'}</button>`;
+  if(DEMO) return `<div class="auth">${lang}<div class="authbox"><p>${t('demoAuth')}</p></div></div>`;
+  return `<div class="auth"><div style="justify-self:end">${lang}</div><img class="logo" src="icon-192.png" alt=""><div class="an">${esc(name)}</div>
+  <div class="authbox"><h1>${su?t('create'):t('welcome')}</h1><p>${su?t('createSub'):t('signInSub')}</p>
+  <button class="btn full soft" data-a="google"${busyA()}>${t('google')}</button><p class="or">${t('orEmail')}</p>
+  <form class="form" data-form="auth" novalidate>${inp('a_email',t('email'),{type:'email',im:'email',ac:'email'})}${inp('a_pass',t('password'),{type:'password',ac:su?'new-password':'current-password'})}
+  ${su?`${inp('a_user',t('username'),{max:20,ac:'username',hint:t('unameHint')})}${inp('a_phone',t('phone'),{type:'tel',im:'tel',max:16})}
+  <label class="chk"><input type="checkbox" id="a_agree" name="a_agree" data-f${st.f.a_agree?' checked':''}><span>${t('agree')} <button type="button" class="lnk" data-a="rules" style="min-height:0;padding:0">(${t('rules')})</button></span></label>`:''}
+  ${errLine()}<button class="btn full"${busyA()}>${su?t('doSignup'):t('doLogin')}</button></form>
+  <div class="links"><button class="lnk" data-a="amode">${su?t('toLogin'):t('toSignup')}</button>${su?'':`<button class="lnk" data-a="forgot">${t('forgot')}</button>`}</div>
+  <p class="muted small" style="margin:6px 0 0">${t('fbNote')}</p></div></div>`}
+
+function viewSetup(){const p=st.setupPre||{};
+  return `<div class="auth"><img class="logo" src="icon-192.png" alt=""><div class="authbox"><h1>${t('setupTitle')}</h1><p>${t('setupSub')}</p>
+  <form class="form" data-form="setup" novalidate>${inp('u_user',t('username'),{max:20,def:p.uname||'',hint:t('unameHint')})}${inp('u_phone',t('phone'),{type:'tel',im:'tel',max:16,def:p.phone||''})}
+  <div class="grid2">${inp('u_ffn',t('ffName'),{max:20})}${inp('u_ffu',t('ffUid'),{im:'numeric',max:12})}</div>
+  ${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form><p style="margin:8px 0 0"><button class="lnk" data-a="logout">${t('logout')} (${esc(st.user.email||'')})</button></p></div></div>`}
+
+/* small sheets */
+function helpSheet(k){const h=HELPK[k]||HELPK.add; return `<h2 class="sh2">${t(h[0])}</h2><p class="rules">${esc(t(h[1]))}</p>`}
+function themeSheet(){return `<h2 class="sh2">${t('themeTitle')}</h2><div class="ths">${Object.keys(THEMES).map(k=>`<button data-a="setth" data-v="${k}" aria-pressed="${st.th===k}"><i style="background:${THEMES[k]}"></i>${t('th')[k]}</button>`).join('')}</div>`}
+function noticeSheet(){return `<h2 class="sh2">${t('notices')}</h2>`+(st.notices.length?`<div class="lst">${st.notices.map(n=>`<div class="li"><span class="ic">${I.mega}</span><div><b class="rules" style="font-weight:600">${esc(n.text)}</b><small>${when(n.at)}</small></div></div>`).join('')}</div>`:`<p class="muted">${t('noNotice')}</p>`)}
+function rulesSheet(){return `<h2 class="sh2">${t('rules')}</h2><p class="rules">${esc(st.cfg.rules||'—')}</p>`}
+
+/* ---------- admin views ---------- */
+const kv=(k,v)=>`<span>${esc(k)}</span><b>${esc(v)}</b><button class="cp" data-a="copy" data-v="${esc(v)}" aria-label="${t('copy')}">${I.copy}</button>`;
+const two=(key,label,sure,cls,act,v)=>`<button class="btn ${cls} sm" data-a="${act}" data-v="${esc(v)}"${busyA()}>${st.confirm===key?sure:label}</button>`;
+
 function viewAdmin(){
-  if(!st.admin) return `<div class="empty"><p>${t('notAdmin')}</p></div>`;
-  const seg=`<div class="seg">${[['m','aM'],['s','aS']].map(([k,l])=>`<button data-a="atab" data-v="${k}" aria-pressed="${st.atab===k}">${t(l)}</button>`).join('')}</div>`;
-  if(st.atab==='s') return seg+settingsForm();
-  const m=st.amid&&byId(st.amid); if(m) return seg+manager(m);
+  if(!st.admin) return empty(t('notAdmin'));
+  const A=st.adm,pd=(A.deps||[]).length,pw=(A.wds||[]).length;
+  const tabs=[['dep',t('aDep')+(pd?` (${N(pd)})`:'')],['wd',t('aWd')+(pw?` (${N(pw)})`:'')],['match',t('aMatch')],['mode',t('aMode')],['user',t('aUser')],['note',t('aNote')],['set',t('aSet')]];
+  const seg=`<div class="seg" role="tablist">${tabs.map(([k,l])=>`<button data-a="atab" data-v="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join('')}</div>`;
+  const body={dep:admDeps,wd:admWds,match:admMatches,mode:admModes,user:admUsers,note:admNotices,set:admSettings}[A.tab]||admDeps;
+  return seg+body()}
+
+function admDeps(){const A=st.adm,list=(A.deps||[]).slice().sort((a,b)=>a.at-b.at),all=[...(A.depsRecent||[]),...(A.deps||[])];
+  const dup=x=>all.some(y=>y.id!==x.id&&y.trx&&y.trx===x.trx);
+  const recent=(A.depsRecent||[]).filter(x=>x.status!=='pending');
+  return `<p class="warn mt16">${t('checkBkash')}</p>`+(A.deps===null?empty(t('loading')):list.length?`<div class="lst mt16">${list.map(x=>`<article class="rc pending"><div class="mch"><div><h3>@${esc(x.uname||'?')}</h3><p class="muted">${mName(x.method)} · ${when(x.at)}</p></div><span class="big">${tk(x.amount)}</span></div>
+    <div class="kv">${kv(t('sender'),x.sender)}${kv('TrxID',x.trx)}</div>${dup(x)?`<p class="warn">${t('dupTrx')}</p>`:''}
+    <div class="acts"><button class="btn ok sm" data-a="dapp" data-v="${esc(x.id)}"${busyA()}>${t('approve')}</button>${two('drej'+x.id,t('reject'),t('removeSure'),'bad','drej',x.id)}</div></article>`).join('')}</div>`:`<div class="mt16">${empty(t('noPend'))}</div>`)
+   +`<div class="sh"><h2>${t('recent')}</h2></div>`+(recent.length?`<div class="lst">${recent.map(x=>`<div class="li"><span class="ic in">${I.in}</span><div><b>@${esc(x.uname||'?')} · ${tk(x.amount)}</b><small>${mName(x.method)} · ${esc(x.trx)} · ${when(x.at)}</small></div><span class="tag ${x.status==='approved'?'ok':'bad'}">${t('rs')[x.status]||x.status}</span></div>`).join('')}</div>`:empty(t('histEmpty')))}
+
+function admWds(){const A=st.adm,list=(A.wds||[]).slice().sort((a,b)=>a.at-b.at),recent=(A.wdsRecent||[]).filter(x=>x.status!=='pending');
+  return (A.wds===null?empty(t('loading')):list.length?`<div class="lst mt16">${list.map(x=>`<article class="rc pending"><div class="mch"><div><h3>@${esc(x.uname||'?')}</h3><p class="muted">${mName(x.method)} · ${when(x.at)}</p></div><span class="big">${tk(x.amount)}</span></div>
+    <div class="kv">${kv(t('wdNum'),x.number)}</div>
+    <div class="acts"><button class="btn ok sm" data-a="wpaid" data-v="${esc(x.id)}"${busyA()}>${t('paidBtn')}</button>${two('wrej'+x.id,t('rejRefund'),t('removeSure'),'bad','wrej',x.id)}</div></article>`).join('')}</div>`:`<div class="mt16">${empty(t('noPend'))}</div>`)
+   +`<div class="sh"><h2>${t('recent')}</h2></div>`+(recent.length?`<div class="lst">${recent.map(x=>`<div class="li"><span class="ic out">${I.outA}</span><div><b>@${esc(x.uname||'?')} · ${tk(x.amount)}</b><small>${mName(x.method)} · ${esc(x.number)} · ${when(x.at)}</small></div><span class="tag ${x.status==='paid'?'ok':'bad'}">${t('rs')[x.status]||x.status}</span></div>`).join('')}</div>`:empty(t('histEmpty')))}
+
+function admMatches(){const A=st.adm,m=A.mid&&byId(A.mid); if(m) return manager(m);
   const list=st.matches.slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||(a.status==='done'?b.time-a.time:a.time-b.time));
-  return seg+`<div class="abar"><h2>${t('aM')}</h2><button class="btn" data-a="anew">+ ${t('newM')}</button></div>`
-   +(list.length?list.map(x=>{const h=hm(x.time); return `<div class="row" ${btnRole('amatch',x.id)}><div class="when"><b>${h.clock}</b><small>${h.p} · ${day(x.time)}</small></div><div><h3>${esc(x.title)}</h3><p>${t('mode')[x.mode]} · ${N(x.filled||0)}/${N(x.slots)} · ${t('fee')} ${x.fee?tk(x.fee):t('free')}</p></div><div class="end">${statusTag(x)}</div></div>`}).join(''):`<p class="muted">${t('noMatch')}</p>`)}
+  return `<div class="sh"><h2>${t('aMatch')}</h2><button class="btn sm" data-a="anew">+ ${t('newM')}</button></div>`
+   +(list.length?list.map(x=>{const h=hm(x.time),mo=st.modes.find(y=>y.id===x.modeId);
+     return `<div class="li" style="margin-bottom:8px;cursor:pointer" ${btnRole('amatch',x.id)}><div class="num" style="font-size:22px;min-width:3.2em">${h.clock}<small class="muted" style="display:block;font:600 12px 'Hind Siliguri'">${day(x.time)}</small></div><div><b>${esc(x.title)}</b><small>${esc(mo?mo.title:t('teamName')[teamOf(x)]||'')} · ${N(x.filled||0)}/${N(x.slots)} · ${x.fee?tk(x.fee):t('free')}</small></div>${statusTag(x)}</div>`}).join(''):empty(t('noMatch')))}
 
-function manager(m){const regs=st.regs[m.id]||[],pend=regs.filter(r=>r.status==='pending').length,sts=['open','closed','live','done'];
-  let h=`<button class="lnk back" data-a="aback">← ${t('back')}</button><div class="mh"><div><h2>${esc(m.title)}</h2><p class="muted">${t('mode')[m.mode]} · ${esc(m.map)} · ${when(m.time)} · ${N(m.filled||0)}/${N(m.slots)}</p></div>
-  <div class="acts"><button class="btn ghost sm" data-a="aedit" data-v="${esc(m.id)}">${t('edit')}</button><button class="btn bad sm" data-a="adel" data-v="${esc(m.id)}">${st.confirm==='del'+m.id?t('delSure'):t('del')}</button></div></div>
-  <p class="lab">${t('status')}</p><div class="seg">${sts.map(s=>`<button data-a="astat" data-v="${s}" aria-pressed="${m.status===s}">${t('st')[s]}</button>`).join('')}</div>
-  <div class="seg sub">${[['regs',t('regs')+(pend?` (${N(pend)})`:'')],['room',t('room')],['res',t('results')]].map(([k,l])=>`<button data-a="asub" data-v="${k}" aria-pressed="${st.asub===k}">${l}</button>`).join('')}</div>`;
-  return h+(st.asub==='room'?roomForm(m):st.asub==='res'?resForm(m):regsList(m,regs))}
-
-const kv=(k,v)=>`<span>${esc(k)}</span><b>${esc(v)}</b><button class="cp" data-a="copy" data-v="${esc(v)}" aria-label="${t('copy')}">${ICON.copy}</button>`;
-function regsList(m,regs){
-  if(!regs.length) return `<p class="muted" style="margin-top:16px">${t('noRegs')}</p>`;
-  const cnt={pending:0,approved:0,rejected:0}; regs.forEach(r=>cnt[r.status]=(cnt[r.status]||0)+1);
-  const f=st.rf||(cnt.pending?'pending':'approved');
-  const fseg=`<div class="seg sub" role="group">${['pending','approved','rejected'].map(k=>`<button data-a="rf" data-v="${k}" aria-pressed="${f===k}">${t('rs')[k]} (${N(cnt[k])})</button>`).join('')}</div>`;
-  const list=regs.filter(r=>r.status===f);
-  if(!list.length) return fseg+`<p class="muted" style="margin-top:16px">${t('noRegs')}</p>`;
-  return fseg+`<div class="rl">${list.sort((a,b)=>(a.slot||0)-(b.slot||0)||(a.at||0)-(b.at||0)).map(r=>`<article class="rc ${r.status}">
-  <div class="mch"><div><h3>${esc(r.team)}</h3><p class="muted">${r.status==='approved'&&r.slot?`${t('slot')} ${N(r.slot)} · `:''}${when(r.at||0)}</p></div><span class="tag ${r.status}">${t('rs')[r.status]}</span></div>
-  <ul class="mem2">${(r.members||[]).map(x=>`<li><span>${esc(x.ign)}</span><code>${esc(x.ffid)}</code></li>`).join('')}</ul>
-  <div class="kv">${kv('WhatsApp',r.phone)}${r.pay?kv(r.pay.method==='Nagad'?t('nagadL'):t('bkashL'),r.pay.sender)+kv('TrxID',r.pay.trx):''}</div>
-  <div class="acts">${r.status!=='approved'?`<button class="btn ok sm" data-a="appr" data-v="${esc(r.id)}"${st.busy?' disabled':''}>${t('approve')}</button>`:''}${r.status!=='rejected'?`<button class="btn bad sm" data-a="rej" data-v="${esc(r.id)}"${st.busy?' disabled':''}>${t('reject')}</button>`:`<button class="btn ghost sm" data-a="rdel" data-v="${esc(r.id)}"${st.busy?' disabled':''}>${t('remove')}</button>`}</div></article>`).join('')}</div>`}
+function manager(m){const A=st.adm,regs=(st.regs[m.id]||[]).slice().sort((a,b)=>(a.slot||0)-(b.slot||0)),sts=['open','closed','live','done'],filled=+m.filled||0;
+  let h=`<button class="lnk" data-a="aback">← ${t('aMatch')}</button><div class="mch" style="margin:4px 0 14px;flex-wrap:wrap"><div><h2 style="font-size:28px;font-weight:800">${esc(m.title)}</h2><p class="muted">${t('teamName')[teamOf(m)]||''} · ${esc(m.map||'')} · ${when(m.time)} · ${N(filled)}/${N(m.slots)} · ${m.fee?tk(m.fee):t('free')}</p></div>
+  <div class="acts"><button class="btn ghost sm" data-a="aedit" data-v="${esc(m.id)}">${t('edit')}</button>${filled>0?two('cancel'+m.id,t('cancelAll'),t('cancelSure'),'bad','acancel',m.id):two('del'+m.id,t('del'),t('delSure'),'bad','adel',m.id)}</div></div>
+  <p class="kick" style="color:var(--mut);margin-bottom:6px">${t('status')}</p><div class="seg">${sts.map(s=>`<button data-a="astat" data-v="${s}" aria-pressed="${m.status===s}">${t('st')[s]}</button>`).join('')}</div>
+  <div class="seg sub">${[['players',t('players')+` (${N(regs.length)})`],['room',t('room')],['res',t('results')]].map(([k,l])=>`<button data-a="asub" data-v="${k}" aria-pressed="${A.msub===k}">${l}</button>`).join('')}</div>`;
+  if(A.msub==='room') return h+roomForm(m);
+  if(A.msub==='res') return h+resForm(m,regs);
+  return h+(regs.length?`<div class="lst mt16">${regs.map(r=>`<article class="rc"><div class="mch"><div><h3>${N(r.slot)}. ${esc(r.team)}</h3><p class="muted">${r.uname?'@'+esc(r.uname)+' · ':''}${when(r.at||0)}</p></div>${two('rm'+r.id,t('remove'),t('removeSure'),'bad','arm',r.id)}</div>
+    <ul class="mem2">${(r.members||[]).map(x=>`<li><span>${esc(x.ign)}</span><code>${esc(x.ffid)}</code></li>`).join('')}</ul></article>`).join('')}</div>`:`<div class="mt16">${empty(t('noTeams'))}</div>`)}
 
 function roomForm(m){const r=st.room[m.id]||{};
-  return `<form class="form box mt" data-form="room" data-v="${esc(m.id)}"><div class="grid2">${inp('rm_id',t('roomId'),{def:r.roomId||'',im:'numeric',max:20})}${inp('rm_pass',t('pass'),{def:r.pass||'',max:20})}</div>
-  <p class="muted small" style="margin:0">${t('roomNote')}</p>${errLine()}<div class="acts"><button class="btn"${st.busy?' disabled':''}>${t('sendRoom')}</button><button type="button" class="btn ghost" data-a="copywa" data-v="${esc(m.id)}">${t('copyWa')}</button></div></form>`}
+  return `<form class="form box mt16" data-form="room" data-v="${esc(m.id)}"><div class="grid2">${inp('rm_id',t('roomId'),{def:r.roomId||'',im:'numeric',max:20})}${inp('rm_pass',t('pass'),{def:r.pass||'',max:20})}</div>
+  <p class="muted small" style="margin:0">${t('roomNote')}</p>${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('sendRoom')}</button><button type="button" class="btn ghost" data-a="copywa" data-v="${esc(m.id)}">${t('copyWa')}</button></div></form>`}
 
-function resForm(m){const tm=(st.teams[m.id]||[]).slice().sort((a,b)=>a.slot-b.slot);
-  if(!tm.length) return `<p class="muted" style="margin-top:16px">${t('noTeams')}</p>`;
+function autoPrize(m,pos,k){return pos>0?((m.prizes||[])[pos-1]||0)+(k||0)*(+m.perKill||0):0}
+function resForm(m,regs){
+  if(!regs.length) return `<div class="mt16">${empty(t('noTeams'))}</div>`;
   const prev=new Map((m.results||[]).map(r=>[r.uid,r]));
-  return `<form class="form mt" data-form="res" data-v="${esc(m.id)}"><p class="muted" style="margin:0">${t('resHint')}</p><div class="scroll"><table class="tbl"><thead><tr><th class="n">${t('slot')}</th><th>${c1()}</th><th class="n">${t('pos')}</th><th class="n">${t('kills')}</th><th class="n">${t('pts')}</th></tr></thead><tbody>
-  ${tm.map(x=>{const p=prev.get(x.id)||{},pi='r_p_'+x.id,ki='r_k_'+x.id,pos=fv(pi,p.pos??''),k=fv(ki,p.kills??''),pts=calcPts(+pos,+k);
-   return `<tr><td class="n">${N(x.slot)}</td><td><div class="tm">${esc(x.team)}</div></td><td class="n"><input class="ni" id="${esc(pi)}" name="${esc(pi)}" data-f data-live="1" inputmode="numeric" maxlength="2" value="${esc(pos)}" aria-label="${t('pos')}"></td><td class="n"><input class="ni" id="${esc(ki)}" name="${esc(ki)}" data-f data-live="1" inputmode="numeric" maxlength="2" value="${esc(k)}" aria-label="${t('kills')}"></td><td class="n pts">${+pos?N(pts):'—'}</td></tr>`}).join('')}
-  </tbody></table></div>${errLine()}<button class="btn full"${st.busy?' disabled':''}>${t('pubRes')}</button></form>`}
+  if(m.paid) return `<p class="tag ok big mt16">${t('payDone')}</p><div class="scroll mt16"><table class="tbl"><thead><tr><th class="n">${t('pos')}</th><th>${t('cols')[1]}</th><th class="n">${t('kills')}</th><th class="n">${t('prize')}</th></tr></thead><tbody>${(m.results||[]).slice().sort((a,b)=>a.pos-b.pos).map(r=>`<tr><td class="n">${N(r.pos)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.kills)}</td><td class="n">${tk(r.prize||0)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<form class="form mt16" data-form="res" data-v="${esc(m.id)}"><p class="muted" style="margin:0">${t('resHint')}</p><div class="scroll"><table class="tbl"><thead><tr><th>${t('cols')[1]}</th><th class="n">${t('pos')}</th><th class="n">${t('kills')}</th><th class="n">${t('prize')} ৳</th></tr></thead><tbody>
+  ${regs.map(x=>{const p=prev.get(x.id)||{},pi='r_p_'+x.id,ki='r_k_'+x.id,zi='r_z_'+x.id,pos=fv(pi,p.pos??''),k=fv(ki,p.kills??''),auto=autoPrize(m,+pos,+k),z=st.f[zi]!==undefined?st.f[zi]:(p.prize!==undefined&&st.f[pi]===undefined&&st.f[ki]===undefined?p.prize:auto);
+   return `<tr><td><div class="tm">${N(x.slot)}. ${esc(x.team)}</div></td><td class="n"><input class="ni" id="${esc(pi)}" name="${esc(pi)}" data-f data-live="1" inputmode="numeric" maxlength="2" value="${esc(pos)}" aria-label="${t('pos')}"></td><td class="n"><input class="ni" id="${esc(ki)}" name="${esc(ki)}" data-f data-live="1" inputmode="numeric" maxlength="2" value="${esc(k)}" aria-label="${t('kills')}"></td><td class="n"><input class="ni w" id="${esc(zi)}" name="${esc(zi)}" data-f inputmode="numeric" maxlength="6" value="${esc(z)}" aria-label="${t('prize')}"></td></tr>`}).join('')}
+  </tbody></table></div>${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('saveRes')}</button>${(m.results||[]).length?two('pay'+m.id,t('payPrizes'),t('paySure'),'ok','apay',m.id):''}</div></form>`}
 
-function settingsForm(){const c=st.cfg;
-  return `<form class="form box mt" data-form="set">${inp('s_name',t('appName'),{def:c.name||'',max:40})}<div class="grid2">${inp('s_bkash',t('bkash'),{def:c.bkash||'',type:'tel',im:'tel'})}${inp('s_nagad',t('nagad'),{def:c.nagad||'',type:'tel',im:'tel'})}</div>
-  ${inp('s_wa',t('wa'),{def:c.whatsapp||'',type:'tel',im:'tel'})}${area('s_rules',t('rulesTxt'),c.rules||'')}<div class="grid2">${inp('s_pts',t('ptsT'),{def:ptsTable().join(', ')})}${inp('s_kp',t('killPt'),{def:String(killPt()),im:'numeric'})}</div>${errLine()}
-  <button class="btn"${st.busy?' disabled':''}>${t('save')}</button></form>`}
+function admModes(){const list=st.modes.slice().sort((a,b)=>(+a.order||0)-(+b.order||0));
+  return `<div class="sh"><h2>${t('aMode')}</h2><button class="btn sm" data-a="mnew">+ ${t('modeNew')}</button></div>`
+   +(list.length?`<div class="modes">${list.map(m=>{const img=safeImg(m.img); return `<div class="mcard" ${btnRole('medit2',m.id)}><div class="mimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(m.title)}</span>`}</div><div class="mb"><h3>${esc(m.title)}</h3><small>${t('teamName')[+m.team||1]||''}${m.active===false?' · OFF':''}</small></div></div>`}).join('')}</div>`:empty(t('noMatch')))}
 
-function editSheet(mid){const m=mid?byId(mid):null,mode=fv('m_mode',m?m.mode:'squad');
-  return `<h2 class="sh">${m?t('editM'):t('newM')}</h2><form class="form" data-form="match" data-v="${esc(mid||'')}">${inp('m_title',t('mTitle'),{def:m?m.title:'',max:40})}
-  <div class="grid2"><label class="fld" for="m_mode"><span>${t('mMode')}</span><select id="m_mode" name="m_mode" data-f>${Object.keys(MODES).map(k=>`<option value="${k}"${k===mode?' selected':''}>${t('mode')[k]}</option>`).join('')}</select></label>${inp('m_map',t('map'),{def:m?m.map:'Bermuda',list:'maps',max:20})}</div>
-  <datalist id="maps">${MAPS.map(x=>`<option value="${x}">`).join('')}</datalist>${inp('m_time',t('mTime'),{type:'datetime-local',def:toLocal(m?m.time:nextNine())})}
-  <div class="grid2">${inp('m_fee',t('fee')+' (৳)',{im:'numeric',def:m?m.fee:50})}${inp('m_slots',t('slots'),{im:'numeric',def:m?m.slots:MODES[mode].s})}</div>
+function modeSheet(id){const m=id?st.modes.find(x=>x.id===id):null,img=fv('mo_img',m?m.img||'':''),team=String(fv('mo_team',m?m.team||1:1)),act=st.f.mo_act!==undefined?st.f.mo_act:(m?m.active!==false:true);
+  return `<h2 class="sh2">${m?esc(m.title):t('modeNew')}</h2><form class="form" data-form="mode" data-v="${esc(id||'')}">${inp('mo_title',t('modeTitle'),{def:m?m.title:'',max:30})}
+  <div class="grid2"><label class="fld" for="mo_team"><span>${t('teamSize')}</span><select id="mo_team" name="mo_team" data-f>${[1,2,4].map(n=>`<option value="${n}"${String(n)===team?' selected':''}>${t('teamName')[n]} (${N(n)})</option>`).join('')}</select></label>${inp('mo_order',t('order'),{im:'numeric',def:m?m.order||1:st.modes.length+1,max:3})}</div>
+  <div class="imgpick"><span class="fld"><span>${t('image')}</span></span><div class="mimg">${safeImg(img)?`<img src="${esc(img)}" alt="">`:`<span>${esc(fv('mo_title',m?m.title:'')||'—')}</span>`}</div><label class="btn ghost sm" style="width:max-content">${I.img}${t('pickImg')}<input type="file" accept="image/*" id="mo_file" hidden></label><span class="hint">${t('imgTip')}</span></div>
+  <label class="chk"><input type="checkbox" id="mo_act" name="mo_act" data-f${act?' checked':''}><span>${t('active')}</span></label>
+  ${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('save')}</button>${m?two('mdel'+m.id,t('del'),t('delSure'),'bad','mdel',m.id):''}</div></form>`}
+
+function admUsers(){const A=st.adm,q=(A.q||'').toLowerCase().trim();
+  const list=(A.users||[]).filter(u=>!q||[u.username,u.email,u.phone].some(x=>String(x||'').toLowerCase().includes(q)));
+  return `<div class="sh"><h2>${t('aUser')}</h2><button class="btn ghost sm" data-a="uload">${t('refresh')}</button></div>
+  <label class="fld" for="uq"><input id="uq" data-f data-q="1" value="${esc(A.q||'')}" placeholder="${esc(t('search'))}" autocomplete="off"></label>
+  ${A.users===null?empty(t('loading')):`<p class="muted small">${t('userCount')(N(list.length))}</p><div class="lst ulist">${list.slice(0,200).map(u=>`<div class="li" ${btnRole('uopen',u.id)}><span class="ic">${esc((u.username||'?')[0].toUpperCase())}</span><div><b>@${esc(u.username)}</b><small>${esc(u.phone||'')} · ${esc(u.email||'')}</small></div><span class="amt">${tk((+u.deposit||0)+(+u.winning||0))}<small class="muted">${N(u.joined||0)} ${t('matches')}</small></span></div>`).join('')}</div>`}`}
+
+function userSheet(uid){const u=(st.adm.users||[]).find(x=>x.id===uid); if(!u) return `<p>${t('noUser')}</p>`;
+  const fld=fv('ua_f','deposit'),l=st.adm.uled;
+  return `<h2 class="sh2">@${esc(u.username)}</h2><p class="muted" style="margin:0">${esc(u.email||'')} · ${esc(u.phone||'')}</p>
+  <div class="stats"><div><small>${t('depCash')}</small><b>${tk(u.deposit||0)}</b></div><div><small>${t('winCash')}</small><b>${tk(u.winning||0)}</b></div><div><small>${t('matches')}</small><b>${N(u.joined||0)}</b></div><div><small>${t('won')}</small><b>${tk(u.earned||0)}</b></div></div>
+  <div class="kv" style="margin-top:12px">${kv(t('ffName'),u.ffName||'—')}${kv(t('ffUid'),u.ffUid||'—')}</div>
+  <h3 class="h3">${t('adjust')}</h3><form class="form box" data-form="adj" data-v="${esc(uid)}"><div class="seg">${['deposit','winning'].map(k=>`<button type="button" data-a="uaf" data-v="${k}" aria-pressed="${fld===k}">${k==='deposit'?t('depCash'):t('winCash')}</button>`).join('')}</div>
+  <div class="grid2">${inp('ua_amt',t('delta'),{max:7})}${inp('ua_note',t('note'),{max:60})}</div>${errLine()}<button class="btn"${busyA()}>${t('apply')}</button></form>
+  <h3 class="h3">${t('history')}</h3>${l===null?empty(t('loading')):!l.length?empty(t('histEmpty')):`<div class="lst">${l.map(x=>{const a=+x.amount||0; return `<div class="li"><div><b>${(t('lt')||{})[x.type]||esc(x.type)}</b><small>${esc(x.note||'')} · ${when(x.at)}</small></div><span class="amt ${a>=0?'in':'out'}">${a>=0?'+':'−'}${tk(Math.abs(a))}</span></div>`}).join('')}</div>`}`}
+
+function admNotices(){
+  return `<form class="form box mt16" data-form="notice">${area('n_text',t('noticeNew'),'')}${errLine()}<button class="btn"${busyA()}>${t('publish')}</button></form>`
+   +`<div class="lst mt16">${st.notices.map(n=>`<div class="li"><span class="ic">${I.mega}</span><div><b style="font-weight:600;white-space:pre-line">${esc(n.text)}</b><small>${when(n.at)}</small></div>${two('nd'+n.id,t('del'),t('removeSure'),'bad','ndel',n.id)}</div>`).join('')}</div>`}
+
+function admSettings(){const c=st.cfg;
+  return `<form class="form box mt16" data-form="set">${inp('c_name',t('appName'),{def:c.name||'',max:40})}
+  <div class="grid3">${inp('c_bkash',t('bkash'),{def:c.bkash||'',type:'tel',im:'tel'})}${inp('c_nagad',t('nagad'),{def:c.nagad||'',type:'tel',im:'tel'})}${inp('c_rocket',t('rocket'),{def:c.rocket||'',type:'tel',im:'tel'})}</div>
+  ${inp('c_wa',t('wa'),{def:c.whatsapp||'',type:'tel',im:'tel'})}
+  <div class="grid2">${inp('c_mindep',t('minDep'),{def:String(c.minDeposit??20),im:'numeric'})}${inp('c_minwd',t('minWd'),{def:String(c.minWithdraw??50),im:'numeric'})}</div>
+  ${area('c_rules',t('rulesTxt'),c.rules||'')}
+  <div class="grid2">${inp('c_pts',t('ptsT'),{def:(Array.isArray(c.points)&&c.points.length?c.points:DEF_PTS).join(', ')})}${inp('c_kp',t('killPt'),{def:String(c.killPt??1),im:'numeric'})}</div>
+  ${errLine()}<button class="btn"${busyA()}>${t('save')}</button></form>`}
+
+function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId||'':(st.modes[0]||{}).id||''),mo=st.modes.find(x=>x.id===modeId),team=mo?+mo.team||1:(m?teamOf(m):4);
+  const defSlots={1:48,2:24,4:12}[team]||12;
+  return `<h2 class="sh2">${m?t('editM'):t('newM')}</h2><form class="form" data-form="match" data-v="${esc(mid||'')}">
+  <label class="fld" for="m_mode"><span>${t('mMode')}</span><select id="m_mode" name="m_mode" data-f>${st.modes.map(x=>`<option value="${esc(x.id)}"${x.id===modeId?' selected':''}>${esc(x.title)} (${t('teamName')[+x.team||1]})</option>`).join('')}<option value=""${!modeId?' selected':''}>${t('noModeOpt')}</option></select></label>
+  ${inp('m_title',t('mTitle'),{def:m?m.title:'',max:40})}
+  <div class="grid2">${inp('m_map',t('map'),{def:m?m.map:'Bermuda',list:'maps',max:20})}${inp('m_time',t('mTime'),{type:'datetime-local',def:toLocal(m?m.time:nextNine())})}</div><datalist id="maps">${MAPS.map(x=>`<option value="${x}">`).join('')}</datalist>
+  <div class="grid2">${inp('m_fee',t('fee')+' (৳)',{im:'numeric',def:m?m.fee:50})}${inp('m_slots',t('slots'),{im:'numeric',def:m?m.slots:defSlots})}</div>
   <div class="grid3">${[0,1,2].map(i=>inp('m_p'+i,t('place')[i]+' (৳)',{im:'numeric',def:m?((m.prizes||[])[i]??0):[500,250,100][i]})).join('')}</div>
-  ${inp('m_pk',t('perKill')+' (৳)',{im:'numeric',def:m?m.perKill||0:5})}${errLine()}<button class="btn full"${st.busy?' disabled':''}>${t('save')}</button></form>`}
+  ${inp('m_pk',t('perKill')+' (৳)',{im:'numeric',def:m?m.perKill||0:5})}${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
 
-function sheet(){if(!st.sheet) return '';const s=st.sheet;
-  const body=s.t==='match'?matchSheet(s.mid):s.t==='reg'?regSheet(s.mid):s.t==='auth'?authSheet():s.t==='medit'?editSheet(s.mid):'';
-  return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${ICON.x}</button>${body}</section>`}
-
-function view(){return st.tab==='my'?viewMy():st.tab==='results'?viewResults():st.tab==='admin'?viewAdmin():viewMatches()}
-
+/* ---------- render ---------- */
+function sheet(){if(!st.sheet) return ''; const s=st.sheet;
+  const body=s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
+  return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${I.x}</button>${body}</section>`}
+function view(){return st.tab==='my'?viewMy():st.tab==='results'?viewResults():st.tab==='profile'?viewProfile():st.tab==='admin'?viewAdmin():viewPlay()}
 function render(){
   const a=document.activeElement,fid=a&&a.id,sel=a&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null;
   const sh=$('#sheet'),sTop=sh?sh.scrollTop:0;
-  document.documentElement.lang=st.lang;
-  $('#app').innerHTML=header()+`<main class="wrap${st.tab==='matches'?' ov':''}">${view()}</main>`+nav()+sheet();
+  document.documentElement.lang=st.lang; document.documentElement.dataset.th=st.th;
+  $('#app').innerHTML=header()+`<main class="wrap">${view()}</main>`+nav()+sheet();
   document.body.classList.toggle('lock',!!st.sheet);
   const sh2=$('#sheet'); if(sh2&&sh) sh2.scrollTop=sTop;
   if(fid){const e=document.getElementById(fid); if(e){e.focus({preventScroll:true}); try{if(sel) e.setSelectionRange(sel[0],sel[1])}catch(x){}}}
 }
 let rq=0; const sched=()=>{if(!rq) rq=requestAnimationFrame(()=>{rq=0;render()})};
 
-/* ---------- data layer ---------- */
+/* ---------- data ---------- */
 let api;
-const subs={my:new Map(),room:new Map(),teams:new Map(),regs:new Map()};
+const subs={me:null,my:new Map(),room:new Map(),teams:new Map(),regs:new Map(),ledger:null,deps:null,wds:null,adm:[]};
 const onErr=e=>console.warn('db',e&&e.code,e);
+const off=u=>{try{u&&u()}catch(e){}};
 function watchTeams(mid){if(subs.teams.has(mid)) return; subs.teams.set(mid,api.watchCol(`matches/${mid}/teams`,{},a=>{st.teams[mid]=a;sched()},e=>{onErr(e);subs.teams.delete(mid)}))}
 function watchRoom(mid){if(subs.room.has(mid)) return; subs.room.set(mid,api.watchDoc(`matches/${mid}/private/room`,r=>{if(r) st.room[mid]=r; else delete st.room[mid]; sched()},()=>{subs.room.delete(mid);delete st.room[mid];sched()}))}
 function watchRegs(mid){if(subs.regs.has(mid)) return; subs.regs.set(mid,api.watchCol(`matches/${mid}/regs`,{},a=>{st.regs[mid]=a;sched()},e=>{onErr(e);subs.regs.delete(mid)}))}
-function resetUser(){for(const k of ['my','room','regs']){for(const u of subs[k].values()) try{u()}catch(e){} subs[k].clear()} st.my={};st.room={};st.regs={}}
-function syncMy(){if(!st.user||!api) return; const uid=st.user.uid,cut=Date.now()-3*864e5;
+function watchMe(){const uid=st.user.uid; off(subs.me);
+  subs.me=api.watchDoc(`users/${uid}`,async d=>{st.me=d; st.meReady=true;
+    if(!d&&st.pendingProfile&&!st.busy){const p=st.pendingProfile; st.pendingProfile=null; const ok=await run(()=>createProfile(p)); if(!ok) st.setupPre=p}
+    if(d&&st.sub==='setup') go(ls.get('fft_next')||'profile');
+    sched()},e=>{onErr(e); st.meReady=true; sched()})}
+function syncMy(){if(!st.user||!api) return; const uid=st.user.uid,cut=Date.now()-14*864e5;
   for(const m of st.matches){ if(subs.my.has(m.id)||(m.status==='done'&&m.time<cut)) continue;
-    subs.my.set(m.id,api.watchDoc(`matches/${m.id}/regs/${uid}`,r=>{if(r){st.my[m.id]=r; if(r.status==='approved') watchRoom(m.id)} else delete st.my[m.id]; sched()},onErr))}}
+    subs.my.set(m.id,api.watchDoc(`matches/${m.id}/regs/${uid}`,r=>{if(r){st.my[m.id]=r; const mm=byId(m.id); if(mm&&mm.status!=='done') watchRoom(m.id)} else delete st.my[m.id]; sched()},onErr))}}
+function resetUser(){off(subs.me); subs.me=null; for(const k of ['my','room','regs']){for(const u of subs[k].values()) off(u); subs[k].clear()}
+  off(subs.ledger); off(subs.deps); off(subs.wds); subs.ledger=subs.deps=subs.wds=null; subs.adm.forEach(off); subs.adm=[];
+  st.me=null; st.meReady=false; st.my={}; st.room={}; st.regs={}; st.ledger=null; st.myDeps=null; st.myWds=null;
+  Object.assign(st.adm,{deps:null,depsRecent:null,wds:null,wdsRecent:null,users:null,uled:null,mid:null})}
+function watchAdmin(){if(subs.adm.length) return;
+  subs.adm.push(api.watchCol('deposits',{where:[['status','==','pending']]},a=>{st.adm.deps=a;sched()},onErr));
+  subs.adm.push(api.watchCol('deposits',{order:['at','desc'],limit:30},a=>{st.adm.depsRecent=a;sched()},onErr));
+  subs.adm.push(api.watchCol('withdraws',{where:[['status','==','pending']]},a=>{st.adm.wds=a;sched()},onErr));
+  subs.adm.push(api.watchCol('withdraws',{order:['at','desc'],limit:30},a=>{st.adm.wdsRecent=a;sched()},onErr))}
+async function loadUsers(){st.adm.users=null; sched(); try{st.adm.users=await api.getCol('users',{order:['createdAt','desc'],limit:500})}catch(e){onErr(e); st.adm.users=[]; toast(t('err'),'bad')} sched()}
+function onRoute(){ if(!api||!st.user) return; const uid=st.user.uid;
+  if(st.sub==='history'&&!subs.ledger) subs.ledger=api.watchCol(`users/${uid}/ledger`,{order:['at','desc'],limit:80},a=>{st.ledger=a;sched()},e=>{onErr(e);st.ledger=[];sched()});
+  if(st.sub==='add'&&!subs.deps) subs.deps=api.watchCol('deposits',{where:[['uid','==',uid]],limit:30},a=>{st.myDeps=a;sched()},e=>{onErr(e);st.myDeps=[];sched()});
+  if(st.sub==='withdraw'&&!subs.wds) subs.wds=api.watchCol('withdraws',{where:[['uid','==',uid]],limit:30},a=>{st.myWds=a;sched()},e=>{onErr(e);st.myWds=[];sched()});
+  if(st.tab==='admin'&&st.admin&&st.adm.tab==='user'&&st.adm.users===null) loadUsers()}
 
 async function run(fn,okMsg){
   if(st.busy) return false; st.busy=true; st.err=''; sched(); let ok=true;
   try{await fn(); if(okMsg) toast(okMsg)}
-  catch(e){ok=false; if(e&&e.val){st.err=e.val} else {console.warn(e); const c=(e&&e.code)||''; toast(c.includes('permission')?t('denied'):authMsg(c)||t('err'),'bad')}}
+  catch(e){ok=false; if(e&&e.val){st.err=e.val; toast(e.val,'bad')} else {console.warn(e); const c=(e&&e.code)||''; toast(c.includes('permission')?t('denied'):authMsg(c)||t('err'),'bad')}}
   finally{st.busy=false; sched()} return ok}
-const bad=msg=>{throw {val:msg}};
 function authMsg(c){
   if(/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c)) return t('badPass');
   if(/popup|operation-not-supported|unauthorized-domain|web-storage|cancelled-popup/.test(c)) return t('popup');
   if(/email-already-in-use/.test(c)) return t('emailUsed');
-  if(/weak-password/.test(c)) return t('weak');
-  return ''}
+  if(/weak-password/.test(c)) return t('weak'); return ''}
 
-async function liveApi(cfg){
-  const [A,U,F]=await Promise.all([import(FB+'/firebase-app.js'),import(FB+'/firebase-auth.js'),import(FB+'/firebase-firestore.js')]);
-  const app=A.initializeApp(cfg),auth=U.getAuth(app),fs=F.getFirestore(app),d=p=>F.doc(fs,p);
-  const one=s=>s.exists()?{id:s.id,...s.data()}:null;
-  return {
-    onAuth:cb=>U.onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:u.email||'',verified:!!u.emailVerified}:null)),
-    google:()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()),
-    login:(e,p)=>U.signInWithEmailAndPassword(auth,e,p),
-    signup:(e,p)=>U.createUserWithEmailAndPassword(auth,e,p),
-    reset:e=>U.sendPasswordResetEmail(auth,e),
-    logout:()=>U.signOut(auth),
-    watchDoc:(p,cb,err)=>F.onSnapshot(d(p),s=>cb(one(s)),err),
-    watchCol:(p,o,cb,err)=>{const parts=[]; if(o.order) parts.push(F.orderBy(o.order[0],o.order[1])); if(o.limit) parts.push(F.limit(o.limit));
-      const q=parts.length?F.query(F.collection(fs,p),...parts):F.collection(fs,p); return F.onSnapshot(q,s=>cb(s.docs.map(x=>({id:x.id,...x.data()}))),err)},
-    set:(p,data)=>F.setDoc(d(p),data),
-    merge:(p,data)=>F.setDoc(d(p),data,{merge:true}),
-    del:p=>F.deleteDoc(d(p)),
-    batch:async ops=>{const b=F.writeBatch(fs); for(const o of ops){ if(o.op==='del') b.delete(d(o.path)); else if(o.op==='merge') b.set(d(o.path),o.data,{merge:true}); else b.set(d(o.path),o.data)} await b.commit()},
-    newId:col=>F.doc(F.collection(fs,col)).id
-  }}
+/* ---------- player actions ---------- */
+async function createProfile(p){const uid=st.user.uid;
+  const uname=String(p.uname||'').trim().toLowerCase(); if(!/^[a-z0-9_.]{3,20}$/.test(uname)) bad(t('badUname'));
+  const phone=normPhone(p.phone); if(!okPhone(phone)) bad(t('badPhone'));
+  await api.tx(async T=>{const ex=await T.get(`usernames/${uname}`); if(ex) bad(t('nameTaken')); const cur=await T.get(`users/${uid}`); if(cur) return;
+    T.set(`usernames/${uname}`,{uid});
+    T.set(`users/${uid}`,{username:uname,email:st.user.email||'',phone,ffName:String(p.ffName||'').trim().slice(0,20),ffUid:digits(p.ffUid).slice(0,12),deposit:0,winning:0,joined:0,earned:0,wins:0,createdAt:Date.now()})});
+  st.setupPre=null}
 
-function demoApi(){
-  const S=new Map(),Ls=new Set(),seg=p=>p.split('/'),cl=x=>JSON.parse(JSON.stringify(x));
-  seedDemo(S);
-  const notify=()=>queueMicrotask(()=>Ls.forEach(l=>l()));
-  const put=(p,d,merge)=>S.set(p,merge?{...(S.get(p)||{}),...cl(d)}:cl(d));
-  const wait=()=>new Promise(r=>setTimeout(r,250));
-  return {
-    onAuth:cb=>{cb({uid:'demo-admin',email:'admin@demo.app',verified:true}); return ()=>{}},
-    google:async()=>{}, login:async()=>{}, signup:async()=>{}, reset:async()=>{}, logout:async()=>{},
-    watchDoc:(p,cb)=>{const l=()=>{const v=S.get(p); cb(v?{id:seg(p).pop(),...cl(v)}:null)}; Ls.add(l); l(); return ()=>Ls.delete(l)},
-    watchCol:(p,o,cb)=>{const n=seg(p).length+1; const l=()=>{let a=[...S].filter(([k])=>k.startsWith(p+'/')&&seg(k).length===n).map(([k,v])=>({id:seg(k).pop(),...cl(v)}));
-      if(o.order){const [f,dir]=o.order; a.sort((x,y)=>((x[f]>y[f])-(x[f]<y[f]))*(dir==='desc'?-1:1))} if(o.limit) a=a.slice(0,o.limit); cb(a)}; Ls.add(l); l(); return ()=>Ls.delete(l)},
-    set:async(p,d)=>{await wait(); put(p,d); notify()},
-    merge:async(p,d)=>{await wait(); put(p,d,true); notify()},
-    del:async p=>{await wait(); S.delete(p); notify()},
-    batch:async ops=>{await wait(); for(const o of ops){ if(o.op==='del') S.delete(o.path); else put(o.path,o.data,o.op==='merge')} notify()},
-    newId:()=>'m'+Math.random().toString(36).slice(2,9)
-  }}
+async function doJoin(form){const mid=form.dataset.v,m=byId(mid),uid=st.user.uid,n=teamOf(m),g=k=>((form.elements[k]||{}).value||'').trim();
+  const ok=await run(async()=>{
+    const members=[]; for(let i=0;i<n;i++){const ign=g('j_ign'+i),id=digits(g('j_id'+i)); if(!ign||!id) bad(t('req')); if(id.length<8||id.length>12) bad(t('badUid')); members.push({ign,ffid:id})}
+    const team=n>1?g('j_team'):members[0].ign; if(!team) bad(t('req'));
+    await api.tx(async T=>{
+      const mm=await T.get(`matches/${mid}`),u=await T.get(`users/${uid}`),r=await T.get(`matches/${mid}/regs/${uid}`);
+      if(!mm||mm.status!=='open') bad(t('closedMsg')); if(r) bad(t('already')); if(!u) bad(t('setupSub'));
+      const filled=+mm.filled||0; if(filled>=+mm.slots) bad(t('full'));
+      const fee=+mm.fee||0,dep=+u.deposit||0,win=+u.winning||0; if(dep+win<fee) bad(t('lowBal'));
+      const fromDep=Math.min(dep,fee),now=Date.now();
+      T.update(`users/${uid}`,{deposit:dep-fromDep,winning:win-(fee-fromDep),joined:(+u.joined||0)+1,lastJoin:mid});
+      T.update(`matches/${mid}`,{filled:filled+1});
+      T.set(`matches/${mid}/regs/${uid}`,{uid,uname:u.username||'',mid,team,members,slot:filled+1,fee,at:now});
+      T.set(`matches/${mid}/teams/${uid}`,{team,members:members.map(x=>x.ign),slot:filled+1});
+      T.set(ledgerP(uid),{type:'join',amount:-fee,note:mm.title,mid,at:now})})
+  },t('joinedOk'));
+  if(ok){clearF('j_'); st.sheet={t:'match',mid}; watchRoom(mid); render()}}
 
-function seedDemo(S){
-  let sd=20261202; const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-  const TEAMS=['Team Agun','Dhaka Raiders','Sylhet Snipers','Booyah Bros','Night Wolves','Royal Bengal','Ctg Kings','Red Cobra','Silent Killers','Padma Strikers','Khulna Tigers','Storm Squad','Ghost Unit','Blaze Army','Desh Warriors','Iron Fist'];
-  const NM=['Rakib','Sakib','Shadow','Nafis','Tanvir','Arafat','Mahin','Rifat','Siam','Joy','Rafi','Ayon','Fahim','Sabbir','Tamim','Imran','Hridoy','Shuvo','Riyad','Nayeem','Sajid','Emon','Rony','Asif'];
-  const SUF=['FF','07','BD','OP','X','99','YT','Pro'];
-  const ign=i=>NM[i%NM.length]+SUF[(i*3+Math.floor(i/NM.length))%SUF.length];
-  const uidn=()=>String(1000000000+Math.floor(rnd()*8999999999));
-  const trx=()=>Array.from({length:10},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(rnd()*32)]).join('');
-  const at=(off,h,mi)=>{const d=new Date(); d.setDate(d.getDate()+off); d.setHours(h,mi,0,0); return d.getTime()};
-  const soon=Math.ceil((Date.now()+135*60e3)/3e5)*3e5;
-  S.set('config/app',{name:'বুইয়াহ কাপ',bkash:'017XX-XXXXXX',nagad:'018XX-XXXXXX',whatsapp:'017XX-XXXXXX',points:DEF_PTS,killPt:1,
-    rules:'• ম্যাচ শুরুর ১০ মিনিট আগে রুম আইডি দেওয়া হবে।\n• হ্যাক, প্যানেল বা টিমিং ধরা পড়লে সাথে সাথে বাতিল, এন্ট্রি ফি ফেরত হবে না।\n• রেজিস্ট্রেশনে দেওয়া গেমের নাম আর রুমের নাম মিলতে হবে।\n• পুরস্কার ম্যাচ শেষের ২৪ ঘণ্টার মধ্যে বিকাশ বা নগদে পাঠানো হবে।'});
-  const reg=(mid,m,uid,name,mem,status,slot,i)=>({uid,mid,team:name,members:mem,phone:'01XXX-XXXXXX',pay:m.fee?{method:i%3?'bKash':'Nagad',sender:'01XXX-XXXXXX',trx:trx()}:null,status,slot:slot||0,at:m.time-26*3600e3+i*7e5});
-  const add=(id,m,entries,extra={})=>{const n=MODES[m.mode].n; let slot=0; const res=[];
-    entries.forEach((e,i)=>{const mem=Array.from({length:n},(_,j)=>({ign:n===1?e.name:ign(i*n+j+id.length*5),ffid:uidn()}));
-      const s=e.status||'approved'; if(s==='approved'){slot++; S.set(`matches/${id}/teams/${e.uid}`,{team:e.name,members:mem.map(x=>x.ign),slot}); res.push(e)}
-      S.set(`matches/${id}/regs/${e.uid}`,reg(id,m,e.uid,e.name,mem,s,s==='approved'?slot:0,i))});
-    if(extra.results){const order=res.slice().sort(()=>rnd()-.5); m.results=order.map((e,i)=>{const pos=i+1,k=Math.max(0,Math.round((13-pos)*.7+rnd()*5-1)); return {uid:e.uid,team:e.name,pos,kills:k,pts:(DEF_PTS[i]||0)+k}})}
-    S.set('matches/'+id,{...m,filled:slot})};
-  const sq=(a,b)=>TEAMS.slice(a,b).map((name,i)=>({uid:'u'+(a+i),name}));
-  add('m1',{title:'সন্ধ্যার স্কোয়াড কাপ',mode:'squad',map:'Bermuda',time:soon,fee:100,prizes:[800,400,200],perKill:10,slots:12,status:'open'},
-    [...sq(0,9),{uid:'u12',name:'Ghost Unit',status:'pending'},{uid:'u13',name:'Blaze Army',status:'pending'},{uid:'demo-admin',name:'Fire Storm',status:'pending'}]);
-  add('m2',{title:'সলো রাশ',mode:'solo',map:'Purgatory',time:at(1,20,30),fee:20,prizes:[300,150,80],perKill:5,slots:48,status:'open'},
-    [...Array.from({length:30},(_,i)=>({uid:'s'+i,name:ign(i+40)})),{uid:'demo-admin',name:'StormBD'},{uid:'s99',name:'LoneWolfBD',status:'pending'}]);
-  S.set('matches/m2/private/room',{roomId:'4829173',pass:'boo42',at:Date.now()});
-  add('m3',{title:'ডুও নাইট',mode:'duo',map:'Kalahari',time:at(1,22,0),fee:50,prizes:[500,250,120],perKill:5,slots:24,status:'closed'},
-    Array.from({length:24},(_,i)=>({uid:'d'+i,name:`${NM[i%NM.length]} & ${NM[(i+7)%NM.length]}`})));
-  add('m4',{title:'ক্ল্যাশ স্কোয়াড শোডাউন',mode:'cs',map:'Bermuda',time:at(2,21,0),fee:200,prizes:[1500,0,0],perKill:0,slots:2,status:'open'},[{uid:'u5',name:'Royal Bengal'}]);
-  add('m5',{title:'উইকেন্ড স্কোয়াড ওয়ার',mode:'squad',map:'Bermuda',time:at(-1,21,0),fee:100,prizes:[800,400,200],perKill:10,slots:12,status:'done'},sq(0,12),{results:1});
-  add('m6',{title:'ফ্রাইডে স্কোয়াড লিগ',mode:'squad',map:'Purgatory',time:at(-3,21,30),fee:100,prizes:[800,400,200],perKill:10,slots:12,status:'done'},sq(2,14),{results:1});
-  add('m7',{title:'মিডউইক স্কোয়াড ব্যাটল',mode:'squad',map:'Kalahari',time:at(-5,21,0),fee:80,prizes:[600,300,150],perKill:8,slots:12,status:'done'},sq(1,13),{results:1});
-}
+/* ---------- admin actions ---------- */
+async function approveDep(id){await run(()=>api.tx(async T=>{
+  const dp=await T.get(`deposits/${id}`); if(!dp||dp.status!=='pending') bad(t('alreadyDone'));
+  const u=await T.get(`users/${dp.uid}`); if(!u) bad(t('noUser')); const now=Date.now();
+  T.update(`deposits/${id}`,{status:'approved',doneAt:now});
+  T.update(`users/${dp.uid}`,{deposit:(+u.deposit||0)+(+dp.amount||0)});
+  T.set(ledgerP(dp.uid),{type:'deposit',amount:+dp.amount||0,note:dp.method||'',at:now});
+}),t('approvedOk'))}
+const rejectDep=id=>run(()=>api.merge(`deposits/${id}`,{status:'rejected',doneAt:Date.now()}),t('saved'));
+const paidWd=id=>run(()=>api.merge(`withdraws/${id}`,{status:'paid',doneAt:Date.now()}),t('saved'));
+const rejectWd=id=>run(()=>api.tx(async T=>{
+  const w=await T.get(`withdraws/${id}`); if(!w||w.status!=='pending') bad(t('alreadyDone'));
+  const u=await T.get(`users/${w.uid}`); if(!u) bad(t('noUser')); const now=Date.now();
+  T.update(`withdraws/${id}`,{status:'rejected',doneAt:now});
+  T.update(`users/${w.uid}`,{winning:(+u.winning||0)+(+w.amount||0)});
+  T.set(ledgerP(w.uid),{type:'wd_refund',amount:+w.amount||0,note:w.method||'',at:now})}),t('refunded'));
+const removePlayer=(mid,uid)=>run(()=>api.tx(async T=>{
+  const m=await T.get(`matches/${mid}`),r=await T.get(`matches/${mid}/regs/${uid}`),u=await T.get(`users/${uid}`); if(!m||!r) bad(t('alreadyDone'));
+  const fee=r.fee??(+m.fee||0),now=Date.now();
+  T.del(`matches/${mid}/regs/${uid}`); T.del(`matches/${mid}/teams/${uid}`);
+  T.update(`matches/${mid}`,{filled:Math.max(0,(+m.filled||0)-1)});
+  if(u){T.update(`users/${uid}`,{deposit:(+u.deposit||0)+fee,joined:Math.max(0,(+u.joined||0)-1)}); if(fee) T.set(ledgerP(uid),{type:'refund',amount:fee,note:m.title,mid,at:now})}}),t('refunded'));
+const cancelMatch=mid=>run(()=>api.tx(async T=>{
+  const m=await T.get(`matches/${mid}`); if(!m) bad(t('alreadyDone'));
+  const ids=(st.regs[mid]||[]).map(r=>r.id),rs=[],us={};
+  for(const id of ids){const r=await T.get(`matches/${mid}/regs/${id}`); if(r) rs.push(r)}
+  for(const r of rs) us[r.id]=await T.get(`users/${r.id}`);
+  const now=Date.now();
+  for(const r of rs){const u=us[r.id],fee=r.fee??(+m.fee||0); T.del(`matches/${mid}/regs/${r.id}`); T.del(`matches/${mid}/teams/${r.id}`);
+    if(u){T.update(`users/${r.id}`,{deposit:(+u.deposit||0)+fee,joined:Math.max(0,(+u.joined||0)-1)}); if(fee) T.set(ledgerP(r.id),{type:'refund',amount:fee,note:m.title,mid,at:now})}}
+  T.update(`matches/${mid}`,{filled:0,status:'closed',cancelled:true})}),t('cancelled'));
+const payPrizes=mid=>run(()=>api.tx(async T=>{
+  const m=await T.get(`matches/${mid}`); if(!m||m.paid) bad(t('alreadyDone')); const rows=m.results||[]; if(!rows.length) bad(t('saveFirst'));
+  const per={}; for(const r of rows){if(!r.uid) continue; const p=per[r.uid]||(per[r.uid]={prize:0,win:0}); p.prize+=+r.prize||0; if(r.pos===1) p.win=1}
+  const us={}; for(const uid of Object.keys(per)) us[uid]=await T.get(`users/${uid}`);
+  const now=Date.now();
+  for(const [uid,p] of Object.entries(per)){const u=us[uid]; if(!u) continue;
+    T.update(`users/${uid}`,{winning:(+u.winning||0)+p.prize,earned:(+u.earned||0)+p.prize,wins:(+u.wins||0)+p.win});
+    if(p.prize) T.set(ledgerP(uid),{type:'prize',amount:p.prize,note:m.title,mid,at:now})}
+  T.update(`matches/${mid}`,{paid:true,paidAt:now,status:'done'})}),t('paidOk'));
+async function loadUserLedger(uid){st.adm.uled=null; sched(); try{st.adm.uled=await api.getCol(`users/${uid}/ledger`,{order:['at','desc'],limit:40})}catch(e){onErr(e); st.adm.uled=[]} sched()}
 
-/* ---------- actions ---------- */
+/* ---------- sheets & clicks ---------- */
 function openSheet(s){if(!st.sheet){try{history.pushState({sh:1},'')}catch(e){}} st.err=''; st.sheet=s; render(); const el=$('#sheet'); if(el) el.scrollTop=0}
 function closeSheet(){if(history.state&&history.state.sh){history.back()} else {st.sheet=null; st.err=''; render()}}
 window.addEventListener('popstate',()=>{if(st.sheet){st.sheet=null; st.err=''; render()}});
-window.addEventListener('hashchange',()=>{fromHash(); st.sheet=null; render(); window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{route(); st.sheet=null; st.err=''; st.confirm=null; onRoute(); render(); scrollTo(0,0)});
+function twoTap(key,fn){if(st.confirm===key){st.confirm=null; fn()} else {st.confirm=key; render(); setTimeout(()=>{if(st.confirm===key){st.confirm=null; render()}},4000)}}
 
 function act(a,v){
-  const uid=st.user&&st.user.uid;
   switch(a){
-  case 'tab': if(location.hash!=='#'+v) location.hash=v; else {st.tab=v; render(); window.scrollTo(0,0)} break;
-  case 'install': if(installEv){const ev=installEv; installEv=null; ev.prompt(); ev.userChoice.finally(()=>render())} break;
-  case 'lang': st.lang=st.lang==='bn'?'en':'bn'; try{localStorage.setItem('fft_lang',st.lang)}catch(e){} render(); break;
+  case 'go': go(v); break;
+  case 'lang': st.lang=st.lang==='bn'?'en':'bn'; ls.set('fft_lang',st.lang); render(); break;
+  case 'theme': openSheet({t:'theme'}); break;
+  case 'setth': st.th=v; ls.set('fft_th',v); render(); break;
+  case 'notices': if(st.notices[0]) ls.set('fft_seen',String(st.notices[0].at)); openSheet({t:'notices'}); break;
+  case 'rules': openSheet({t:'rules'}); break;
+  case 'helpk': openSheet({t:'help',k:v}); break;
   case 'open': if(api) watchTeams(v); openSheet({t:'match',mid:v}); break;
-  case 'reg': if(!st.user) openSheet({t:'auth',why:'needLogin',next:{t:'reg',mid:v}}); else openSheet({t:'reg',mid:v}); break;
-  case 'auth': openSheet({t:'auth'}); break;
+  case 'join': if(!st.user){ls.set('fft_next','play'); go('login'); break} if(!st.me){if(st.meReady) go('setup'); break}
+    if(api) watchTeams(v); st.err=''; if(st.sheet){st.sheet={t:'join',mid:v}; render(); const el=$('#sheet'); if(el) el.scrollTop=0} else openSheet({t:'join',mid:v}); break;
   case 'close': closeSheet(); break;
+  case 'install': if(installEv){const ev=installEv; installEv=null; ev.prompt(); ev.userChoice.finally(()=>render())} break;
+  case 'insthide': instHidden=true; ls.set('fft_inst_hide','1'); render(); break;
+  case 'copy': copyText(v); break;
+  case 'mm': st.mm=v; render(); break;
+  case 'rtog': st.open[v]=!st.open[v]; render(); break;
   case 'amode': st.authMode=st.authMode==='login'?'signup':'login'; st.err=''; render(); break;
   case 'google': run(()=>api.google()); break;
   case 'forgot': {const e=(($('#a_email')||{}).value||'').trim(); if(!e){st.err=t('needEmail'); render(); break} run(()=>api.reset(e),t('resetSent')); break}
-  case 'logout': run(()=>api.logout()); break;
-  case 'meth': st.f.g_method=v; render(); break;
-  case 'copy': copyText(v); break;
-  case 'cancel': run(()=>api.del(`matches/${v}/regs/${uid}`),t('cancelled')); break;
-  case 'rtog': st.open[v]=!st.open[v]; render(); break;
-  case 'atab': st.atab=v; st.err=''; render(); break;
-  case 'amatch': st.amid=v; st.asub='regs'; st.rf=null; st.err=''; clearF('rm_'); clearF('r_'); watchRegs(v); watchTeams(v); watchRoom(v); render(); window.scrollTo(0,0); break;
-  case 'aback': st.amid=null; render(); break;
-  case 'asub': st.asub=v; st.err=''; render(); break;
-  case 'rf': st.rf=v; render(); break;
+  case 'logout': run(()=>api.logout()).then(()=>go('play')); break;
+  case 'dmeth': st.f.d_method=v; render(); break;
+  case 'wmeth': st.f.w_method=v; render(); break;
+  /* admin */
+  case 'atab': st.adm.tab=v; st.err=''; st.confirm=null; onRoute(); render(); break;
+  case 'dapp': approveDep(v); break;
+  case 'drej': twoTap('drej'+v,()=>rejectDep(v)); break;
+  case 'wpaid': paidWd(v); break;
+  case 'wrej': twoTap('wrej'+v,()=>rejectWd(v)); break;
+  case 'amatch': st.adm.mid=v; st.adm.msub='players'; st.err=''; clearF('rm_'); clearF('r_'); watchRegs(v); watchTeams(v); watchRoom(v); render(); scrollTo(0,0); break;
+  case 'aback': st.adm.mid=null; render(); break;
+  case 'asub': st.adm.msub=v; st.err=''; render(); break;
   case 'anew': clearF('m_'); openSheet({t:'medit'}); break;
   case 'aedit': clearF('m_'); openSheet({t:'medit',mid:v}); break;
-  case 'astat': {const id=st.amid; run(()=>api.merge(`matches/${id}`,{status:v}),t('saved')); break}
-  case 'adel': if(st.confirm==='del'+v){st.confirm=null; st.amid=null; run(()=>api.del(`matches/${v}`))} else {st.confirm='del'+v; render(); setTimeout(()=>{if(st.confirm==='del'+v){st.confirm=null; render()}},4000)} break;
-  case 'appr': approve(st.amid,v); break;
-  case 'rej': setStatus(st.amid,v,'rejected'); break;
-  case 'rdel': setStatus(st.amid,v,'delete'); break;
+  case 'astat': {const id=st.adm.mid; run(()=>api.merge(`matches/${id}`,{status:v}),t('saved')); break}
+  case 'adel': twoTap('del'+v,()=>{st.adm.mid=null; run(()=>api.del(`matches/${v}`))}); break;
+  case 'acancel': twoTap('cancel'+v,()=>cancelMatch(v)); break;
+  case 'arm': twoTap('rm'+v,()=>removePlayer(st.adm.mid,v)); break;
+  case 'apay': twoTap('pay'+v,()=>payPrizes(v)); break;
   case 'copywa': {const m=byId(v),r=st.room[v]; if(!m||!r){toast(t('roomWait'));break}
-    copyText(`${m.title}\n${t('mode')[m.mode]} · ${m.map} · ${when(m.time)}\n${t('roomId')}: ${r.roomId}\n${t('pass')}: ${r.pass}`); break}
+    copyText(`${m.title}\n${when(m.time)}\n${t('roomId')}: ${r.roomId}\n${t('pass')}: ${r.pass}`); break}
+  case 'mnew': clearF('mo_'); openSheet({t:'mode'}); break;
+  case 'medit2': clearF('mo_'); openSheet({t:'mode',id:v}); break;
+  case 'mdel': twoTap('mdel'+v,()=>run(()=>api.del(`modes/${v}`),t('saved')).then(ok=>{if(ok) closeSheet()})); break;
+  case 'uload': loadUsers(); break;
+  case 'uopen': clearF('ua_'); openSheet({t:'user',uid:v}); loadUserLedger(v); break;
+  case 'uaf': st.f.ua_f=v; render(); break;
+  case 'ndel': twoTap('nd'+v,()=>run(()=>api.del(`notices/${v}`),t('saved'))); break;
   }}
 
-function approve(mid,uid){const m=byId(mid),r=(st.regs[mid]||[]).find(x=>x.id===uid); if(!m||!r) return;
-  const teams=(st.teams[mid]||[]).filter(x=>x.id!==uid);
-  if(teams.length>=m.slots){toast(t('full2'),'bad'); return}
-  const used=new Set(teams.map(x=>x.slot)); let slot=1; while(used.has(slot)) slot++;
-  run(()=>api.batch([
-    {op:'merge',path:`matches/${mid}/regs/${uid}`,data:{status:'approved',slot}},
-    {op:'set',path:`matches/${mid}/teams/${uid}`,data:{team:r.team,members:(r.members||[]).map(x=>x.ign),slot}},
-    {op:'merge',path:`matches/${mid}`,data:{filled:teams.length+1}}]))}
-function setStatus(mid,uid,s){const teams=(st.teams[mid]||[]).filter(x=>x.id!==uid);
-  run(()=>api.batch([s==='delete'?{op:'del',path:`matches/${mid}/regs/${uid}`}:{op:'merge',path:`matches/${mid}/regs/${uid}`,data:{status:s,slot:0}},
-    {op:'del',path:`matches/${mid}/teams/${uid}`},{op:'merge',path:`matches/${mid}`,data:{filled:teams.length}}]))}
-
 async function submit(form){
-  const g=k=>((form.elements[k]||{}).value||'').trim(),kind=form.dataset.form,v=form.dataset.v;
-  if(kind==='auth'){const e=g('a_email'),p=g('a_pass'); if(!e||!p){st.err=t('req'); render(); return}
-    const ok=await run(()=>st.authMode==='signup'?api.signup(e,p):api.login(e,p)); if(ok) delete st.f.a_pass; return}
-  if(kind==='reg'){const m=byId(v),uid=st.user&&st.user.uid; if(!m||!uid) return; const n=MODES[m.mode].n,fee=+m.fee||0;
-    const ok=await run(async()=>{
-      const members=[]; for(let i=0;i<n;i++){const ign=g('g_ign'+i),id=digits(g('g_id'+i)); if(!ign||!id) bad(t('req')); if(id.length<8||id.length>12) bad(t('badUid')); members.push({ign,ffid:id})}
-      const team=n>1?g('g_team'):members[0].ign; if(!team) bad(t('req'));
-      const phone=normPhone(g('g_phone')); if(!/^01\d{9}$/.test(phone)) bad(t('badPhone'));
-      let pay=null; if(fee){const meth=form.querySelector('.pay .seg [aria-pressed=true]'),method=meth?meth.dataset.v:(st.cfg.bkash?'bKash':'Nagad'),sender=normPhone(g('g_sender')),trx=g('g_trx').toUpperCase().replace(/\s/g,'');
-        if(!/^01\d{9}$/.test(sender)) bad(t('badPhone')); if(trx.length<6) bad(t('badTrx')); pay={method,sender,trx}}
-      if((m.filled||0)>=m.slots) bad(t('full2'));
-      await api.set(`matches/${v}/regs/${uid}`,{uid,mid:v,team,members,phone,pay,status:'pending',slot:0,at:Date.now()})},t('regSent'));
-    if(ok){clearF('g_'); st.sheet={t:'match',mid:v}; if(api) watchTeams(v); render()} return}
-  if(kind==='room'){const id=g('rm_id'),pass=g('rm_pass');
-    run(async()=>{if(!id||!pass) bad(t('req')); await api.set(`matches/${v}/private/room`,{roomId:id,pass,at:Date.now()})},t('roomSent')); return}
-  if(kind==='res'){const m=byId(v),tm=st.teams[v]||[];
-    run(async()=>{const rows=[],seen=new Set();
-      for(const x of tm){const pos=parseInt(g('r_p_'+x.id),10)||0,k=parseInt(g('r_k_'+x.id),10)||0; if(!pos) continue; if(seen.has(pos)) bad(t('dupPos')); seen.add(pos); rows.push({uid:x.id,team:x.team,pos,kills:k,pts:calcPts(pos,k)})}
-      if(!rows.length) bad(t('req')); rows.sort((a,b)=>a.pos-b.pos); await api.merge(`matches/${v}`,{results:rows,status:'done'})},t('resDone')); return}
-  if(kind==='set'){const pts=g('s_pts').split(/[,\s،]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
-    run(()=>api.merge('config/app',{name:g('s_name'),bkash:g('s_bkash'),nagad:g('s_nagad'),whatsapp:g('s_wa'),rules:g('s_rules'),points:pts.length?pts:DEF_PTS,killPt:Math.max(0,parseInt(g('s_kp'),10)||0)}),t('saved')); return}
-  if(kind==='match'){const int=k=>Math.max(0,parseInt(digits(g(k)),10)||0);
-    const ok=await run(async()=>{const title=g('m_title'),time=new Date(g('m_time')).getTime(),mode=g('m_mode')||'squad'; if(!title||!time) bad(t('req'));
-      const data={title,mode,map:g('m_map')||'Bermuda',time,fee:int('m_fee'),slots:Math.max(1,int('m_slots')||MODES[mode].s),prizes:[0,1,2].map(i=>int('m_p'+i)),perKill:int('m_pk')};
+  const g=k=>((form.elements[k]||{}).value||'').trim(),kind=form.dataset.form,v=form.dataset.v,uid=st.user&&st.user.uid;
+  if(kind==='auth'){const e=g('a_email'),p=g('a_pass'),su=st.authMode==='signup';
+    await run(async()=>{ if(!e||!p) bad(t('req'));
+      if(su){const uname=g('a_user').toLowerCase(),phone=normPhone(g('a_phone'));
+        if(!/^[a-z0-9_.]{3,20}$/.test(uname)) bad(t('badUname')); if(!okPhone(phone)) bad(t('badPhone')); if(!form.elements.a_agree.checked) bad(t('mustAgree'));
+        st.pendingProfile={uname,phone}; try{await api.signup(e,p)}catch(x){st.pendingProfile=null; throw x}}
+      else await api.login(e,p)});
+    delete st.f.a_pass; return}
+  if(kind==='setup'){await run(()=>createProfile({uname:g('u_user'),phone:g('u_phone'),ffName:g('u_ffn'),ffUid:g('u_ffu')})); return}
+  if(kind==='join') return doJoin(form);
+  if(kind==='dep'){const c=st.cfg,min=+c.minDeposit||0;
+    const ok=await run(async()=>{const amt=toInt(g('d_amt')),sender=normPhone(g('d_sender')),trx=g('d_trx').toUpperCase().replace(/\s/g,'');
+      if(!amt) bad(t('req')); if(min&&amt<min) bad(t('lowAmt')(tk(min))); if(!okPhone(sender)) bad(t('badPhone')); if(trx.length<6) bad(t('badTrx'));
+      await api.set(`deposits/${api.newId('deposits')}`,{uid,uname:st.me.username,amount:amt,method:form.dataset.m,sender,trx,status:'pending',at:Date.now()})},t('depSent'));
+    if(ok) clearF('d_'); return}
+  if(kind==='wd'){const min=+st.cfg.minWithdraw||0;
+    const ok=await run(async()=>{const amt=toInt(g('w_amt')),num=normPhone(g('w_num')),method=form.dataset.m;
+      if(!amt) bad(t('req')); if(min&&amt<min) bad(t('lowAmt')(tk(min))); if(!okPhone(num)) bad(t('badPhone'));
+      await api.tx(async T=>{const u=await T.get(`users/${uid}`),win=+u.winning||0; if(amt>win) bad(t('wdMore'));
+        const wid=api.newId('withdraws'),now=Date.now();
+        T.set(`withdraws/${wid}`,{uid,uname:u.username||'',amount:amt,method,number:num,status:'pending',at:now});
+        T.update(`users/${uid}`,{winning:win-amt,lastWd:wid});
+        T.set(ledgerP(uid),{type:'withdraw',amount:-amt,note:method,wid,at:now})})},t('wdSent'));
+    if(ok) clearF('w_'); return}
+  if(kind==='edit'){await run(async()=>{const phone=normPhone(g('e_p')),ffUid=digits(g('e_i'));
+      if(phone&&!okPhone(phone)) bad(t('badPhone')); if(ffUid&&(ffUid.length<8||ffUid.length>12)) bad(t('badUid'));
+      await api.merge(`users/${uid}`,{phone,ffName:g('e_n').slice(0,20),ffUid})},t('saved')); return}
+  /* admin forms */
+  if(kind==='room'){await run(async()=>{const id=g('rm_id'),pass=g('rm_pass'); if(!id||!pass) bad(t('req')); await api.set(`matches/${v}/private/room`,{roomId:id,pass,at:Date.now()})},t('roomSent')); return}
+  if(kind==='res'){const m=byId(v),regs=st.regs[v]||[];
+    await run(async()=>{const rows=[],seen=new Set();
+      for(const x of regs){const pos=parseInt(g('r_p_'+x.id),10)||0,k=parseInt(g('r_k_'+x.id),10)||0; if(!pos) continue; if(seen.has(pos)) bad(t('dupPos')); seen.add(pos);
+        const zr=g('r_z_'+x.id),prize=zr===''?autoPrize(m,pos,k):toInt(zr);
+        rows.push({uid:x.id,team:x.team,pos,kills:k,pts:pos>0?((Array.isArray(st.cfg.points)&&st.cfg.points.length?st.cfg.points:DEF_PTS)[pos-1]||0)+k*(st.cfg.killPt===undefined?1:+st.cfg.killPt):0,prize})}
+      if(!rows.length) bad(t('req')); rows.sort((a,b)=>a.pos-b.pos); await api.merge(`matches/${v}`,{results:rows,status:'done'})},t('resSaved')); return}
+  if(kind==='set'){const pts=g('c_pts').split(/[,\s،]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
+    await run(()=>api.merge('config/app',{name:g('c_name'),bkash:g('c_bkash'),nagad:g('c_nagad'),rocket:g('c_rocket'),whatsapp:g('c_wa'),minDeposit:toInt(g('c_mindep')),minWithdraw:toInt(g('c_minwd')),rules:g('c_rules'),points:pts.length?pts:DEF_PTS,killPt:toInt(g('c_kp'))}),t('saved')); return}
+  if(kind==='notice'){const ok=await run(async()=>{const tx=g('n_text'); if(!tx) bad(t('req')); await api.set(`notices/${api.newId('notices')}`,{text:tx,at:Date.now()})},t('saved')); if(ok) clearF('n_'); return}
+  if(kind==='adj'){const fld=fv('ua_f','deposit');
+    const ok=await run(async()=>{const d=intSigned(g('ua_amt')),note=g('ua_note'); if(!d) bad(t('req'));
+      await api.tx(async T=>{const u=await T.get(`users/${v}`); if(!u) bad(t('noUser')); const nv=(+u[fld]||0)+d; if(nv<0) bad(t('negBal'));
+        T.update(`users/${v}`,{[fld]:nv}); T.set(ledgerP(v),{type:'adjust',amount:d,note:note||fld,at:Date.now()})})},t('saved'));
+    if(ok){clearF('ua_amt'); clearF('ua_note'); const u=(st.adm.users||[]).find(x=>x.id===v); if(u){try{Object.assign(u,await api.getDoc(`users/${v}`))}catch(e){}} loadUserLedger(v)} return}
+  if(kind==='match'){
+    const ok=await run(async()=>{const title=g('m_title'),time=new Date(g('m_time')).getTime(),modeId=g('m_mode'); if(!title||!time) bad(t('req'));
+      const mo=st.modes.find(x=>x.id===modeId),old=v?byId(v):null,team=mo?+mo.team||1:(old?teamOf(old):4);
+      const data={title,modeId,team,map:g('m_map')||'Bermuda',time,fee:toInt(g('m_fee')),slots:Math.max(1,toInt(g('m_slots'))||12),prizes:[0,1,2].map(i=>toInt(g('m_p'+i))),perKill:toInt(g('m_pk'))};
+      if(old&&(+old.filled||0)>0&&data.fee!==(+old.fee||0)) data.fee=+old.fee||0;
       if(v) await api.merge(`matches/${v}`,data); else await api.set(`matches/${api.newId('matches')}`,{...data,filled:0,status:'open',createdAt:Date.now()})},t('saved'));
     if(ok){clearF('m_'); closeSheet()} return}
+  if(kind==='mode'){
+    const ok=await run(async()=>{const title=g('mo_title'); if(!title) bad(t('req'));
+      const old=v?st.modes.find(x=>x.id===v):null,img=st.f.mo_img!==undefined?st.f.mo_img:(old?old.img||'':'');
+      const data={title,team:parseInt(g('mo_team'),10)||1,order:toInt(g('mo_order'))||1,active:!!form.elements.mo_act.checked,img};
+      await api.set(`modes/${v||api.newId('modes')}`,data)},t('saved'));
+    if(ok){clearF('mo_'); closeSheet()} return}
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(!b||b.disabled) return; e.preventDefault(); act(b.dataset.a,b.dataset.v)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault(); act(e.target.dataset.a,e.target.dataset.v)} if(e.key==='Escape'&&st.sheet) closeSheet()});
-document.addEventListener('input',e=>{const x=e.target; if(x.id&&x.hasAttribute('data-f')){st.f[x.id]=x.value; if(x.dataset.live) sched()}});
-document.addEventListener('change',e=>{const x=e.target; if(x.id==='m_mode'){st.f.m_mode=x.value; st.f.m_slots=String(MODES[x.value].s); render()}});
+document.addEventListener('input',e=>{const x=e.target; if(x.id&&x.hasAttribute('data-f')){st.f[x.id]=x.type==='checkbox'?x.checked:x.value; if(x.dataset.q){st.adm.q=x.value; sched()} else if(x.dataset.live) sched()}});
+document.addEventListener('change',async e=>{const x=e.target;
+  if(x.id==='m_mode'){st.f.m_mode=x.value; const mo=st.modes.find(y=>y.id===x.value); if(mo) st.f.m_slots=String({1:48,2:24,4:12}[+mo.team||1]||12); render()}
+  if(x.id==='mo_file'&&x.files&&x.files[0]){try{st.f.mo_img=await shrinkImage(x.files[0]); render()}catch(err){toast(t('imgBig'),'bad')}}});
 document.addEventListener('submit',e=>{e.preventDefault(); submit(e.target)});
 setInterval(()=>{if(!st.sheet||st.sheet.t==='match') sched()},30000);
 
-/* ---------- install as app ---------- */
-let installEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEv=e; sched()});
 window.addEventListener('appinstalled',()=>{installEv=null; sched()});
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!DEMO){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
@@ -765,15 +1210,18 @@ async function boot(){
   try{api=DEMO?demoApi():await liveApi(FIREBASE_CONFIG)}catch(e){console.error(e); st.slow=true; render(); return}
   const timer=setTimeout(()=>{if(!st.ready){st.slow=true; sched()}},10000);
   api.watchDoc('config/app',c=>{st.cfg=c||{}; sched()},onErr);
-  api.watchCol('matches',{order:['time','desc'],limit:40},a=>{st.matches=a; st.ready=true; st.slow=false; clearTimeout(timer); syncMy(); sched()},e=>{onErr(e); st.slow=true; sched()});
+  api.watchCol('modes',{},a=>{st.modes=a; sched()},onErr);
+  api.watchCol('matches',{order:['time','desc'],limit:60},a=>{st.matches=a; st.ready=true; st.slow=false; clearTimeout(timer); syncMy(); sched()},e=>{onErr(e); st.slow=true; sched()});
+  api.watchCol('notices',{order:['at','desc'],limit:10},a=>{st.notices=a; sched()},onErr);
   api.onAuth(u=>{st.user=u;
     st.admin=!!u&&(DEMO||(u.verified&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase())));
-    resetUser(); syncMy();
-    if(u&&st.sheet&&st.sheet.t==='auth'){st.sheet=st.sheet.next||null; st.err=''; if(!st.sheet&&history.state&&history.state.sh) history.back()}
-    if(!st.admin&&st.tab==='admin') st.tab='matches';
-    sched()});
+    resetUser();
+    if(u){watchMe(); syncMy(); if(st.admin) watchAdmin(); if(st.sub==='login'){const nx=ls.get('fft_next')||'profile'; ls.set('fft_next',''); go(nx)}}
+    if(!st.admin&&st.tab==='admin') go('play');
+    onRoute(); sched()});
 }
 boot();
+
 </script>
 </body>
 </html>
