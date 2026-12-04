@@ -316,6 +316,15 @@ code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .inst p{margin:4px 0 0;font-size:15px}
 .inst .acts{margin-top:10px}
 .inst .x{position:absolute;top:8px;right:8px;margin:0}
+/* install popup */
+.instpop{text-align:center}
+.instpop>img{width:112px;height:112px;border-radius:28px;object-fit:cover;border:2px solid var(--line);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent);margin:6px auto 10px;display:block}
+.instpop .sh2{padding-right:0}
+.instpop .muted{margin:0}
+.perks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;text-align:start}
+.perks li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600}
+.perks svg{width:22px;height:22px;color:var(--acc2)}
+.instpop .stbox{text-align:start}
 /* theme swatches */
 .ths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .ths button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;display:grid;justify-items:center;gap:8px;font-weight:600}
@@ -356,7 +365,7 @@ code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <noscript><p style="padding:16px">এই অ্যাপ চালাতে JavaScript চালু করুন। Please enable JavaScript.</p></noscript>
 <script type="module">
 const L = {
-bn:{appDefault:'RXV TOUR',modeMoney:'এন্ট্রি ফি আর প্রাইজ মানি',modePrizeHint:'এই মোডে নতুন ম্যাচ বানালে এই ফি আর পুরস্কার নিজে থেকে বসে যাবে। দরকার হলে ম্যাচে আলাদা করে বদলানো যাবে।',prizeCount:'কতজন পুরস্কার পাবে',applyOpen:'এই মোডের যে ম্যাচগুলোতে এখনো কেউ জয়েন করেনি, সেগুলোতেও নতুন ফি আর পুরস্কার বসাও',appliedN:n=>`${n}টি ম্যাচে নতুন ফি আর পুরস্কার বসানো হয়েছে`,modeLine:(f,p)=>`এন্ট্রি ${f} · পুরস্কার ${p}`,fromMode:'মোড বাছলে সেই মোডের ফি আর পুরস্কার নিজে থেকে বসবে।',feeLocked:'প্লেয়ার জয়েন করে ফেলেছে, তাই ফি বদলানো যাবে না।',authTag:'ফ্রি ফায়ার টুর্নামেন্টে খেলুন, পুরস্কার জিতুন',tabLogin:'সাইন ইন',tabSignup:'রেজিস্টার',stayIn:'একবার সাইন ইন করলে পরের বার আর লাগবে না, অ্যাপ সরাসরি খুলবে।',retry:'আবার চেষ্টা করুন',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
+bn:{appDefault:'RXV TOUR',popTitle:n=>`${n} অ্যাপ ডাউনলোড করুন`,popSub:'ফোনে অ্যাপ রাখলে এক চাপে খুলবে, ব্রাউজার লাগবে না।',perk1:'হোম স্ক্রিনে নিজের আইকন',perk2:'রুম আইডি আর রেজাল্ট দ্রুত দেখা',perk3:'ওয়ালেট আর ম্যাচ সবসময় হাতের কাছে',later:'পরে',modeMoney:'এন্ট্রি ফি আর প্রাইজ মানি',modePrizeHint:'এই মোডে নতুন ম্যাচ বানালে এই ফি আর পুরস্কার নিজে থেকে বসে যাবে। দরকার হলে ম্যাচে আলাদা করে বদলানো যাবে।',prizeCount:'কতজন পুরস্কার পাবে',applyOpen:'এই মোডের যে ম্যাচগুলোতে এখনো কেউ জয়েন করেনি, সেগুলোতেও নতুন ফি আর পুরস্কার বসাও',appliedN:n=>`${n}টি ম্যাচে নতুন ফি আর পুরস্কার বসানো হয়েছে`,modeLine:(f,p)=>`এন্ট্রি ${f} · পুরস্কার ${p}`,fromMode:'মোড বাছলে সেই মোডের ফি আর পুরস্কার নিজে থেকে বসবে।',feeLocked:'প্লেয়ার জয়েন করে ফেলেছে, তাই ফি বদলানো যাবে না।',authTag:'ফ্রি ফায়ার টুর্নামেন্টে খেলুন, পুরস্কার জিতুন',tabLogin:'সাইন ইন',tabSignup:'রেজিস্টার',stayIn:'একবার সাইন ইন করলে পরের বার আর লাগবে না, অ্যাপ সরাসরি খুলবে।',retry:'আবার চেষ্টা করুন',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
 tPlay:'খেলা',tMy:'আমার ম্যাচ',tRes:'রেজাল্ট',tProf:'প্রোফাইল',tAdm:'অ্যাডমিন',
 login:'লগইন',logout:'লগআউট',loading:'লোড হচ্ছে…',slow:'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।',err:'কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।',denied:'এই কাজের অনুমতি নেই।',req:'সব ঘর পূরণ করুন।',saved:'সেভ হয়েছে',copied:'কপি হয়েছে',copy:'কপি',details:'বিস্তারিত',
 modesTitle:'গেম মোড',nAvail:n=>`${n}টি মোড`,activeN:n=>`${n}টি ম্যাচ চালু`,allMatches:'সব ম্যাচ দেখুন',noModeMatch:'এই মোডে এখন কোনো ম্যাচ নেই। নতুন ম্যাচ এলে এখানে দেখাবে।',noMatch:'এখনো কোনো ম্যাচ নেই।',otherMatches:'অন্যান্য ম্যাচ',
@@ -395,7 +404,7 @@ resHint:'পজিশন আর কিল দিন। পুরস্কার 
 modeNew:'নতুন মোড',modeTitle:'মোডের নাম',teamSize:'টিম সাইজ',image:'ছবি',pickImg:'ছবি বাছুন',order:'ক্রম (ছোট সংখ্যা আগে দেখাবে)',active:'চালু রাখুন',imgBig:'ছবিটা পড়া গেল না, অন্য ছবি দিন।',imgTip:'চওড়া বা বর্গাকার ছবি ভালো মানায়।',
 search:'খুঁজুন: ইউজারনেম, ইমেইল বা নম্বর',adjust:'ব্যালেন্স সমন্বয়',field:'কোন ব্যালেন্স',delta:'পরিমাণ (+ দিলে যোগ, − দিলে কাটবে)',note:'কারণ',apply:'প্রয়োগ করুন',negBal:'ব্যালেন্স শূন্যের নিচে যেতে পারবে না।',userCount:n=>`${n} জন প্লেয়ার`,refresh:'রিফ্রেশ',
 noticeNew:'নতুন নোটিশ',publish:'প্রকাশ করুন',appName:'অ্যাপের নাম',bkash:'বিকাশ নম্বর',nagad:'নগদ নম্বর',rocket:'রকেট নম্বর',wa:'অ্যাডমিনের WhatsApp নম্বর',minDep:'সর্বনিম্ন অ্যাড মানি (৳)',minWd:'সর্বনিম্ন উইথড্র (৳)',refBonus:'রেফারকারীর বোনাস (৳)',newBonus:'নতুন প্লেয়ারের বোনাস (৳)',rulesTxt:'টুর্নামেন্টের নিয়ম',ptsT:'পজিশন পয়েন্ট (১ম থেকে, কমা দিয়ে)',killPt:'প্রতি কিলে পয়েন্ট',notAdmin:'এই পাতা শুধু অ্যাডমিনের জন্য।',noUser:'প্লেয়ার পাওয়া যায়নি।',alreadyDone:'এটা আগেই করা হয়েছে।'},
-en:{appDefault:'RXV TOUR',modeMoney:'Entry fee and prize money',modePrizeHint:'New matches in this mode get this fee and these prizes automatically. You can still change them for a single match.',prizeCount:'How many places win a prize',applyOpen:'Also put the new fee and prizes on this mode’s matches that nobody has joined yet',appliedN:n=>`New fee and prizes set on ${n} matches`,modeLine:(f,p)=>`Entry ${f} · Prize ${p}`,fromMode:'Picking a mode fills in that mode’s fee and prizes.',feeLocked:'Players have joined, so the fee cannot change.',authTag:'Play Free Fire tournaments, win prizes',tabLogin:'Sign in',tabSignup:'Register',stayIn:'Sign in once and the app opens straight away next time.',retry:'Try again',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
+en:{appDefault:'RXV TOUR',popTitle:n=>`Download the ${n} app`,popSub:'Keep the app on your phone: it opens in one tap, no browser needed.',perk1:'Its own icon on your home screen',perk2:'Room IDs and results in a tap',perk3:'Wallet and matches always at hand',later:'Later',modeMoney:'Entry fee and prize money',modePrizeHint:'New matches in this mode get this fee and these prizes automatically. You can still change them for a single match.',prizeCount:'How many places win a prize',applyOpen:'Also put the new fee and prizes on this mode’s matches that nobody has joined yet',appliedN:n=>`New fee and prizes set on ${n} matches`,modeLine:(f,p)=>`Entry ${f} · Prize ${p}`,fromMode:'Picking a mode fills in that mode’s fee and prizes.',feeLocked:'Players have joined, so the fee cannot change.',authTag:'Play Free Fire tournaments, win prizes',tabLogin:'Sign in',tabSignup:'Register',stayIn:'Sign in once and the app opens straight away next time.',retry:'Try again',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
 tPlay:'Play',tMy:'My Matches',tRes:'Results',tProf:'Profile',tAdm:'Admin',
 login:'Log in',logout:'Log out',loading:'Loading…',slow:'Cannot reach the server. Check your internet.',err:'Something went wrong, please try again.',denied:'You do not have permission for this.',req:'Please fill in every field.',saved:'Saved',copied:'Copied',copy:'Copy',details:'Details',
 modesTitle:'Game modes',nAvail:n=>`${n} available`,activeN:n=>`${n} matches active`,allMatches:'See all matches',noModeMatch:'No matches in this mode right now. New ones will show up here.',noMatch:'No matches yet.',otherMatches:'Other matches',
@@ -698,17 +707,23 @@ function nav(){const it=[['play','tPlay',I.play],['my','tMy',I.trophy],['results
   return `<nav class="nav" aria-label="Tabs"><div>${it.map(([id,k,ic])=>`<a href="#${id}"${st.tab===id?' aria-current="page"':''}>${ic}<span>${t(k)}</span>${id==='my'&&rooms?badge(rooms):''}${id==='admin'&&pend?badge(pend):''}</a>`).join('')}</div></nav>`}
 
 let installEv=null,instHidden=ls.get('fft_inst_hide')==='1';
+function instAdvice(){
+  const link=`<button class="btn ghost" data-a="copy" data-v="${esc(location.href.split('#')[0])}">${I.copy}${t('copyLink')}</button>`;
+  if(installEv) return {how:t('instReady'),btn:`<button class="btn" data-a="install">${I.down}${t('instBtn')}</button>`,tip:t('instShortcut')};
+  if(IN_APP) return {how:t('instInApp'),btn:link,tip:''};
+  if(IOS){const other=/CriOS|FxiOS|EdgiOS/.test(UA); return {how:other?t('instIosOther'):t('instIos'),btn:other?link:'',tip:''}}
+  if(/SamsungBrowser/.test(UA)) return {how:t('instSamsung'),btn:'',tip:''};
+  if(OTHER_BROWSER) return {how:t('instOther'),btn:link,tip:''};
+  return {how:t('instMenu'),btn:'',tip:t('instShortcut')}}
 function instCard(){
   if(isStandalone()||instHidden||(DEMO&&!installEv)) return '';
-  const link=`<button class="btn ghost sm" data-a="copy" data-v="${esc(location.href.split('#')[0])}">${I.copy}${t('copyLink')}</button>`;
-  let how,btn='',tip='';
-  if(installEv){how=t('instReady'); btn=`<button class="btn sm" data-a="install">${t('instBtn')}</button>`; tip=t('instShortcut')}
-  else if(IN_APP){how=t('instInApp'); btn=link}
-  else if(IOS) {how=/CriOS|FxiOS|EdgiOS/.test(UA)?t('instIosOther'):t('instIos'); if(/CriOS|FxiOS|EdgiOS/.test(UA)) btn=link}
-  else if(/SamsungBrowser/.test(UA)) how=t('instSamsung');
-  else if(OTHER_BROWSER){how=t('instOther'); btn=link}
-  else {how=t('instMenu'); tip=t('instShortcut')}
-  return `<aside class="inst"><img src="icon-192.png" alt="" width="52" height="52"><div><h3>${t('instTitle')}</h3><p>${how}</p>${tip?`<p class="muted small">${tip}</p>`:''}${btn?`<div class="acts">${btn}</div>`:''}</div><button class="x" data-a="insthide" aria-label="Close">${I.x}</button></aside>`}
+  const a=instAdvice();
+  return `<aside class="inst"><img src="icon-192.png" alt="" width="52" height="52"><div><h3>${t('instTitle')}</h3><p>${a.how}</p>${a.tip?`<p class="muted small">${a.tip}</p>`:''}${a.btn?`<div class="acts">${a.btn.replace('class="btn"','class="btn sm"').replace('class="btn ghost"','class="btn ghost sm"')}</div>`:''}</div><button class="x" data-a="insthide" aria-label="Close">${I.x}</button></aside>`}
+function installSheet(){const a=instAdvice(),name=st.cfg.name||t('appDefault');
+  return `<div class="instpop"><img src="icon-512.png" alt=""><h2 class="sh2">${t('popTitle')(esc(name))}</h2><p class="muted">${t('popSub')}</p>
+  <ul class="perks"><li>${I.play}${t('perk1')}</li><li>${I.bell}${t('perk2')}</li><li>${I.wallet}${t('perk3')}</li></ul>
+  <div class="stbox"><p>${a.how}</p>${a.tip?`<p class="muted small">${a.tip}</p>`:''}</div>
+  <div class="acts" style="justify-content:center;margin-top:16px">${a.btn?a.btn.replace('class="btn"','class="btn full"').replace('class="btn ghost"','class="btn ghost full"'):''}<button class="btn soft full" data-a="close">${t('later')}</button></div></div>`}
 
 const modeLine=m=>m.fee!==undefined?`<small class="mline">${t('modeLine')(m.fee?tk(m.fee):t('free'),tk(sum(m.prizes)))}</small>`:'';
 function modeCard(m){const c=st.matches.filter(x=>x.modeId===m.id&&x.status!=='done').length,img=safeImg(m.img);
@@ -1002,7 +1017,7 @@ function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId
 
 /* ---------- render ---------- */
 function sheet(){if(!st.sheet) return ''; const s=st.sheet;
-  const body=s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
+  const body=s.t==='install'?installSheet():s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
   return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${I.x}</button>${body}</section>`}
 function gateView(){
   if(!st.authChecked||(st.user&&!st.meReady)) return splash();
@@ -1279,7 +1294,12 @@ document.addEventListener('submit',e=>{e.preventDefault(); submit(e.target)});
 setInterval(()=>{if(!st.sheet||st.sheet.t==='match') sched()},30000);
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEv=e; sched()});
-window.addEventListener('appinstalled',()=>{installEv=null; sched()});
+window.addEventListener('appinstalled',()=>{installEv=null; ls.set('fft_installed','1'); if(st.sheet&&st.sheet.t==='install') closeSheet(); sched()});
+/* install popup: on a normal browser visit, at most once a day, until the app is installed */
+function maybeInstallPopup(){
+  if(isStandalone()||ls.get('fft_installed')==='1'||(DEMO&&!installEv)||st.sheet) return;
+  const last=+ls.get('fft_pop')||0; if(Date.now()-last<20*3600e3) return;
+  ls.set('fft_pop',String(Date.now())); openSheet({t:'install'})}
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!DEMO){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
 /* ---------- boot ---------- */
@@ -1292,6 +1312,7 @@ async function boot(){
   api.watchCol('modes',{},a=>{st.modes=a; sched()},onErr);
   api.watchCol('matches',{order:['time','desc'],limit:60},a=>{st.matches=a; st.ready=true; st.slow=false; clearTimeout(timer); syncMy(); sched()},e=>{onErr(e); st.slow=true; sched()});
   api.watchCol('notices',{order:['at','desc'],limit:10},a=>{st.notices=a; sched()},onErr);
+  setTimeout(maybeInstallPopup,1800);
   api.onAuth(u=>{st.user=u; st.authChecked=true; if(st.ready) clearTimeout(slowT);
     st.admin=!!u&&(DEMO?u.uid==='demo-admin':(u.verified&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase())));
     resetUser();
