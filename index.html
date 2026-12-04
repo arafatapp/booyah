@@ -76,6 +76,18 @@ img{max-width:100%}
 .pagehead h1{font-size:28px;font-weight:800}
 .back{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);flex:none}
 .back svg{width:22px;height:22px}
+/* banners */
+.bans{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;margin-bottom:12px;align-items:flex-start}
+.bans::-webkit-scrollbar{display:none}
+.ban{flex:0 0 100%;scroll-snap-align:center;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:block}
+.ban img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.dots{display:flex;justify-content:center;gap:4px;margin:-4px 0 12px}
+.dots button{width:28px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--line);transition:.2s}
+.dots button[aria-current]::before{width:22px;background:var(--acc)}
+.banprev{display:block;width:100%;height:auto;max-height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.banempty{height:140px;border:1.5px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mut)}
+.banempty svg{width:36px;height:36px}
 /* notice strip */
 .notice{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:14px;padding:12px 14px;font-size:15px}
 .notice svg{width:20px;height:20px;color:var(--gold);margin-top:2px}
@@ -365,7 +377,7 @@ code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <noscript><p style="padding:16px">এই অ্যাপ চালাতে JavaScript চালু করুন। Please enable JavaScript.</p></noscript>
 <script type="module">
 const L = {
-bn:{appDefault:'RXV TOUR',popTitle:n=>`${n} অ্যাপ ডাউনলোড করুন`,popSub:'ফোনে অ্যাপ রাখলে এক চাপে খুলবে, ব্রাউজার লাগবে না।',perk1:'হোম স্ক্রিনে নিজের আইকন',perk2:'রুম আইডি আর রেজাল্ট দ্রুত দেখা',perk3:'ওয়ালেট আর ম্যাচ সবসময় হাতের কাছে',later:'পরে',modeMoney:'এন্ট্রি ফি আর প্রাইজ মানি',modePrizeHint:'এই মোডে নতুন ম্যাচ বানালে এই ফি আর পুরস্কার নিজে থেকে বসে যাবে। দরকার হলে ম্যাচে আলাদা করে বদলানো যাবে।',prizeCount:'কতজন পুরস্কার পাবে',applyOpen:'এই মোডের যে ম্যাচগুলোতে এখনো কেউ জয়েন করেনি, সেগুলোতেও নতুন ফি আর পুরস্কার বসাও',appliedN:n=>`${n}টি ম্যাচে নতুন ফি আর পুরস্কার বসানো হয়েছে`,modeLine:(f,p)=>`এন্ট্রি ${f} · পুরস্কার ${p}`,fromMode:'মোড বাছলে সেই মোডের ফি আর পুরস্কার নিজে থেকে বসবে।',feeLocked:'প্লেয়ার জয়েন করে ফেলেছে, তাই ফি বদলানো যাবে না।',authTag:'ফ্রি ফায়ার টুর্নামেন্টে খেলুন, পুরস্কার জিতুন',tabLogin:'সাইন ইন',tabSignup:'রেজিস্টার',stayIn:'একবার সাইন ইন করলে পরের বার আর লাগবে না, অ্যাপ সরাসরি খুলবে।',retry:'আবার চেষ্টা করুন',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
+bn:{appDefault:'RXV TOUR',aBan:'ব্যানার',banNew:'নতুন ব্যানার',banLink:'লিংক (টেলিগ্রাম চ্যানেল বা অন্য যেকোনো)',banLinkEx:'যেমন https://t.me/আপনার_চ্যানেল বা @আপনার_চ্যানেল',banTip:'চওড়া ছবি দিন, যেমন ১২০০×৫০০। হোম পাতার একদম উপরে দেখাবে, ছবিতে চাপ দিলে লিংকটা খুলবে।',banMax:'সর্বোচ্চ ৪টি ব্যানার রাখা যায়।',badLink:'সঠিক লিংক দিন, যেমন https://t.me/channel',needImg:'একটা ছবি বাছুন।',tooBig:'ব্যানারের ছবিগুলো মিলে অনেক বড় হয়ে গেছে। একটা ব্যানার মুছুন বা ছোট ছবি দিন।',noBan:'এখনো কোনো ব্যানার নেই।',banOff:'বন্ধ',banOn:'চালু',popTitle:n=>`${n} অ্যাপ ডাউনলোড করুন`,popSub:'ফোনে অ্যাপ রাখলে এক চাপে খুলবে, ব্রাউজার লাগবে না।',perk1:'হোম স্ক্রিনে নিজের আইকন',perk2:'রুম আইডি আর রেজাল্ট দ্রুত দেখা',perk3:'ওয়ালেট আর ম্যাচ সবসময় হাতের কাছে',later:'পরে',modeMoney:'এন্ট্রি ফি আর প্রাইজ মানি',modePrizeHint:'এই মোডে নতুন ম্যাচ বানালে এই ফি আর পুরস্কার নিজে থেকে বসে যাবে। দরকার হলে ম্যাচে আলাদা করে বদলানো যাবে।',prizeCount:'কতজন পুরস্কার পাবে',applyOpen:'এই মোডের যে ম্যাচগুলোতে এখনো কেউ জয়েন করেনি, সেগুলোতেও নতুন ফি আর পুরস্কার বসাও',appliedN:n=>`${n}টি ম্যাচে নতুন ফি আর পুরস্কার বসানো হয়েছে`,modeLine:(f,p)=>`এন্ট্রি ${f} · পুরস্কার ${p}`,fromMode:'মোড বাছলে সেই মোডের ফি আর পুরস্কার নিজে থেকে বসবে।',feeLocked:'প্লেয়ার জয়েন করে ফেলেছে, তাই ফি বদলানো যাবে না।',authTag:'ফ্রি ফায়ার টুর্নামেন্টে খেলুন, পুরস্কার জিতুন',tabLogin:'সাইন ইন',tabSignup:'রেজিস্টার',stayIn:'একবার সাইন ইন করলে পরের বার আর লাগবে না, অ্যাপ সরাসরি খুলবে।',retry:'আবার চেষ্টা করুন',instSamsung:'Samsung Internet-এ নিচের ☰ মেনু চাপুন, তারপর "Add page to" → "Home screen"। ঠিকানার বারে ⬇ ইনস্টল আইকন থাকলে সেটাও চাপতে পারেন।',instOther:'এই ব্রাউজারে অ্যাপ ইনস্টল হয় না। লিংক কপি করে Google Chrome-এ খুলুন, তারপর ইনস্টল করুন।',instIosOther:'iPhone-এ শুধু Safari থেকে ইনস্টল হয়। লিংক কপি করে Safari-তে খুলুন।',instShortcut:'ইনস্টলের পর আইকন না এলে (Xiaomi, Redmi, Vivo, Oppo, Realme ফোনে হয়): Settings → Apps → Chrome → Permissions-এ "Home screen shortcuts" চালু করে আবার ইনস্টল করুন।',slot:'স্লট',mN:{bKash:'বিকাশ',Nagad:'নগদ',Rocket:'রকেট'},demo:'ডেমো মোড: নমুনা তথ্য দেখানো হচ্ছে।',
 tPlay:'খেলা',tMy:'আমার ম্যাচ',tRes:'রেজাল্ট',tProf:'প্রোফাইল',tAdm:'অ্যাডমিন',
 login:'লগইন',logout:'লগআউট',loading:'লোড হচ্ছে…',slow:'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।',err:'কিছু একটা ভুল হয়েছে, আবার চেষ্টা করুন।',denied:'এই কাজের অনুমতি নেই।',req:'সব ঘর পূরণ করুন।',saved:'সেভ হয়েছে',copied:'কপি হয়েছে',copy:'কপি',details:'বিস্তারিত',
 modesTitle:'গেম মোড',nAvail:n=>`${n}টি মোড`,activeN:n=>`${n}টি ম্যাচ চালু`,allMatches:'সব ম্যাচ দেখুন',noModeMatch:'এই মোডে এখন কোনো ম্যাচ নেই। নতুন ম্যাচ এলে এখানে দেখাবে।',noMatch:'এখনো কোনো ম্যাচ নেই।',otherMatches:'অন্যান্য ম্যাচ',
@@ -404,7 +416,7 @@ resHint:'পজিশন আর কিল দিন। পুরস্কার 
 modeNew:'নতুন মোড',modeTitle:'মোডের নাম',teamSize:'টিম সাইজ',image:'ছবি',pickImg:'ছবি বাছুন',order:'ক্রম (ছোট সংখ্যা আগে দেখাবে)',active:'চালু রাখুন',imgBig:'ছবিটা পড়া গেল না, অন্য ছবি দিন।',imgTip:'চওড়া বা বর্গাকার ছবি ভালো মানায়।',
 search:'খুঁজুন: ইউজারনেম, ইমেইল বা নম্বর',adjust:'ব্যালেন্স সমন্বয়',field:'কোন ব্যালেন্স',delta:'পরিমাণ (+ দিলে যোগ, − দিলে কাটবে)',note:'কারণ',apply:'প্রয়োগ করুন',negBal:'ব্যালেন্স শূন্যের নিচে যেতে পারবে না।',userCount:n=>`${n} জন প্লেয়ার`,refresh:'রিফ্রেশ',
 noticeNew:'নতুন নোটিশ',publish:'প্রকাশ করুন',appName:'অ্যাপের নাম',bkash:'বিকাশ নম্বর',nagad:'নগদ নম্বর',rocket:'রকেট নম্বর',wa:'অ্যাডমিনের WhatsApp নম্বর',minDep:'সর্বনিম্ন অ্যাড মানি (৳)',minWd:'সর্বনিম্ন উইথড্র (৳)',refBonus:'রেফারকারীর বোনাস (৳)',newBonus:'নতুন প্লেয়ারের বোনাস (৳)',rulesTxt:'টুর্নামেন্টের নিয়ম',ptsT:'পজিশন পয়েন্ট (১ম থেকে, কমা দিয়ে)',killPt:'প্রতি কিলে পয়েন্ট',notAdmin:'এই পাতা শুধু অ্যাডমিনের জন্য।',noUser:'প্লেয়ার পাওয়া যায়নি।',alreadyDone:'এটা আগেই করা হয়েছে।'},
-en:{appDefault:'RXV TOUR',popTitle:n=>`Download the ${n} app`,popSub:'Keep the app on your phone: it opens in one tap, no browser needed.',perk1:'Its own icon on your home screen',perk2:'Room IDs and results in a tap',perk3:'Wallet and matches always at hand',later:'Later',modeMoney:'Entry fee and prize money',modePrizeHint:'New matches in this mode get this fee and these prizes automatically. You can still change them for a single match.',prizeCount:'How many places win a prize',applyOpen:'Also put the new fee and prizes on this mode’s matches that nobody has joined yet',appliedN:n=>`New fee and prizes set on ${n} matches`,modeLine:(f,p)=>`Entry ${f} · Prize ${p}`,fromMode:'Picking a mode fills in that mode’s fee and prizes.',feeLocked:'Players have joined, so the fee cannot change.',authTag:'Play Free Fire tournaments, win prizes',tabLogin:'Sign in',tabSignup:'Register',stayIn:'Sign in once and the app opens straight away next time.',retry:'Try again',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
+en:{appDefault:'RXV TOUR',aBan:'Banners',banNew:'New banner',banLink:'Link (Telegram channel or anything else)',banLinkEx:'e.g. https://t.me/your_channel or @your_channel',banTip:'Use a wide picture, e.g. 1200×500. It shows at the very top of the home screen; tapping it opens the link.',banMax:'You can keep up to 4 banners.',badLink:'Enter a valid link, e.g. https://t.me/channel',needImg:'Pick a picture.',tooBig:'The banner pictures together are too large. Delete one or use a smaller picture.',noBan:'No banners yet.',banOff:'Off',banOn:'On',popTitle:n=>`Download the ${n} app`,popSub:'Keep the app on your phone: it opens in one tap, no browser needed.',perk1:'Its own icon on your home screen',perk2:'Room IDs and results in a tap',perk3:'Wallet and matches always at hand',later:'Later',modeMoney:'Entry fee and prize money',modePrizeHint:'New matches in this mode get this fee and these prizes automatically. You can still change them for a single match.',prizeCount:'How many places win a prize',applyOpen:'Also put the new fee and prizes on this mode’s matches that nobody has joined yet',appliedN:n=>`New fee and prizes set on ${n} matches`,modeLine:(f,p)=>`Entry ${f} · Prize ${p}`,fromMode:'Picking a mode fills in that mode’s fee and prizes.',feeLocked:'Players have joined, so the fee cannot change.',authTag:'Play Free Fire tournaments, win prizes',tabLogin:'Sign in',tabSignup:'Register',stayIn:'Sign in once and the app opens straight away next time.',retry:'Try again',instSamsung:'In Samsung Internet, tap the ☰ menu, then "Add page to" → "Home screen". If the address bar shows an install icon, you can tap that too.',instOther:'This browser cannot install apps. Copy the link, open it in Google Chrome, then install.',instIosOther:'On iPhone, apps install only from Safari. Copy the link and open it in Safari.',instShortcut:'If no icon appears after installing (common on Xiaomi, Redmi, Vivo, Oppo, Realme): go to Settings → Apps → Chrome → Permissions, allow "Home screen shortcuts", then install again.',slot:'Slot',mN:{bKash:'bKash',Nagad:'Nagad',Rocket:'Rocket'},demo:'Demo mode: showing sample data.',
 tPlay:'Play',tMy:'My Matches',tRes:'Results',tProf:'Profile',tAdm:'Admin',
 login:'Log in',logout:'Log out',loading:'Loading…',slow:'Cannot reach the server. Check your internet.',err:'Something went wrong, please try again.',denied:'You do not have permission for this.',req:'Please fill in every field.',saved:'Saved',copied:'Copied',copy:'Copy',details:'Details',
 modesTitle:'Game modes',nAvail:n=>`${n} available`,activeN:n=>`${n} matches active`,allMatches:'See all matches',noModeMatch:'No matches in this mode right now. New ones will show up here.',noMatch:'No matches yet.',otherMatches:'Other matches',
@@ -518,6 +530,7 @@ const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matc
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* compress a picked image to a small JPEG data URL */
+function normLink(v){v=String(v||'').trim(); if(!v) return ''; if(v.startsWith('@')) return 'https://t.me/'+v.slice(1); if(/^t\.me\//i.test(v)) return 'https://'+v; if(/^https?:\/\/\S+$/i.test(v)) return v.replace(/^http:/i,'https:'); return ''}
 function shrinkImage(file,maxW=720){return new Promise((res,rej)=>{
   const fr=new FileReader(); fr.onerror=()=>rej(new Error('read'));
   fr.onload=()=>{const im=new Image(); im.onerror=()=>rej(new Error('img'));
@@ -597,7 +610,8 @@ function seedDemo(S){
   const now=Date.now(),H=3600e3,at=(off,h,mi)=>{const d=new Date(); d.setDate(d.getDate()+off); d.setHours(h,mi,0,0); return d.getTime()};
   const soon=Math.ceil((now+100*60e3)/3e5)*3e5;
   const art=(a,b,txt)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 258"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="258" fill="url(#g)"/><g fill="#fff" opacity=".12">${Array.from({length:9},(_,i)=>`<rect x="${i*36-20}" y="-20" width="14" height="320" transform="rotate(24 150 129)"/>`).join('')}</g><text x="150" y="150" font-family="Arial Black,Arial" font-weight="900" font-size="46" fill="#fff" text-anchor="middle" font-style="italic">${txt}</text></svg>`);
-  S.set('config/app',{name:'RXV TOUR',bkash:'017XX-XXXXXX',nagad:'018XX-XXXXXX',rocket:'',whatsapp:'017XX-XXXXXX',minDeposit:20,minWithdraw:50,points:DEF_PTS,killPt:1,
+  const banArt='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420"><defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aabee"/><stop offset="1" stop-color="#0b3d91"/></linearGradient></defs><rect width="1000" height="420" fill="url(#t)"/><circle cx="830" cy="210" r="140" fill="#fff" opacity=".15"/><path d="M745 205l170-70-30 160-45-35-25 25v-40l60-55-75 45z" fill="#fff"/><text x="60" y="170" font-family="Arial Black,Arial" font-weight="900" font-size="64" fill="#fff">JOIN OUR</text><text x="60" y="250" font-family="Arial Black,Arial" font-weight="900" font-size="64" fill="#fff">TELEGRAM</text><text x="60" y="310" font-family="Arial" font-size="30" fill="#e0f4ff">Room ID, results, offers</text></svg>');
+  S.set('config/app',{banners:[{id:'b1',img:banArt,link:'https://t.me/example',active:true}],name:'RXV TOUR',bkash:'017XX-XXXXXX',nagad:'018XX-XXXXXX',rocket:'',whatsapp:'017XX-XXXXXX',minDeposit:20,minWithdraw:50,points:DEF_PTS,killPt:1,
     rules:'• ম্যাচ শুরুর ১০ মিনিট আগে রুম আইডি দেওয়া হবে।\n• হ্যাক, প্যানেল বা টিমিং ধরা পড়লে সাথে সাথে বাতিল, টাকা ফেরত হবে না।\n• জয়েন করার সময় দেওয়া গেমের নাম আর রুমের নাম মিলতে হবে।'});
   const modes=[['brsolo','BR SOLO',1,'#1e5bff','#0a1440','BR SOLO'],['brduo','BR DUO',2,'#00a6c8','#06223a','BR DUO'],['brsquad','BR SQUAD',4,'#ef2b3c','#2a0710','SQUAD'],['lw','LONE WOLF',1,'#7b61ff','#140b3a','LONE WOLF'],['cs','CLASH SQUAD',4,'#ff7a1a','#2a1004','CS 4v4']];
   const money={brsolo:[20,[300,150,80],5,48],brduo:[50,[500,250,120],5,24],brsquad:[100,[800,400,200],10,12],lw:[10,[18],0,2],cs:[200,[1500],0,2]};
@@ -745,12 +759,16 @@ function viewPlay(){
   if(st.sub==='all') return pagehead(t('allMatches'),'play')+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
   if(!st.ready) return loadingBox();
   const mods=st.modes.filter(m=>m.active!==false).sort((a,b)=>(+a.order||0)-(+b.order||0)),n=st.notices[0];
-  let h=n?`<div class="notice">${I.mega}<p>${esc(n.text)}</p></div>`:'';
+  let h=bannerSlider()+(n?`<div class="notice">${I.mega}<p>${esc(n.text)}</p></div>`:'');
   h+=instCard();
   if(mods.length) h+=`<div class="sh"><h2>${I.layers}${t('modesTitle')}</h2><span class="muted">${t('nAvail')(N(mods.length))}</span></div><div class="modes">${mods.map(modeCard).join('')}</div><p style="text-align:center;margin:10px 0 0"><a class="lnk" href="#all">${t('allMatches')} →</a></p>`;
   else h+=`<div class="sh"><h2>${I.layers}${t('allMatches')}</h2></div>`+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
   return h}
 
+function activeBanners(){return (Array.isArray(st.cfg.banners)?st.cfg.banners:[]).filter(b=>b&&b.active!==false&&safeImg(b.img))}
+function bannerSlider(){const bs=activeBanners(); if(!bs.length) return '';
+  const item=b=>{const img=`<img src="${esc(safeImg(b.img))}" alt="">`; return b.link&&b.link.startsWith('https://')?`<a class="ban" href="${esc(b.link)}" target="_blank" rel="noopener">${img}</a>`:`<div class="ban">${img}</div>`};
+  return `<div class="bans" id="bans">${bs.map(item).join('')}</div>${bs.length>1?`<div class="dots" id="bandots">${bs.map((_,i)=>`<button data-a="bango" data-v="${i}" aria-label="${i+1}"${i===0?' aria-current="true"':''}></button>`).join('')}</div>`:''}`}
 function roomBox(mid){const r=st.room[mid];
   if(!r) return `<p class="muted" style="margin:0">${t('roomWait')}</p>`;
   return `<div class="roombox">${[['roomId',r.roomId],['pass',r.pass]].map(([k,v])=>`<div><small>${t(k)}</small><b>${esc(v)}</b><button class="btn ghost sm" data-a="copy" data-v="${esc(v)}">${I.copy}${t('copy')}</button></div>`).join('')}</div>`}
@@ -900,9 +918,9 @@ const two=(key,label,sure,cls,act,v)=>`<button class="btn ${cls} sm" data-a="${a
 function viewAdmin(){
   if(!st.admin) return empty(t('notAdmin'));
   const A=st.adm,pd=(A.deps||[]).length,pw=(A.wds||[]).length;
-  const tabs=[['dep',t('aDep')+(pd?` (${N(pd)})`:'')],['wd',t('aWd')+(pw?` (${N(pw)})`:'')],['match',t('aMatch')],['mode',t('aMode')],['user',t('aUser')],['note',t('aNote')],['set',t('aSet')]];
+  const tabs=[['dep',t('aDep')+(pd?` (${N(pd)})`:'')],['wd',t('aWd')+(pw?` (${N(pw)})`:'')],['match',t('aMatch')],['mode',t('aMode')],['user',t('aUser')],['ban',t('aBan')],['note',t('aNote')],['set',t('aSet')]];
   const seg=`<div class="seg" role="tablist">${tabs.map(([k,l])=>`<button data-a="atab" data-v="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join('')}</div>`;
-  const body={dep:admDeps,wd:admWds,match:admMatches,mode:admModes,user:admUsers,note:admNotices,set:admSettings}[A.tab]||admDeps;
+  const body={dep:admDeps,wd:admWds,match:admMatches,mode:admModes,user:admUsers,ban:admBanners,note:admNotices,set:admSettings}[A.tab]||admDeps;
   return seg+body()}
 
 function admDeps(){const A=st.adm,list=(A.deps||[]).slice().sort((a,b)=>a.at-b.at),all=[...(A.depsRecent||[]),...(A.deps||[])];
@@ -990,6 +1008,18 @@ function userSheet(uid){const u=(st.adm.users||[]).find(x=>x.id===uid); if(!u) r
   <div class="grid2">${inp('ua_amt',t('delta'),{max:7})}${inp('ua_note',t('note'),{max:60})}</div>${errLine()}<button class="btn"${busyA()}>${t('apply')}</button></form>
   <h3 class="h3">${t('history')}</h3>${l===null?empty(t('loading')):!l.length?empty(t('histEmpty')):`<div class="lst">${l.map(x=>{const a=+x.amount||0; return `<div class="li"><div><b>${(t('lt')||{})[x.type]||esc(x.type)}</b><small>${esc(x.note||'')} · ${when(x.at)}</small></div><span class="amt ${a>=0?'in':'out'}">${a>=0?'+':'−'}${tk(Math.abs(a))}</span></div>`}).join('')}</div>`}`}
 
+const MAX_BAN=4;
+function admBanners(){const bs=Array.isArray(st.cfg.banners)?st.cfg.banners:[];
+  return `<div class="sh"><h2>${t('aBan')}</h2>${bs.length<MAX_BAN?`<button class="btn sm" data-a="bnew">+ ${t('banNew')}</button>`:''}</div><p class="muted small">${t('banTip')}</p>`
+   +(bs.length?`<div class="lst">${bs.map(b=>`<article class="rc"><img class="banprev" src="${esc(safeImg(b.img))}" alt=""><div class="mch"><div><b style="overflow-wrap:anywhere">${esc(b.link||'—')}</b></div>${b.active===false?`<span class="tag bad">${t('banOff')}</span>`:`<span class="tag ok">${t('banOn')}</span>`}</div><div class="acts"><button class="btn ghost sm" data-a="bedit" data-v="${esc(b.id)}">${t('edit')}</button>${two('bdel'+b.id,t('del'),t('delSure'),'bad','bdel',b.id)}</div></article>`).join('')}</div>`:empty(t('noBan')))
+   +(bs.length>=MAX_BAN?`<p class="muted small">${t('banMax')}</p>`:'')}
+function bannerSheet(id){const bs=Array.isArray(st.cfg.banners)?st.cfg.banners:[],b=id?bs.find(x=>x.id===id):null,img=fv('bn_img',b?b.img||'':''),act=st.f.bn_act!==undefined?st.f.bn_act:(b?b.active!==false:true);
+  return `<h2 class="sh2">${b?t('edit'):t('banNew')}</h2><form class="form" data-form="banner" data-v="${esc(id||'')}" novalidate>
+  <div class="imgpick"><span class="fld"><span>${t('image')}</span></span>${safeImg(img)?`<img class="banprev" src="${esc(img)}" alt="">`:`<div class="banempty">${I.img}</div>`}<label class="btn ghost sm" style="width:max-content">${I.img}${t('pickImg')}<input type="file" accept="image/*" id="bn_file" hidden></label><span class="hint">${t('banTip')}</span></div>
+  ${inp('bn_link',t('banLink'),{im:'url',ac:'off',def:b?b.link||'':'',max:200})}<span class="hint" style="margin-top:-8px">${t('banLinkEx')}</span>
+  <label class="chk"><input type="checkbox" id="bn_act" name="bn_act" data-f${act?' checked':''}><span>${t('active')}</span></label>
+  ${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
+
 function admNotices(){
   return `<form class="form box mt16" data-form="notice">${area('n_text',t('noticeNew'),'')}${errLine()}<button class="btn"${busyA()}>${t('publish')}</button></form>`
    +`<div class="lst mt16">${st.notices.map(n=>`<div class="li"><span class="ic">${I.mega}</span><div><b style="font-weight:600;white-space:pre-line">${esc(n.text)}</b><small>${when(n.at)}</small></div>${two('nd'+n.id,t('del'),t('removeSure'),'bad','ndel',n.id)}</div>`).join('')}</div>`}
@@ -1017,7 +1047,7 @@ function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId
 
 /* ---------- render ---------- */
 function sheet(){if(!st.sheet) return ''; const s=st.sheet;
-  const body=s.t==='install'?installSheet():s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
+  const body=s.t==='banner'?bannerSheet(s.id):s.t==='install'?installSheet():s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
   return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${I.x}</button>${body}</section>`}
 function gateView(){
   if(!st.authChecked||(st.user&&!st.meReady)) return splash();
@@ -1027,15 +1057,20 @@ function gateView(){
 function view(){return st.tab==='my'?viewMy():st.tab==='results'?viewResults():st.tab==='profile'?viewProfile():st.tab==='admin'?viewAdmin():viewPlay()}
 function render(){
   const a=document.activeElement,fid=a&&a.id,sel=a&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null;
-  const sh=$('#sheet'),sTop=sh?sh.scrollTop:0;
+  const sh=$('#sheet'),sTop=sh?sh.scrollTop:0,bn=$('#bans'),bLeft=bn?bn.scrollLeft:0;
   document.documentElement.lang=st.lang; document.documentElement.dataset.th=st.th;
   const g=gateView();
   $('#app').innerHTML=g?(DEMO?`<div class="demo">${t('demo')}</div>`:'')+`<main class="gate">${g}</main>`+sheet():header()+`<main class="wrap">${view()}</main>`+nav()+sheet();
   document.body.classList.toggle('gated',!!g);
   document.body.classList.toggle('lock',!!st.sheet);
   const sh2=$('#sheet'); if(sh2&&sh) sh2.scrollTop=sTop;
+  const bn2=$('#bans'); if(bn2){if(bn) bn2.scrollLeft=bLeft; bn2.onscroll=banDots; banDots()}
   if(fid){const e=document.getElementById(fid); if(e){e.focus({preventScroll:true}); try{if(sel) e.setSelectionRange(sel[0],sel[1])}catch(x){}}}
 }
+function banIdx(){const el=$('#bans'); return el&&el.clientWidth?Math.round(el.scrollLeft/el.clientWidth):0}
+function banDots(){const d=$('#bandots'); if(!d) return; const i=banIdx(); [...d.children].forEach((b,j)=>b.toggleAttribute('aria-current',j===i))}
+function banGo(i){const el=$('#bans'); if(!el) return; const n=el.children.length; el.scrollTo({left:((i%n)+n)%n*el.clientWidth,behavior:'smooth'})}
+setInterval(()=>{const el=$('#bans'); if(el&&el.children.length>1&&!document.hidden&&!st.sheet) banGo(banIdx()+1)},5000);
 let rq=0; const sched=()=>{if(!rq) rq=requestAnimationFrame(()=>{rq=0;render()})};
 
 /* ---------- data ---------- */
@@ -1206,6 +1241,10 @@ function act(a,v){
   case 'uload': loadUsers(); break;
   case 'uopen': clearF('ua_'); openSheet({t:'user',uid:v}); loadUserLedger(v); break;
   case 'uaf': st.f.ua_f=v; render(); break;
+  case 'bango': banGo(+v); break;
+  case 'bnew': if((st.cfg.banners||[]).length>=4){toast(t('banMax'),'bad'); break} clearF('bn_'); openSheet({t:'banner'}); break;
+  case 'bedit': clearF('bn_'); openSheet({t:'banner',id:v}); break;
+  case 'bdel': twoTap('bdel'+v,()=>run(()=>api.tx(async T=>{const c=await T.get('config/app')||{}; T.merge('config/app',{banners:(c.banners||[]).filter(x=>x.id!==v)})}),t('saved'))); break;
   case 'ndel': twoTap('nd'+v,()=>run(()=>api.del(`notices/${v}`),t('saved'))); break;
   }}
 
@@ -1264,6 +1303,16 @@ async function submit(form){
       if(old&&(+old.filled||0)>0&&data.fee!==(+old.fee||0)) data.fee=+old.fee||0;
       if(v) await api.merge(`matches/${v}`,data); else await api.set(`matches/${api.newId('matches')}`,{...data,filled:0,status:'open',createdAt:Date.now()})},t('saved'));
     if(ok){clearF('m_'); closeSheet()} return}
+  if(kind==='banner'){
+    const ok=await run(async()=>{const old=(st.cfg.banners||[]).find(x=>x.id===v),img=st.f.bn_img!==undefined?st.f.bn_img:(old?old.img:'');
+      if(!safeImg(img)) bad(t('needImg'));
+      const raw=g('bn_link'),link=normLink(raw); if(raw&&!link) bad(t('badLink'));
+      const item={id:v||('b'+Date.now().toString(36)),img,link,active:!!form.elements.bn_act.checked};
+      await api.tx(async T=>{const c=await T.get('config/app')||{},arr=(c.banners||[]).slice(),i=arr.findIndex(x=>x.id===item.id);
+        if(i>=0) arr[i]=item; else {if(arr.length>=4) bad(t('banMax')); arr.push(item)}
+        if(JSON.stringify(arr).length>850000) bad(t('tooBig'));
+        T.merge('config/app',{banners:arr})})},t('saved'));
+    if(ok){clearF('bn_'); closeSheet()} return}
   if(kind==='mode'){
     const ok=await run(async()=>{const title=g('mo_title'); if(!title) bad(t('req'));
       const old=v?st.modes.find(x=>x.id===v):null,img=st.f.mo_img!==undefined?st.f.mo_img:(old?old.img||'':'');
@@ -1289,6 +1338,7 @@ document.addEventListener('change',async e=>{const x=e.target;
       if(mo.fee!==undefined) st.f.m_fee=String(mo.fee); if(mo.perKill!==undefined) st.f.m_pk=String(mo.perKill); if(mo.map) st.f.m_map=mo.map;
       if(Array.isArray(mo.prizes)&&mo.prizes.length){st.f.m_np=String(mo.prizes.length); mo.prizes.forEach((p,i)=>st.f['m_p'+i]=String(p))}}
     render()}
+  if(x.id==='bn_file'&&x.files&&x.files[0]){try{st.f.bn_img=await shrinkImage(x.files[0],1000); render()}catch(err){toast(t('imgBig'),'bad')}}
   if(x.id==='mo_file'&&x.files&&x.files[0]){try{st.f.mo_img=await shrinkImage(x.files[0]); render()}catch(err){toast(t('imgBig'),'bad')}}});
 document.addEventListener('submit',e=>{e.preventDefault(); submit(e.target)});
 setInterval(()=>{if(!st.sheet||st.sheet.t==='match') sched()},30000);
