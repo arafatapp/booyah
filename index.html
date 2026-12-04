@@ -125,7 +125,7 @@ img{max-width:100%}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--card2);color:var(--mut)}
 .tag.open,.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
-.tag.live{background:var(--acc);color:#fff}
+.tag.live{background:var(--acc);color:#fff;width:auto;height:auto;border-radius:99px}
 .tag.pending{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .tag.bad,.tag.rejected{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .tag.big{font-size:15px;padding:10px 16px;border-radius:12px}
@@ -368,6 +368,65 @@ code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 }
 @media(max-width:380px){.wchip{padding:0 10px}.brand img{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tournaments */
+.tstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.tstrip::-webkit-scrollbar{display:none}
+.tstrip .tc{flex:0 0 86%;scroll-snap-align:start}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:grid;align-content:start}
+.tc.wide{margin-bottom:12px}
+.tc:hover{border-color:var(--acc)}
+.tcimg,.thero{position:relative;aspect-ratio:12/5;background:linear-gradient(135deg,var(--acc),#2a0710);display:grid;place-items:center;overflow:hidden}
+.tcimg img,.thero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcimg span,.thero>span{font:800 26px/1.1 "Anek Bangla",sans-serif;text-align:center;padding:0 16px;color:#fff}
+.tcimg .tag{position:absolute;left:10px;top:10px}
+.tcimg .tag:not(.live),.thb .tag:not(.live){background:rgba(10,6,8,.72);color:#fff}
+.tcimg .tag.open,.thb .tag.open{color:var(--ok)}
+.tcb{padding:12px 14px 14px;display:grid;gap:10px}
+.tcb h3{font-size:20px;font-weight:800}
+.tcb p{margin:0;font-size:14px;color:var(--mut)}
+.m3 b.sm{font-size:16px;white-space:normal;overflow-wrap:anywhere}
+.thero{border-radius:18px}
+.thb{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.thb .tag,.tcimg .tag{flex:none}
+.thb .tag.live,.tcimg .tag.live{background:#fff;color:#c4121f}
+.stats b.sm{font-size:17px;white-space:normal}
+.champ{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 28%,var(--card)),var(--card));border:1px solid var(--gold);border-radius:16px;padding:14px;margin-top:14px}
+.champ svg{width:38px;height:38px;color:var(--gold)}
+.champ small{display:block;font-size:13px}
+.champ b{font:800 24px/1.1 "Anek Bangla",sans-serif}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--line)}
+.steps li.done:not(:last-child)::before{background:var(--ok)}
+.steps i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;background:var(--bg);color:var(--mut)}
+.steps li.done i{background:var(--ok);border-color:var(--ok);color:#06210f}
+.steps li.now i{border-color:var(--acc);background:var(--acc);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent)}
+.steps li.now b{color:var(--acc2)}
+.steps b{display:block;font-weight:700;line-height:28px}
+.steps small{display:block;color:var(--mut);font-size:13px;margin-top:-2px}
+.ptg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ptg div{background:var(--card);border-radius:10px;padding:8px 10px}
+.ptg div:first-child{background:var(--gold);color:#2a1a00}
+.ptg small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.ptg b{font:800 22px/1.1 "Anek Bangla",sans-serif}
+.ptg .k{grid-column:span 4;background:color-mix(in srgb,var(--acc) 22%,var(--card));display:flex;justify-content:space-between;align-items:center}
+.tbl tr.me td,.teams li.me{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.tbl tr.qcut td{border-bottom:2px dashed var(--ok)}
+.tbl .tm small{font-size:12px}
+.livep{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:0 0 8px}
+.livep .live{animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.livep .live{animation:none}}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}
+.gc.mine{border-color:var(--acc)}
+.subl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.shotprev{display:block;max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--line)}
+.ssth{display:block;width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;margin-top:6px}
+.ssbig{display:block;width:100%;max-width:420px;border-radius:10px;margin-top:6px;cursor:zoom-out}
+.subc{display:grid;gap:8px}
+.stgrow{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:10px;align-items:end;border-bottom:1px solid var(--line);padding:8px 0}
+.stgrow .fld{margin:0}
+fieldset.mem .acts .chk{margin:0}
 
 </style>
 </head>
@@ -511,14 +570,15 @@ mega:'<svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4.5V5.5L7 10z"/><path d="M16
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bnd=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const digits=s=>String(s||'').replace(/\D/g,'');
+const enD=s=>String(s??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const digits=s=>enD(s||'').replace(/\D/g,'');
 const normPhone=s=>{let d=digits(s); if(d.startsWith('88')) d=d.slice(2); return d};
 const okPhone=s=>/^01\d{9}$/.test(s);
 const sum=a=>(a||[]).reduce((x,y)=>x+(+y||0),0);
 const teamOf=m=>+m.team||TEAM_OF[m.mode]||1;
 const bad=msg=>{throw {val:msg}};
 const toInt=v=>{const n=parseInt(digits(v),10); return isNaN(n)?0:n};
-const intSigned=v=>{const s=String(v||'').trim().replace(/[−–]/g,'-'); const n=parseInt(s.replace(/[^\d-]/g,''),10); return isNaN(n)?0:n};
+const intSigned=v=>{const s=enD(v||'').trim().replace(/[−–]/g,'-'); const n=parseInt(s.replace(/[^\d-]/g,''),10); return isNaN(n)?0:n};
 const toLocal=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 const nextNine=()=>{const d=new Date(); d.setHours(21,0,0,0); if(d<Date.now()) d.setDate(d.getDate()+1); return d.getTime()};
 const waUrl=n=>{let d=digits(n); if(d.startsWith('01')) d='88'+d; return d.length>=12?'https://wa.me/'+d:''};
@@ -651,6 +711,7 @@ function seedDemo(S){
   S.set('deposits/d0',{uid:'demo-admin',uname:'rxvadmin',amount:300,method:'bKash',sender:'01711000000',trx:'5AB2CD3EF4',status:'approved',at:now-70*H});
   S.set('withdraws/w1',{uid:'p9',uname:'player9',amount:120,method:'bKash',number:'01711000009',status:'pending',at:now-3*H});
   S.set('withdraws/w0',{uid:'demo-admin',uname:'rxvadmin',amount:200,method:'bKash',number:'01711000000',status:'paid',at:now-20*H});
+  seedTours(S,ign,rnd);
   S.set('notices/n1',{text:'আজ রাত ৯টায় স্কোয়াড কাপ! ৳৮০০ পুরস্কার। এখনই জয়েন করুন।',at:now-2*H});
 }
 
@@ -687,7 +748,7 @@ async function copyText(v){
   try{await navigator.clipboard.writeText(v); toast(t('copied')); return}catch(e){}
   try{const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(t('copied'))}catch(e){toast(v)}}
 function inp(id,label,o={}){const v=fv(id,o.def??'');
-  return `<label class="fld" for="${id}"><span>${label}</span><input id="${id}" name="${id}" data-f type="${o.type||'text'}" value="${esc(v)}"${o.im?` inputmode="${o.im}"`:''}${o.list?` list="${o.list}"`:''}${o.max?` maxlength="${o.max}"`:''}${o.ro?' readonly':''} autocomplete="${o.ac||'off'}">${o.hint?`<span class="hint">${o.hint}</span>`:''}</label>`}
+  return `<label class="fld" for="${id}"><span>${label}</span><input id="${id}" name="${id}" data-f type="${o.type||'text'}" value="${esc(v)}"${o.im?` inputmode="${o.im}"`:''}${o.list?` list="${o.list}"`:''}${o.max?` maxlength="${o.max}"`:''}${o.ro?' readonly':''}${o.live?' data-live="1"':''} autocomplete="${o.ac||'off'}">${o.hint?`<span class="hint">${o.hint}</span>`:''}</label>`}
 function area(id,label,def){return `<label class="fld" for="${id}"><span>${label}</span><textarea id="${id}" name="${id}" data-f>${esc(fv(id,def))}</textarea></label>`}
 const statusTag=m=>`<span class="tag ${m.status}">${t('st')[m.status]||''}</span>`;
 const errLine=()=>st.err?`<p class="err" role="alert">${esc(st.err)}</p>`:'';
@@ -703,6 +764,8 @@ const HELPK={add:['helpAdd','hAdd'],join:['helpJoin','hJoin'],room:['helpRoom','
 const ROUTES={play:['play',null],all:['play','all'],my:['my',null],results:['results',null],profile:['profile',null],wallet:['profile','wallet'],add:['profile','add'],withdraw:['profile','withdraw'],history:['profile','history'],edit:['profile','edit'],help:['profile','help'],login:['profile','login'],setup:['profile','setup'],admin:['admin',null]};
 function route(){const h=decodeURIComponent(location.hash.slice(1))||'play';
   if(h.startsWith('mode-')){st.tab='play'; st.sub='mode:'+h.slice(5); return}
+  if(h==='tours'){st.tab='play'; st.sub='tours'; return}
+  if(h.startsWith('tour-')){st.tab='play'; st.sub='tour:'+h.slice(5); return}
   const r=ROUTES[h]||ROUTES.play; st.tab=r[0]; st.sub=r[1]}
 function go(h){if(location.hash==='#'+h){route(); onRoute(); render(); scrollTo(0,0)} else location.hash=h}
 route();
@@ -715,7 +778,7 @@ function header(){
 
 function nav(){const it=[['play','tPlay',I.play],['my','tMy',I.trophy],['results','tRes',I.podium],['profile','tProf',I.user]];
   if(st.admin) it.push(['admin','tAdm',I.shield]);
-  const rooms=Object.keys(st.room).filter(id=>st.my[id]&&byId(id)&&byId(id).status!=='done').length;
+  const rooms=Object.keys(st.room).filter(id=>st.my[id]&&byId(id)&&byId(id).status!=='done').length+tRoomCount();
   const pend=st.admin?(st.adm.deps||[]).length+(st.adm.wds||[]).length:0;
   const badge=n=>`<span class="badge">${N(n)}</span>`;
   return `<nav class="nav" aria-label="Tabs"><div>${it.map(([id,k,ic])=>`<a href="#${id}"${st.tab===id?' aria-current="page"':''}>${ic}<span>${t(k)}</span>${id==='my'&&rooms?badge(rooms):''}${id==='admin'&&pend?badge(pend):''}</a>`).join('')}</div></nav>`}
@@ -754,6 +817,8 @@ function matchCard(m){const r=st.my[m.id],left=Math.max(0,(+m.slots||0)-(+m.fill
   <div class="mtf"><div class="spots"><div class="bar"><i style="width:${pct}%"></i></div><small><span>${t('spotsLeft')(N(left))}</span><span>${N(m.filled||0)}/${N(m.slots)}</span></small></div>${act}</div></article>`}
 
 function viewPlay(){
+  if(st.sub==='tours') return viewTours();
+  if(st.sub&&st.sub.startsWith('tour:')) return viewTour(st.sub.slice(5));
   if(st.sub&&st.sub.startsWith('mode:')){const id=st.sub.slice(5),mo=st.modes.find(x=>x.id===id),list=upcoming().filter(m=>m.modeId===id);
     return pagehead(mo?mo.title:t('allMatches'),'play')+(st.ready?(list.map(matchCard).join('')||empty(t('noModeMatch'))):loadingBox())}
   if(st.sub==='all') return pagehead(t('allMatches'),'play')+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
@@ -761,6 +826,7 @@ function viewPlay(){
   const mods=st.modes.filter(m=>m.active!==false).sort((a,b)=>(+a.order||0)-(+b.order||0)),n=st.notices[0];
   let h=bannerSlider()+(n?`<div class="notice">${I.mega}<p>${esc(n.text)}</p></div>`:'');
   h+=instCard();
+  h+=tourStrip();
   if(mods.length) h+=`<div class="sh"><h2>${I.layers}${t('modesTitle')}</h2><span class="muted">${t('nAvail')(N(mods.length))}</span></div><div class="modes">${mods.map(modeCard).join('')}</div><p style="text-align:center;margin:10px 0 0"><a class="lnk" href="#all">${t('allMatches')} →</a></p>`;
   else h+=`<div class="sh"><h2>${I.layers}${t('allMatches')}</h2></div>`+(upcoming().map(matchCard).join('')||empty(t('noMatch')));
   return h}
@@ -806,19 +872,20 @@ function joinSheet(mid){const m=byId(mid); if(!m||!st.me) return '';
 function viewMy(){
   if(!st.user) return empty(t('myLogin'),`<a class="btn" href="#login">${t('login')}</a>`);
   const list=st.matches.filter(m=>st.my[m.id]),up=list.filter(m=>m.status!=='done').sort((a,b)=>a.time-b.time),dn=list.filter(m=>m.status==='done').sort((a,b)=>b.time-a.time),arr=st.mm==='done'?dn:up;
-  const seg=`<div class="seg">${[['up','upcoming',up.length],['done','completed',dn.length]].map(([k,l,c])=>`<button data-a="mm" data-v="${k}" aria-pressed="${st.mm===k}">${t(l)} (${N(c)})</button>`).join('')}</div>`;
+  const seg=`<div class="seg">${[['up','upcoming',up.length],['done','completed',dn.length],['tour','tours',Object.keys(st.myT).length]].map(([k,l,c])=>`<button data-a="mm" data-v="${k}" aria-pressed="${st.mm===k}">${t(l)} (${N(c)})</button>`).join('')}</div>`;
+  if(st.mm==='tour') return seg+`<div style="margin-top:14px">${myToursList()}</div>`;
   const card=m=>{const r=st.my[m.id]; return `<article class="mt" ${btnRole('open',m.id)}><div class="mth"><div><h3>${esc(m.title)}</h3><p>${esc(r.team)} · ${t('slot')} ${N(r.slot)} · ${when(m.time)}</p></div>${statusTag(m)}</div>${m.status==='done'?`<p style="margin:0">${myResultLine(m)}</p>`:roomBox(m.id)}</article>`};
   return seg+`<div style="margin-top:14px">${arr.map(card).join('')||empty(t('myEmpty'),`<a class="btn" href="#play">${t('tPlay')}</a>`)}</div>`}
 
 function viewResults(){
   const done=st.matches.filter(m=>m.status==='done'&&(m.results||[]).length).sort((a,b)=>b.time-a.time);
-  if(!done.length) return `<div class="pagehead"><h1>${t('lb')}</h1></div>`+empty(st.ready?t('noRes'):t('loading'));
+  if(!done.length) return tourResLinks()+`<div class="pagehead"><h1>${t('lb')}</h1></div>`+empty(st.ready?t('noRes'):t('loading'));
   const agg=new Map();
   for(const m of done.slice().reverse()) for(const r of m.results){const k=r.uid||r.team,a=agg.get(k)||{team:r.team,mp:0,b:0,k:0,w:0};
     a.team=r.team; a.mp++; if(r.pos===1) a.b++; a.k+=+r.kills||0; a.w+=+(r.prize??0)||0; agg.set(k,a)}
   const lb=[...agg.values()].sort((a,b)=>b.w-a.w||b.b-a.b||b.k-a.k).slice(0,30),c=t('cols');
   const pod=`<div class="podium" aria-hidden="true">${[1,0,2].filter(i=>lb[i]).map(i=>`<div class="pd p${i+1}"><strong>${esc(lb[i].team)}</strong><span>${tk(lb[i].w)}</span><div class="blk"><b>${t('place')[i]}</b></div></div>`).join('')}</div>`;
-  return `<div class="pagehead"><h1>${t('lb')}</h1></div>`+pod+`<p class="muted small">${t('lbSub')}</p><div class="scroll"><table class="tbl"><thead><tr>${c.map((h,i)=>`<th class="${i!==1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>
+  return tourResLinks()+`<div class="pagehead"><h1>${t('lb')}</h1></div>`+pod+`<p class="muted small">${t('lbSub')}</p><div class="scroll"><table class="tbl"><thead><tr>${c.map((h,i)=>`<th class="${i!==1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>
   ${lb.map((r,i)=>`<tr class="${i===0?'g1':''}"><td class="n">${N(i+1)}</td><td><div class="tm">${esc(r.team)}</div></td><td class="n">${N(r.mp)}</td><td class="n">${N(r.b)}</td><td class="n">${N(r.k)}</td><td class="n pts">${tk(r.w)}</td></tr>`).join('')}</tbody></table></div>
   <div class="sh"><h2>${t('finished')}</h2></div>${done.map(resBlock).join('')}`}
 function resBlock(m){const o=!!st.open[m.id],rows=m.results.slice().sort((a,b)=>a.pos-b.pos),w=rows[0];
@@ -918,9 +985,9 @@ const two=(key,label,sure,cls,act,v)=>`<button class="btn ${cls} sm" data-a="${a
 function viewAdmin(){
   if(!st.admin) return empty(t('notAdmin'));
   const A=st.adm,pd=(A.deps||[]).length,pw=(A.wds||[]).length;
-  const tabs=[['dep',t('aDep')+(pd?` (${N(pd)})`:'')],['wd',t('aWd')+(pw?` (${N(pw)})`:'')],['match',t('aMatch')],['mode',t('aMode')],['user',t('aUser')],['ban',t('aBan')],['note',t('aNote')],['set',t('aSet')]];
+  const tabs=[['dep',t('aDep')+(pd?` (${N(pd)})`:'')],['wd',t('aWd')+(pw?` (${N(pw)})`:'')],['match',t('aMatch')],['tour',t('aTour')],['mode',t('aMode')],['user',t('aUser')],['ban',t('aBan')],['note',t('aNote')],['set',t('aSet')]];
   const seg=`<div class="seg" role="tablist">${tabs.map(([k,l])=>`<button data-a="atab" data-v="${k}" aria-pressed="${A.tab===k}">${l}</button>`).join('')}</div>`;
-  const body={dep:admDeps,wd:admWds,match:admMatches,mode:admModes,user:admUsers,ban:admBanners,note:admNotices,set:admSettings}[A.tab]||admDeps;
+  const body={dep:admDeps,wd:admWds,match:admMatches,tour:admTours,mode:admModes,user:admUsers,ban:admBanners,note:admNotices,set:admSettings}[A.tab]||admDeps;
   return seg+body()}
 
 function admDeps(){const A=st.adm,list=(A.deps||[]).slice().sort((a,b)=>a.at-b.at),all=[...(A.depsRecent||[]),...(A.deps||[])];
@@ -1021,7 +1088,7 @@ function bannerSheet(id){const bs=Array.isArray(st.cfg.banners)?st.cfg.banners:[
   ${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
 
 function admNotices(){
-  return `<form class="form box mt16" data-form="notice">${area('n_text',t('noticeNew'),'')}${errLine()}<button class="btn"${busyA()}>${t('publish')}</button></form>`
+  return `<form class="form box mt16" data-form="notice">${area('n_text',t('noticeNew'),'')}${tgOn()?`<label class="chk"><input type="checkbox" id="n_tg" name="n_tg" data-f${fv('n_tg',false)?' checked':''}><span>${t('tgAlso')}</span></label>`:''}${errLine()}<button class="btn"${busyA()}>${t('publish')}</button></form>`
    +`<div class="lst mt16">${st.notices.map(n=>`<div class="li"><span class="ic">${I.mega}</span><div><b style="font-weight:600;white-space:pre-line">${esc(n.text)}</b><small>${when(n.at)}</small></div>${two('nd'+n.id,t('del'),t('removeSure'),'bad','ndel',n.id)}</div>`).join('')}</div>`}
 
 function admSettings(){const c=st.cfg;
@@ -1031,7 +1098,7 @@ function admSettings(){const c=st.cfg;
   <div class="grid2">${inp('c_mindep',t('minDep'),{def:String(c.minDeposit??20),im:'numeric'})}${inp('c_minwd',t('minWd'),{def:String(c.minWithdraw??50),im:'numeric'})}</div>
   ${area('c_rules',t('rulesTxt'),c.rules||'')}
   <div class="grid2">${inp('c_pts',t('ptsT'),{def:(Array.isArray(c.points)&&c.points.length?c.points:DEF_PTS).join(', ')})}${inp('c_kp',t('killPt'),{def:String(c.killPt??1),im:'numeric'})}</div>
-  ${errLine()}<button class="btn"${busyA()}>${t('save')}</button></form>`}
+  ${errLine()}<button class="btn"${busyA()}>${t('save')}</button></form>`+tgBox()}
 
 function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId||'':(st.modes[0]||{}).id||''),mo=st.modes.find(x=>x.id===modeId),team=mo?+mo.team||1:(m?teamOf(m):4);
   const src=m||mo||{},has=k=>src[k]!==undefined&&src[k]!=='';
@@ -1045,9 +1112,551 @@ function editSheet(mid){const m=mid?byId(mid):null,modeId=fv('m_mode',m?m.modeId
   <div class="grid2">${pf.sel}${inp('m_pk',t('perKill')+' (৳)',{im:'numeric',max:5,def:String(has('perKill')?src.perKill:5)})}</div>
   ${pf.grid}${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
 
+/* ================= TOURNAMENTS ================= */
+Object.assign(L.bn,{tours:'টুর্নামেন্ট',tourAll:'সব টুর্নামেন্ট',tOn:'চলমান',tHist:'ইতিহাস',noTour:'এখন কোনো টুর্নামেন্ট নেই।',noHist:'এখনো কোনো টুর্নামেন্ট শেষ হয়নি।',
+  ts:{reg:'রেজিস্ট্রেশন চলছে',ver:'দল যাচাই চলছে',live:'খেলা চলছে',done:'শেষ',cancel:'বাতিল'},
+  stg:{group:'গ্রুপ স্টেজ',ko:'নকআউট স্টেজ',semi:'সেমি ফাইনাল',final:'গ্র্যান্ড ফাইনাল'},
+  stepReg:'রেজিস্ট্রেশন',stepVer:'দল যাচাই',structure:'টুর্নামেন্টের ধাপ',nowS:'এখন',teamsN:(a,b)=>`${a}/${b} দল`,perTeam:'প্রতি দল',starts:'শুরু',slotsLeftT:'স্লট বাকি',
+  tInfo:'তথ্য',tSched:'সময়সূচি',tTeams:'দল',tTable:'পয়েন্ট টেবিল',prizeInfo:'পুরস্কার',ptSys:'পয়েন্ট সিস্টেম',perKillPt:'প্রতি কিল',
+  tieRule:'পয়েন্ট সমান হলে: ১) বেশি বুইয়াহ ২) বেশি কিল পয়েন্ট ৩) সবশেষ ম্যাচে ভালো পজিশন।',
+  rushRule:n=>`চ্যাম্পিয়ন রাশ: গ্র্যান্ড ফাইনালে ${n} পয়েন্টে পৌঁছানোর পর যে দল প্রথম বুইয়াহ পাবে, সেই দলই চ্যাম্পিয়ন।`,
+  qualifies:n=>`শীর্ষ ${n} দল পরের ধাপে`,regTeam:'দল রেজিস্টার করুন',regPay:f=>`${f} দিয়ে দল রেজিস্টার করুন`,regFree:'ফ্রি দল রেজিস্টার',regClosed:'রেজিস্ট্রেশন বন্ধ।',tFull:'সব স্লট পূর্ণ হয়ে গেছে।',
+  myTeam:'আপনার দল',tPend:'যাচাইয়ের অপেক্ষায়',tOk:s=>`কনফার্মড · স্লট ${s}`,tPendNote:'অ্যাডমিন প্লেয়ার আইডি মিলিয়ে কনফার্ম করবেন। বাতিল হলে এন্ট্রি ফি ওয়ালেটে ফেরত যাবে।',
+  teamNm:'দলের নাম',capt:'ক্যাপ্টেন',subOpt:'সাবস্টিটিউট (ঐচ্ছিক)',regOk:'রেজিস্ট্রেশন হয়েছে! অ্যাডমিন যাচাই করে কনফার্ম করবেন।',alreadyT:'এই টুর্নামেন্টে আপনি আগেই দল রেজিস্টার করেছেন।',dupUid:'একই UID দুবার দেওয়া যাবে না।',
+  grp:g=>`গ্রুপ ${g}`,matchN:n=>`ম্যাচ ${n}`,gs:{up:'আসন্ন',live:'চলছে',done:'শেষ'},youPlay:'আপনার দল খেলবে',noGames:'এখনো ম্যাচের সময়সূচি দেওয়া হয়নি।',noTeamsT:'এখনো কোনো দল কনফার্ম হয়নি।',pendN:n=>`আরও ${n}টি দল যাচাইয়ের অপেক্ষায়।`,
+  colsT:['#','দল','ম্যাচ','বুইয়াহ','পজিশন','কিল','মোট'],qualLine:'সবুজ দাগের উপরের দলগুলো পরের ধাপে যাবে',liveNow:'লাইভ: রেজাল্ট আসার সাথে সাথে টেবিল আপডেট হয়',overallT:'ওভারঅল র‍্যাঙ্কিং',champ:'চ্যাম্পিয়ন',rushOk:'রাশ ✓',
+  noTable:'এখনো কোনো ম্যাচের রেজাল্ট আসেনি।',matchRes:'ম্যাচের রেজাল্ট',submitRes:'রেজাল্ট জমা দিন',subTitle:'ম্যাচের রেজাল্ট জমা',yourPlace:'আপনার দলের পজিশন',yourKills:'দলের মোট কিল',shot:'রেজাল্টের স্ক্রিনশট',
+  shotHint:'ম্যাচ শেষের স্কোরবোর্ডের স্ক্রিনশট দিন, যেখানে পজিশন আর কিল দেখা যায়।',needShot:'রেজাল্টের স্ক্রিনশট দিন।',subSent:'জমা হয়েছে। অ্যাডমিন যাচাই করবেন।',subSt:{pending:'যাচাইয়ের অপেক্ষায়',ok:'গৃহীত',rej:'মেলেনি, আবার জমা দিন'},
+  badPlace:'সঠিক পজিশন দিন।',myToursEmpty:'আপনি এখনো কোনো টুর্নামেন্টে দল রেজিস্টার করেননি।',tourLb:'টুর্নামেন্টের পয়েন্ট টেবিল',nextGame:'পরের ম্যাচ',stageReached:'যে ধাপ পর্যন্ত',myRes2:(p,k,s)=>`রেজাল্ট: ${p} · ${k} কিল · ${s} পয়েন্ট`,
+  aTour:'টুর্নামেন্ট',tNew:'নতুন টুর্নামেন্ট',tTitle:'টুর্নামেন্টের নাম',tMax:'সর্বোচ্চ দল',tStart:'শুরুর সময়',tStages:'ধাপগুলো',tStagesHint:'যে ধাপগুলো খেলা হবে টিক দিন, আর প্রতিটা ধাপ থেকে কয়টা দল পরের ধাপে যাবে লিখুন। শেষ ধাপের সংখ্যা লাগবে না।',
+  advN:'পরের ধাপে কয় দল',ptsList:'পজিশন পয়েন্ট (১ম থেকে ১২তম, কমা দিয়ে)',kpT:'প্রতি কিলে পয়েন্ট',rushT:'চ্যাম্পিয়ন রাশ পয়েন্ট (০ = বন্ধ)',rushHint:'চালু করলে গ্র্যান্ড ফাইনালে এই পয়েন্টে পৌঁছানোর পর প্রথম বুইয়াহ পাওয়া দল চ্যাম্পিয়ন হবে, যেমন ৮০।',
+  prizeNoteT:'পুরস্কার নিয়ে অন্য তথ্য (যেমন MVP)',tRulesT:'টুর্নামেন্টের নিয়ম',tgPost:'টেলিগ্রাম চ্যানেলে জানান',tgIds:'রুম আইডি আর পাসওয়ার্ডও টেলিগ্রামে দিন',pickStage:'অন্তত একটা ধাপ বাছুন।',maxLow:'যতগুলো দল রেজিস্টার করেছে, সর্বোচ্চ দল তার কম হতে পারে না।',
+  ttab:{teams:'দল যাচাই',games:'ম্যাচ ও রুম',pts:'পয়েন্ট',subs:'রেজাল্ট জমা',end:'শেষ করুন'},verify:'কনফার্ম',rejRef:'বাতিল + রিফান্ড',pendT:'যাচাই বাকি',okT:'কনফার্মড',noPendT:'যাচাই বাকি কোনো দল নেই।',
+  groupsN:'গ্রুপ',splitG:'গ্রুপে ভাগ করুন',splitOk:'গ্রুপ ভাগ হয়েছে',stTeams:n=>`${n}টি দল`,addGame:'+ ম্যাচ',gNew:'নতুন ম্যাচ',gGroups:'কোন গ্রুপ খেলবে',allTeams:'এই ধাপের সব দল খেলবে',
+  lobbyWarn:n=>`সাবধান: এক লবিতে ${n}টির বেশি দল হয়ে গেছে।`,noStageTeams:'এই ধাপে এখনো কোনো দল নেই। আগের ধাপ শেষ হলে "পয়েন্ট" থেকে দল পাঠান।',pickGrp:'অন্তত একটা গ্রুপ বাছুন।',gNo:'ম্যাচ নম্বর',
+  resPub:'রেজাল্ট সেভ ও প্রকাশ',useSubs:'জমা দেওয়া রেজাল্ট বসান',subBy:(p,k)=>`জমা: ${p} · ${k} কিল`,ptsCol:'পয়েন্ট',advance:(n,s)=>`শীর্ষ ${n} দল ${s}-এ পাঠান`,sure:'নিশ্চিত? আবার চাপুন',advOk:'দলগুলো পরের ধাপে পাঠানো হয়েছে',
+  advDone:(n,s)=>`${s}-এ ${n}টি দল পাঠানো হয়েছে। আবার পাঠালে আগের তালিকা বদলে যাবে।`,lastStage:'এটাই শেষ ধাপ। ম্যাচ শেষ হলে "শেষ করুন" থেকে ফলাফল ঘোষণা করুন।',noSubs:'যাচাই বাকি কোনো রেজাল্ট নেই।',accept:'মেনে নিন',
+  finishPay:'ফলাফল ঘোষণা ও পুরস্কার দিন',finishNote:'ওভারঅল র‍্যাঙ্কিং অনুযায়ী প্রতিটা দলের ক্যাপ্টেনের উইনিং ব্যালেন্সে পুরস্কার যাবে।',tDoneOk:'টুর্নামেন্ট শেষ, পুরস্কার দেওয়া হয়েছে',tPaid:'পুরস্কার দেওয়া হয়ে গেছে',
+  tCancel:'বাতিল + সবার রিফান্ড',tCancelled:'টুর্নামেন্ট বাতিল, সবার টাকা ফেরত গেছে',
+  tgTitle:'টেলিগ্রাম নোটিফিকেশন',tgToken:'বট টোকেন',tgChat:'চ্যানেল (যেমন @rxvtour)',tgTest:'টেস্ট মেসেজ পাঠান',tgSent:'টেলিগ্রামে পাঠানো হয়েছে',tgMaybe:'টেলিগ্রামে পাঠানো হয়েছে, চ্যানেলে দেখে নিন',
+  tgErr:e=>`টেলিগ্রামে যায়নি: ${e}`,tgOff:'টেলিগ্রাম এখনো সেট করা হয়নি (সেটিংস দেখুন)।',tgAlso:'টেলিগ্রামেও পাঠান',tgBadTok:'বট টোকেন ঠিক নেই। BotFather থেকে পুরোটা কপি করুন।',tgOnNow:'চালু আছে',
+  tgHelp:'১) টেলিগ্রামে @BotFather খুলে /newbot লিখে একটা বট বানান, টোকেনটা কপি করুন।\n২) আপনার চ্যানেলে বটটাকে অ্যাডমিন বানান (পোস্ট করার অনুমতি দিন)।\n৩) এখানে টোকেন আর চ্যানেলের @নাম দিয়ে সেভ করুন, তারপর টেস্ট মেসেজ পাঠান।',
+  tgTestMsg:'✅ RXV TOUR অ্যাপ থেকে টেস্ট মেসেজ। টেলিগ্রাম নোটিফিকেশন ঠিকমতো কাজ করছে।',tgNew:'নতুন টুর্নামেন্ট',tgReg:'এখনই দল রেজিস্টার করুন',tgRoomApp:'রুম আইডি আর পাসওয়ার্ড অ্যাপে দেওয়া হয়েছে।',tgResT:'রেজাল্ট',tgTable:'পুরো পয়েন্ট টেবিল',tgAdv:s=>`${s}-এ গেছে:`,tgChampT:'চ্যাম্পিয়ন',tgCongrats:'সবাইকে অভিনন্দন! 🎉',resubmit:'আবার জমা দিন',tresHint:'প্রতিটা দলের পজিশন আর কিল লিখুন, পয়েন্ট নিজে থেকে হিসাব হবে। যে দল খেলেনি তার ঘর ফাঁকা রাখুন।'});
+Object.assign(L.en,{tours:'Tournaments',tourAll:'All tournaments',tOn:'Active',tHist:'History',noTour:'No tournaments right now.',noHist:'No tournament has finished yet.',
+  ts:{reg:'Registration open',ver:'Team verification',live:'Live',done:'Finished',cancel:'Cancelled'},
+  stg:{group:'Group Stage',ko:'Knockout Stage',semi:'Semi Final',final:'Grand Final'},
+  stepReg:'Registration',stepVer:'Team verification',structure:'Tournament structure',nowS:'Now',teamsN:(a,b)=>`${a}/${b} teams`,perTeam:'per team',starts:'Starts',slotsLeftT:'Slots left',
+  tInfo:'Info',tSched:'Schedule',tTeams:'Teams',tTable:'Points table',prizeInfo:'Prizes',ptSys:'Point system',perKillPt:'Per kill',
+  tieRule:'Ties: 1) more Booyahs 2) more kill points 3) better placement in the latest match.',
+  rushRule:n=>`Champion Rush: in the Grand Final, the first team to win a Booyah after reaching ${n} points is champion.`,
+  qualifies:n=>`Top ${n} advance`,regTeam:'Register team',regPay:f=>`Register team for ${f}`,regFree:'Register team free',regClosed:'Registration is closed.',tFull:'All slots are full.',
+  myTeam:'Your team',tPend:'Waiting for verification',tOk:s=>`Confirmed · slot ${s}`,tPendNote:'The admin checks the player IDs and confirms. If rejected, the entry fee goes back to your wallet.',
+  teamNm:'Team name',capt:'Captain',subOpt:'Substitute (optional)',regOk:'Registered! The admin will verify and confirm.',alreadyT:'You already registered a team in this tournament.',dupUid:'The same UID cannot be used twice.',
+  grp:g=>`Group ${g}`,matchN:n=>`Match ${n}`,gs:{up:'Upcoming',live:'Live',done:'Done'},youPlay:'Your team plays',noGames:'No matches scheduled yet.',noTeamsT:'No confirmed teams yet.',pendN:n=>`${n} more teams awaiting verification.`,
+  colsT:['#','Team','M','Booyah','Place','Kills','Total'],qualLine:'Teams above the green line advance',liveNow:'Live: the table updates as results come in',overallT:'Overall ranking',champ:'Champion',rushOk:'Rush ✓',
+  noTable:'No match results yet.',matchRes:'Match results',submitRes:'Submit result',subTitle:'Submit match result',yourPlace:'Your team placement',yourKills:'Team kills',shot:'Result screenshot',
+  shotHint:'Add the end-of-match scoreboard screenshot showing placement and kills.',needShot:'Add the result screenshot.',subSent:'Submitted. The admin will verify it.',subSt:{pending:'Waiting for check',ok:'Accepted',rej:'Did not match, submit again'},
+  badPlace:'Enter a valid placement.',myToursEmpty:'You have not registered a team in any tournament yet.',tourLb:'Tournament tables',nextGame:'Next match',stageReached:'Reached',myRes2:(p,k,s)=>`Result: ${p} · ${k} kills · ${s} pts`,
+  aTour:'Tournaments',tNew:'New tournament',tTitle:'Tournament name',tMax:'Max teams',tStart:'Start time',tStages:'Stages',tStagesHint:'Tick the stages that will be played and how many teams advance from each. The last stage needs no number.',
+  advN:'Teams that advance',ptsList:'Placement points (1st to 12th, comma separated)',kpT:'Points per kill',rushT:'Champion Rush points (0 = off)',rushHint:'When on, the first team to win a Booyah in the Grand Final after reaching these points is champion, e.g. 80.',
+  prizeNoteT:'Other prize info (e.g. MVP)',tRulesT:'Tournament rules',tgPost:'Announce on the Telegram channel',tgIds:'Include room ID and password on Telegram',pickStage:'Pick at least one stage.',maxLow:'Max teams cannot be below the number already registered.',
+  ttab:{teams:'Verify teams',games:'Matches & rooms',pts:'Points',subs:'Submissions',end:'Finish'},verify:'Confirm',rejRef:'Reject + refund',pendT:'To verify',okT:'Confirmed',noPendT:'No teams waiting for verification.',
+  groupsN:'Groups',splitG:'Split into groups',splitOk:'Groups created',stTeams:n=>`${n} teams`,addGame:'+ Match',gNew:'New match',gGroups:'Which groups play',allTeams:'All teams of this stage play',
+  lobbyWarn:n=>`Careful: more than ${n} teams in one lobby.`,noStageTeams:'No teams in this stage yet. When the previous stage ends, send teams from "Points".',pickGrp:'Pick at least one group.',gNo:'Match number',
+  resPub:'Save and publish results',useSubs:'Fill from submissions',subBy:(p,k)=>`Submitted: ${p} · ${k} kills`,ptsCol:'Pts',advance:(n,s)=>`Send top ${n} teams to ${s}`,sure:'Sure? Tap again',advOk:'Teams moved to the next stage',
+  advDone:(n,s)=>`${n} teams were sent to ${s}. Sending again replaces that list.`,lastStage:'This is the last stage. When its matches end, announce results from "Finish".',noSubs:'No submissions waiting.',accept:'Accept',
+  finishPay:'Announce results and pay prizes',finishNote:'Prizes go to each team captain\'s winning balance by overall ranking.',tDoneOk:'Tournament finished, prizes paid',tPaid:'Prizes already paid',
+  tCancel:'Cancel + refund all',tCancelled:'Tournament cancelled, everyone refunded',
+  tgTitle:'Telegram notifications',tgToken:'Bot token',tgChat:'Channel (e.g. @rxvtour)',tgTest:'Send test message',tgSent:'Sent to Telegram',tgMaybe:'Sent to Telegram, check the channel',
+  tgErr:e=>`Telegram did not accept it: ${e}`,tgOff:'Telegram is not set up yet (see Settings).',tgAlso:'Also send to Telegram',tgBadTok:'That bot token looks wrong. Copy the whole token from BotFather.',tgOnNow:'On',
+  tgHelp:'1) In Telegram open @BotFather, send /newbot to make a bot, and copy its token.\n2) Make the bot an admin of your channel (allow posting).\n3) Enter the token and the channel @name here, save, then send a test message.',
+  tgTestMsg:'✅ Test message from the RXV TOUR app. Telegram notifications are working.',tgNew:'New tournament',tgReg:'Register your team now',tgRoomApp:'Room ID and password are in the app.',tgResT:'Results',tgTable:'Full points table',tgAdv:s=>`Through to ${s}:`,tgChampT:'Champion',tgCongrats:'Congratulations everyone! 🎉',resubmit:'Submit again',tresHint:'Enter each team\'s placement and kills; points are calculated automatically. Leave teams that did not play empty.'});
+L.bn.lt.tour='টুর্নামেন্ট রেজিস্ট্রেশন'; L.en.lt.tour='Tournament entry';
+
+Object.assign(st,{tours:[],toursReady:false,tt:{},tgm:{},tregs:{},tsubs:{},myT:{},troom:{},mySubs:{},tv:{list:'on',tab:'info',stage:null,id:null},tgLog:[]});
+Object.assign(st.adm,{tid:null,tsub:'teams',tstage:null,tg:null,tpf:'pending'});
+if(DEMO) window.__tg=()=>st.tgLog;
+
+/* ---------- helpers & point engine ---------- */
+const STG=['group','ko','semi','final'];
+const lobbyCap=n=>({1:48,2:24,4:12}[+n]||12);
+const tById=id=>st.tours.find(x=>x.id===id);
+const tSize=T=>+T.team||4;
+const tPtsArr=T=>Array.isArray(T.pts)&&T.pts.length?T.pts:DEF_PTS;
+const tKp=T=>T.kp===undefined?1:+T.kp;
+const stName=s=>(t('stg')||{})[s&&s.id||s]||'';
+const placeL=i=>i<10?t('place')[i]:(st.lang==='bn'?bnd(i+1)+'তম':(i+1)+'th');
+const tPool=T=>sum(T.prizes);
+const tLink=id=>location.href.split('#')[0]+'#tour-'+id;
+const tActive=()=>st.tours.filter(T=>T.status!=='done'&&T.status!=='cancel').sort((a,b)=>(a.startAt||0)-(b.startAt||0));
+const tDone=()=>st.tours.filter(T=>T.status==='done'||T.status==='cancel').sort((a,b)=>(b.startAt||0)-(a.startAt||0));
+const tName=(tid,uid)=>{const x=(st.tt[tid]||[]).find(y=>y.id===uid); if(x) return x.name; const T=tById(tid),f=T&&(T.final||[]).find(y=>y.uid===uid); return f?f.name:'—'};
+const okTeams=tid=>(st.tt[tid]||[]).filter(x=>x.status==='ok').sort((a,b)=>(a.slot||0)-(b.slot||0));
+const tGames=tid=>(st.tgm[tid]||[]).slice().sort((a,b)=>STG.indexOf(a.stage)-STG.indexOf(b.stage)||(+a.n||0)-(+b.n||0)||(a.time||0)-(b.time||0));
+const curStage=T=>{const ss=T.stages||[]; return ss.find(s=>s.id===T.cur)||ss[0]};
+const gLabel=g=>t('matchN')(N(g.n||1))+(g.grp?` · ${t('grp')(g.grp)}`:'');
+const tTag=T=>`<span class="tag ${{reg:'open',live:'live',cancel:'bad',ver:'pending'}[T.status]||''}">${(t('ts')||{})[T.status]||''}</span>`;
+const gTag=g=>`<span class="tag ${{live:'live',up:'open'}[g.status||'up']||''}">${t('gs')[g.status||'up']}</span>`;
+const he=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function stageTeams(T,sid){const ss=T.stages||[],i=ss.findIndex(s=>s.id===sid),s=ss[i]; if(!s) return [];
+  if(Array.isArray(s.teams)&&s.teams.length) return s.teams; return i===0?okTeams(T.id).map(x=>x.id):[]}
+function groupOf(T,sid,uid){const s=(T.stages||[]).find(x=>x.id===sid); if(!s||!s.groups) return ''; for(const [k,v] of Object.entries(s.groups)) if((v||[]).includes(uid)) return k; return ''}
+/* FFWS scoring: placement points + kills x kill point; ties by Booyahs, kill points, then the latest match placement */
+function standings(T,sid){
+  const ss=T.stages||[],isLast=ss.length&&ss[ss.length-1].id===sid,rush=isLast?(+T.rush||0):0,P=tPtsArr(T),kp=tKp(T);
+  const games=(st.tgm[T.id]||[]).filter(g=>g.stage===sid&&g.res&&Object.keys(g.res).length).sort((a,b)=>(+a.n||0)-(+b.n||0)||(a.time||0)-(b.time||0));
+  const M=new Map(),R=u=>{let x=M.get(u); if(!x){x={uid:u,mp:0,b:0,pp:0,kk:0,tot:0,last:99}; M.set(u,x)} return x};
+  stageTeams(T,sid).forEach(R); let champ=null;
+  for(const g of games) for(const [u,r] of Object.entries(g.res)){const x=R(u),p=+r.p||0,k=+r.k||0,pp=p?(+P[p-1]||0):0,kk=k*kp;
+    if(rush&&!champ&&p===1&&x.tot>=rush) champ=u;
+    x.mp++; if(p===1) x.b++; x.pp+=pp; x.kk+=kk; x.tot+=pp+kk; x.last=p||99}
+  const rows=[...M.values()].sort((a,b)=>b.tot-a.tot||b.b-a.b||b.kk-a.kk||a.last-b.last);
+  if(champ){const i=rows.findIndex(r=>r.uid===champ); rows.unshift(rows.splice(i,1)[0])}
+  return {rows,champ,games,rush}}
+function overall(T){const out=[],seen=new Set(),ss=T.stages||[];
+  for(let i=ss.length-1;i>=0;i--) for(const r of standings(T,ss[i].id).rows) if(!seen.has(r.uid)){seen.add(r.uid); out.push({uid:r.uid,stage:ss[i].id,tot:r.tot})}
+  for(const x of okTeams(T.id)) if(!seen.has(x.id)){seen.add(x.id); out.push({uid:x.id,stage:'',tot:0})}
+  return out}
+
+/* ---------- player views ---------- */
+function tourCard(T,wide){const img=safeImg(T.img),cs=curStage(T),left=Math.max(0,(+T.maxTeams||0)-(+T.teamsCount||0));
+  const third=T.status==='done'?[t('champ'),esc(T.champName||'—')]:T.status==='live'&&cs?[t('nowS'),esc(stName(cs))]:[t('slotsLeftT'),N(left)];
+  return `<article class="tc${wide?' wide':''}" ${btnRole('go','tour-'+T.id)}><div class="tcimg">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span>${esc(T.title)}</span>`}${tTag(T)}</div>
+  <div class="tcb"><h3>${esc(T.title)}</h3><p>${t('teamName')[tSize(T)]||''} · ${t('teamsN')(N(T.teamsCount||0),N(T.maxTeams||0))}${T.startAt?' · '+when(T.startAt):''}</p>
+  <div class="m3"><div class="g"><small>${t('pool')}</small><b>${tk(tPool(T))}</b></div><div><small>${t('fee')}</small><b>${T.fee?tk(T.fee):t('free')}</b></div><div><small>${third[0]}</small><b class="sm">${third[1]}</b></div></div></div></article>`}
+function tourStrip(){const a=tActive(); if(!a.length) return '';
+  return `<div class="sh"><h2>${I.trophy}${t('tours')}</h2><a class="lnk" href="#tours">${t('tourAll')} →</a></div><div class="tstrip">${a.slice(0,6).map(T=>tourCard(T)).join('')}</div>`}
+function viewTours(){const on=tActive(),dn=tDone(),k=st.tv.list,arr=k==='done'?dn:on;
+  return pagehead(t('tours'),'play')+`<div class="seg">${[['on','tOn',on.length],['done','tHist',dn.length]].map(([x,l,c])=>`<button data-a="tvlist" data-v="${x}" aria-pressed="${k===x}">${t(l)} (${N(c)})</button>`).join('')}</div><div class="mt16">${st.toursReady?(arr.map(T=>tourCard(T,1)).join('')||empty(k==='done'?t('noHist'):t('noTour'))):loadingBox()}</div>`}
+
+function tRoomBox(tid,gid){const r=st.troom[tid+'/'+gid];
+  if(!r) return `<p class="muted small" style="margin:0">${t('roomWait')}</p>`;
+  return `<div class="roombox">${[['roomId',r.roomId],['pass',r.pass]].map(([k,v])=>`<div><small>${t(k)}</small><b>${esc(v)}</b><button class="btn ghost sm" data-a="copy" data-v="${esc(v)}">${I.copy}${t('copy')}</button></div>`).join('')}</div>`}
+function subLine(T,g){const uid=st.user&&st.user.uid; if(!uid) return '';
+  if(g.res&&g.res[uid]){const r=g.res[uid],pts=(r.p?(+tPtsArr(T)[r.p-1]||0):0)+(+r.k||0)*tKp(T); return `<p class="subl" style="margin:0">✓ ${t('myRes2')(placeL(r.p-1),N(r.k||0),N(pts))}</p>`}
+  if(g.status!=='live'&&g.status!=='done') return '';
+  const s=(st.mySubs[T.id]||[]).find(x=>x.gid===g.id);
+  const btn=`<button class="btn sm${s?' ghost':''}" data-a="tsubmit" data-v="${esc(T.id+'|'+g.id)}">${I.img}${s?t('resubmit'):t('submitRes')}</button>`;
+  if(!s) return `<div class="subl">${btn}</div>`;
+  return `<div class="subl"><span class="tag ${s.status==='ok'?'ok':s.status==='rej'?'bad':'pending'}">${t('subSt')[s.status]||''}</span>${s.status==='rej'||s.status==='pending'?btn:''}</div>`}
+function myTourBox(T){const my=st.myT[T.id];
+  if(!my){ if(T.status!=='reg') return '';
+    if((+T.teamsCount||0)>=(+T.maxTeams||0)) return `<p class="muted mt16">${t('tFull')}</p>`;
+    return `<button class="btn full mt16" data-a="treg" data-v="${esc(T.id)}">${T.fee?t('regPay')(tk(T.fee)):t('regFree')}</button>`}
+  const ok=my.status==='ok';
+  let h=`<div class="stbox"><div class="mch"><strong>${t('myTeam')}: ${esc(my.name)}</strong>${ok?`<span class="tag ok">✓ ${t('tOk')(N(my.slot||0))}</span>`:`<span class="tag pending">${t('tPend')}</span>`}</div>`;
+  if(!ok) return h+`<p class="muted small">${t('tPendNote')}</p></div>`;
+  const uid=st.user.uid,gs=tGames(T.id).filter(g=>(g.teams||[]).includes(uid)),nx=gs.find(g=>g.status!=='done');
+  if(nx) h+=`<div><small class="muted">${t('nextGame')}</small><p style="margin:2px 0 8px"><b>${esc(stName(nx.stage))} · ${gLabel(nx)}</b> · ${esc(nx.map||'')}${nx.time?' · '+when(nx.time):''}</p>${tRoomBox(T.id,nx.id)}${subLine(T,nx)}</div>`;
+  for(const g of gs) if(g!==nx&&g.status==='done'&&!(g.res&&g.res[uid])) h+=`<div><small class="muted">${esc(stName(g.stage))} · ${gLabel(g)}</small>${subLine(T,g)}</div>`;
+  return h+'</div>'}
+
+function viewTour(id){const T=tById(id); if(!T) return pagehead(t('tours'),'tours')+(st.toursReady?empty(t('noTour')):loadingBox());
+  if(st.tv.id!==id){st.tv.id=id; st.tv.tab=st.tv.next||'info'; st.tv.stage=null; delete st.tv.next}
+  const img=safeImg(T.img),cs=curStage(T),tab=st.tv.tab;
+  let h=pagehead(T.title,'tours')+`<div class="thero">${img?`<img src="${esc(img)}" alt="">`:`<span>${esc(T.title)}</span>`}<div class="thb">${tTag(T)}${T.status==='live'&&cs?`<span class="tag">${t('nowS')}: ${esc(stName(cs))}</span>`:''}</div></div>`;
+  h+=`<div class="stats"><div><small>${t('pool')}</small><b>${tk(tPool(T))}</b></div><div><small>${t('fee')} · ${t('perTeam')}</small><b>${T.fee?tk(T.fee):t('free')}</b></div><div><small>${t('tTeams')}</small><b>${N(T.teamsCount||0)}/${N(T.maxTeams||0)}</b></div><div><small>${t('starts')}</small><b class="sm">${T.startAt?day(T.startAt):'—'}</b></div></div>`;
+  if(T.status==='done'&&T.champName) h+=`<div class="champ">${I.trophy}<div><small class="muted">${t('champ')}</small><b>${esc(T.champName)}</b></div></div>`;
+  h+=myTourBox(T);
+  h+=`<div class="seg mt16" role="tablist">${[['info','tInfo'],['sched','tSched'],['teams','tTeams'],['table','tTable']].map(([k,l])=>`<button data-a="tvtab" data-v="${k}" aria-pressed="${tab===k}">${t(l)}</button>`).join('')}</div><div class="mt16">`;
+  h+=tab==='sched'?tSchedule(T):tab==='teams'?tTeamsTab(T):tab==='table'?tTable(T):tInfo(T);
+  return h+'</div>'}
+
+function tInfo(T){const ss=T.stages||[],ci=Math.max(0,ss.findIndex(s=>s.id===(curStage(T)||{}).id)),S=T.status,P=tPtsArr(T);
+  const stp=(cls,name,sub,i)=>`<li class="${cls}"><i>${cls==='done'?'✓':N(i)}</i><div><b>${esc(name)}</b>${sub?`<small>${sub}</small>`:''}</div></li>`;
+  const pre=S==='reg'?['now','']:S==='ver'?['done','now']:S==='cancel'?['','']:['done','done'];
+  let h=`<h3 class="h3" style="margin-top:0">${t('structure')}</h3><ol class="steps">${stp(pre[0],t('stepReg'),t('teamsN')(N(T.teamsCount||0),N(T.maxTeams||0)),1)}${stp(pre[1],t('stepVer'),'',2)}`;
+  ss.forEach((s,i)=>{const cls=S==='done'?'done':S==='live'?(i<ci?'done':i===ci?'now':''):''; h+=stp(cls,stName(s),i<ss.length-1&&s.q?t('qualifies')(N(s.q)):'',i+3)});
+  h+=`</ol><h3 class="h3">${t('prizeInfo')}</h3>`;
+  h+=(T.prizes||[]).some(x=>+x)?`<div class="ladder">${(T.prizes||[]).map((p,i)=>p?`<div class="${i?'':'g'}"><small>${placeL(i)}</small><b>${tk(p)}</b></div>`:'').join('')}</div>`:'';
+  if(T.prizeNote) h+=`<p class="rules">${esc(T.prizeNote)}</p>`;
+  h+=`<h3 class="h3">${t('ptSys')}</h3><div class="ptg">${P.map((p,i)=>`<div><small>${placeL(i)}</small><b>${N(p)}</b></div>`).join('')}<div class="k"><small>${t('perKillPt')}</small><b>${N(tKp(T))}</b></div></div>
+  <p class="muted small">${t('tieRule')}</p>${+T.rush?`<p class="muted small">${t('rushRule')(N(T.rush))}</p>`:''}`;
+  if(T.rules) h+=`<h3 class="h3">${t('rules')}</h3><p class="rules">${esc(T.rules)}</p>`;
+  const wa=waUrl(st.cfg.whatsapp); if(wa) h+=`<p style="margin-top:18px"><a class="btn ghost full" href="${wa}" target="_blank" rel="noopener">${I.chat}${t('contact')}</a></p>`;
+  return h}
+
+function gameResTable(T,g){const P=tPtsArr(T),kp=tKp(T),rows=Object.entries(g.res||{}).map(([u,r])=>({u,p:+r.p||0,k:+r.k||0})).sort((a,b)=>(a.p||99)-(b.p||99)),uid=st.user&&st.user.uid;
+  return `<div class="scroll"><table class="tbl"><thead><tr><th class="n">${t('pos')}</th><th>${t('colsT')[1]}</th><th class="n">${t('kills')}</th><th class="n">${t('ptsCol')}</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.p===1?'g1':''}${r.u===uid?' me':''}"><td class="n">${N(r.p)}</td><td><div class="tm">${esc(tName(T.id,r.u))}</div></td><td class="n">${N(r.k)}</td><td class="n pts">${N((r.p?(+P[r.p-1]||0):0)+r.k*kp)}</td></tr>`).join('')}</tbody></table></div>`}
+function tSchedule(T){const gs=tGames(T.id),uid=st.user&&st.user.uid,mineOk=st.myT[T.id]&&st.myT[T.id].status==='ok'; if(!gs.length) return empty(t('noGames'));
+  let h=''; for(const s of T.stages||[]){const l=gs.filter(g=>g.stage===s.id); if(!l.length) continue;
+    h+=`<h3 class="h3" style="margin-top:${h?22:0}px">${esc(stName(s))}</h3>`+l.map(g=>{const mine=mineOk&&(g.teams||[]).includes(uid),hasRes=g.res&&Object.keys(g.res).length,o=st.open['g'+g.id];
+      return `<article class="gc${mine?' mine':''}"><div class="mch"><div><b>${gLabel(g)}</b><p class="muted small" style="margin:0">${esc(g.map||'')}${g.time?' · '+when(g.time):''} · ${t('stTeams')(N((g.teams||[]).length))}</p></div>${gTag(g)}</div>
+      ${mine?`<p class="kick" style="margin:0">★ ${t('youPlay')}</p>${g.status!=='done'?tRoomBox(T.id,g.id):''}${subLine(T,g)}`:''}
+      ${hasRes?`<button class="lnk" style="justify-self:start" data-a="gres" data-v="${esc(g.id)}" aria-expanded="${!!o}">${o?'▲':'▼'} ${t('matchRes')}</button>${o?gameResTable(T,g):''}`:''}</article>`}).join('')}
+  return h}
+function tTeamsTab(T){const ok=okTeams(T.id),pend=(st.tt[T.id]||[]).filter(x=>x.status!=='ok').length,cs=curStage(T),uid=st.user&&st.user.uid;
+  return (ok.length?`<ol class="teams">${ok.map(x=>{const g=cs?groupOf(T,cs.id,x.id):''; return `<li${x.id===uid?' class="me"':''}><b>${N(x.slot||0)}</b><div><strong>${esc(x.name)}${g?` <span class="tag">${t('grp')(g)}</span>`:''}</strong><small>${(x.players||[]).map(esc).join(', ')}</small></div></li>`}).join('')}</ol>`:empty(t('noTeamsT')))
+   +(pend?`<p class="muted small">${t('pendN')(N(pend))}</p>`:'')}
+function stageSeg(T,cur,act){const ss=(T.stages||[]).filter((s,i)=>i===0||stageTeams(T,s.id).length||(st.tgm[T.id]||[]).some(g=>g.stage===s.id));
+  return {ss,html:`<div class="seg">${(T.status==='done'&&act==='tvstage'?[['all',t('overallT')]]:[]).concat(ss.map(s=>[s.id,stName(s)])).map(([k,l])=>`<button data-a="${act}" data-v="${k}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div>`}}
+function tTable(T){const def=T.status==='done'?'all':(curStage(T)||{}).id,sel=st.tv.stage||def,{ss,html}=stageSeg(T,sel,'tvstage');
+  const sid=sel==='all'&&T.status==='done'?'all':ss.some(s=>s.id===sel)?sel:(ss[0]||{}).id;
+  return html+`<div class="mt16">${sid==='all'?overallTable(T):standTable(T,sid)}</div>`}
+function standTable(T,sid,adm){const S=standings(T,sid),uid=st.user&&st.user.uid,ss=T.stages||[],i=ss.findIndex(s=>s.id===sid),q=i<ss.length-1?(+ss[i].q||0):0,c=t('colsT');
+  if(!S.rows.length) return empty(t('noTable'));
+  const live=!adm&&(T.status==='live'||S.games.some(g=>g.status!=='done'));
+  let h=live?`<p class="livep"><i class="live"></i>${t('liveNow')}</p>`:'';
+  h+=`<div class="scroll"><table class="tbl stt"><thead><tr>${c.map((x,j)=>`<th class="${j!==1?'n':''}">${x}</th>`).join('')}</tr></thead><tbody>`
+   +S.rows.map((r,j)=>{const g=groupOf(T,sid,r.uid); return `<tr class="${j===0&&S.games.length?'g1':''}${r.uid===uid?' me':''}${q&&j===q-1&&S.rows.length>q?' qcut':''}"><td class="n">${N(j+1)}</td><td><div class="tm">${esc(tName(T.id,r.uid))}${g?` <small class="muted">${esc(g)}</small>`:''}${r.uid===S.champ?` <span class="tag live">${t('champ')}</span>`:S.rush&&r.tot>=S.rush?` <span class="tag pending">${t('rushOk')}</span>`:''}</div></td><td class="n">${N(r.mp)}</td><td class="n">${N(r.b)}</td><td class="n">${N(r.pp)}</td><td class="n">${N(r.kk)}</td><td class="n pts">${N(r.tot)}</td></tr>`}).join('')+`</tbody></table></div>`;
+  if(q&&S.rows.length>q) h+=`<p class="muted small">${t('qualLine')} (${t('qualifies')(N(q))})</p>`;
+  if(S.rush) h+=`<p class="muted small">${t('rushRule')(N(S.rush))}</p>`;
+  if(!adm&&S.games.length) h+=`<h3 class="h3">${t('matchRes')}</h3>`+S.games.map(g=>{const o=st.open['g'+g.id]; return `<div class="rb"><div class="rbh" ${btnRole('gres',g.id)} aria-expanded="${!!o}"><div><h3 style="font-size:18px">${gLabel(g)}</h3><p class="muted" style="margin:0">${esc(g.map||'')}${g.time?' · '+when(g.time):''}</p></div>${gTag(g)}</div>${o?gameResTable(T,g):''}</div>`}).join('');
+  return h}
+function overallTable(T){const o=T.final&&T.final.length&&!(st.tt[T.id]||[]).length?T.final.map(x=>({uid:x.uid,stage:''})):overall(T),pz=T.prizes||[],uid=st.user&&st.user.uid;
+  if(!o.length) return empty(t('noTable'));
+  return `<div class="scroll"><table class="tbl"><thead><tr><th class="n">#</th><th>${t('colsT')[1]}</th><th>${t('stageReached')}</th><th class="n">${t('prize')}</th></tr></thead><tbody>${o.map((r,i)=>`<tr class="${i===0?'g1':''}${r.uid===uid?' me':''}"><td class="n">${N(i+1)}</td><td><div class="tm">${esc(tName(T.id,r.uid))}</div></td><td><small class="muted">${esc(r.stage?stName(r.stage):'')}</small></td><td class="n">${+pz[i]?tk(pz[i]):'—'}</td></tr>`).join('')}</tbody></table></div>`}
+
+function tRegSheet(tid){const T=tById(tid); if(!T||!st.me) return '';
+  const n=tSize(T),fee=+T.fee||0,b=bal();
+  let h=`<p class="kick">${t('regTeam')} · ${t('teamName')[n]||''}</p><h2 class="sh2">${esc(T.title)}</h2>${T.startAt?`<p class="muted" style="margin:0">${when(T.startAt)}</p>`:''}`;
+  if(st.myT[tid]) return h+`<p>${t('alreadyT')}</p>`;
+  if(T.status!=='reg') return h+`<p>${t('regClosed')}</p>`;
+  h+=`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>${t('fee')}</small><b>${fee?tk(fee):t('free')}</b></div><div><small>${t('yourBal')}</small><b>${tk(b)}</b></div></div>`;
+  if(b<fee) return h+`<div class="stbox"><p class="err">${t('lowBal')}</p><a class="btn full" href="#add">${I.plus}${t('addMoney')}</a></div>`;
+  h+=`<form class="form mt16" data-form="treg" data-v="${esc(tid)}" novalidate>`;
+  if(n>1) h+=inp('tr_team',t('teamNm'),{max:24});
+  for(let i=0;i<n;i++) h+=`<fieldset class="mem"><legend>${n>1?t('pl')(N(i+1)):t('ign')}${i===0?` · ${t('capt')}`:''}</legend><div class="grid2">${inp('tr_ign'+i,t('ign'),{max:20,def:i===0?(st.me.ffName||''):''})}${inp('tr_id'+i,t('ffid'),{im:'numeric',max:12,def:i===0?(st.me.ffUid||''):''})}</div></fieldset>`;
+  if(n===4) h+=`<fieldset class="mem"><legend>${t('subOpt')}</legend><div class="grid2">${inp('tr_ign4',t('ign'),{max:20})}${inp('tr_id4',t('ffid'),{im:'numeric',max:12})}</div></fieldset>`;
+  return h+`<p class="muted small" style="margin:0">${t('tPendNote')}</p>${errLine()}<button class="btn full"${busyA()}>${fee?t('regPay')(tk(fee)):t('regFree')}</button></form>`}
+function tSubSheet(tid,gid){const T=tById(tid),g=(st.tgm[tid]||[]).find(x=>x.id===gid); if(!T||!g) return `<p>${t('loading')}</p>`;
+  const s=(st.mySubs[tid]||[]).find(x=>x.gid===gid),img=fv('ts_img',s?s.img||'':'');
+  let h=`<p class="kick">${esc(T.title)}</p><h2 class="sh2">${t('subTitle')}</h2><p class="muted" style="margin:0">${esc(stName(g.stage))} · ${gLabel(g)} · ${esc(g.map||'')}</p>`;
+  if(s) h+=`<p class="mt16" style="margin-bottom:0"><span class="tag ${s.status==='ok'?'ok':s.status==='rej'?'bad':'pending'}">${t('subSt')[s.status]||''}</span></p>`;
+  if(s&&s.status==='ok') return h+`<p>${t('subBy')(placeL(s.p-1),N(s.k))}</p>`;
+  return h+`<form class="form mt16" data-form="tsubm" data-v="${esc(tid)}" data-g="${esc(gid)}" novalidate><div class="grid2">${inp('ts_p',t('yourPlace'),{im:'numeric',max:2,def:s?String(s.p):''})}${inp('ts_k',t('yourKills'),{im:'numeric',max:3,def:s?String(s.k):''})}</div>
+  <div class="imgpick"><span class="fld"><span>${t('shot')}</span></span>${safeImg(img)?`<img class="shotprev" src="${esc(img)}" alt="">`:`<div class="banempty">${I.img}</div>`}<label class="btn ghost sm" style="width:max-content">${I.img}${t('pickImg')}<input type="file" accept="image/*" id="ts_file" hidden></label><span class="hint">${t('shotHint')}</span></div>
+  ${errLine()}<button class="btn full"${busyA()}>${t('submitRes')}</button></form>`}
+
+function myToursList(){const list=st.tours.filter(T=>st.myT[T.id]);
+  return list.map(T=>{const my=st.myT[T.id]; return `<article class="mt" ${btnRole('go','tour-'+T.id)}><div class="mth"><div><h3>${esc(T.title)}</h3><p>${esc(my.name)}${T.startAt?' · '+when(T.startAt):''}</p></div>${tTag(T)}</div><div>${my.status==='ok'?`<span class="tag ok">✓ ${t('tOk')(N(my.slot||0))}</span>`:`<span class="tag pending">${t('tPend')}</span>`}</div></article>`}).join('')
+   ||empty(t('myToursEmpty'),`<a class="btn" href="#tours">${t('tours')}</a>`)}
+function tourResLinks(){const l=st.tours.filter(T=>T.status==='live'||T.status==='done').slice(0,4); if(!l.length) return '';
+  return `<div class="sh" style="margin-top:0"><h2>${I.trophy}${t('tourLb')}</h2></div><div class="lst" style="margin-bottom:8px">${l.map(T=>`<div class="li" ${btnRole('ttable',T.id)} style="cursor:pointer"><span class="ic">${I.trophy}</span><div><b>${esc(T.title)}</b><small>${T.status==='done'&&T.champName?`${t('champ')}: ${esc(T.champName)}`:(curStage(T)?esc(stName(curStage(T))):'')}</small></div>${tTag(T)}</div>`).join('')}</div>`}
+function tRoomCount(){let n=0; for(const k of Object.keys(st.troom)){const [tid,gid]=k.split('/'),g=(st.tgm[tid]||[]).find(x=>x.id===gid); if(g&&g.status!=='done') n++} return n}
+
+/* ---------- admin views ---------- */
+function admTours(){const A=st.adm,T=A.tid&&tById(A.tid); if(T) return tourManager(T);
+  const list=st.tours.slice().sort((a,b)=>((a.status==='done'||a.status==='cancel')-(b.status==='done'||b.status==='cancel'))||(b.startAt||0)-(a.startAt||0));
+  return `<div class="sh"><h2>${t('aTour')}</h2><button class="btn sm" data-a="tnew">+ ${t('tNew')}</button></div>`
+   +(list.length?`<div class="lst">${list.map(T=>{const pend=(st.tt[T.id]||[]).filter(x=>x.status!=='ok').length; return `<div class="li" style="cursor:pointer" ${btnRole('atour',T.id)}><span class="ic">${I.trophy}</span><div><b>${esc(T.title)}</b><small>${t('teamName')[tSize(T)]||''} · ${t('teamsN')(N(T.teamsCount||0),N(T.maxTeams||0))} · ${T.fee?tk(T.fee):t('free')}${pend?` · <span style="color:var(--warn)">${t('pendT')} ${N(pend)}</span>`:''}</small></div>${tTag(T)}</div>`}).join('')}</div>`:empty(t('noTour')))}
+function tourManager(T){const A=st.adm,tid=T.id,pend=(st.tt[tid]||[]).filter(x=>x.status!=='ok').length,subsP=(st.tsubs[tid]||[]).filter(x=>x.status==='pending').length,hasTeams=(+T.teamsCount||0)>0,over=T.status==='done'||T.status==='cancel';
+  let h=`<button class="lnk" data-a="tback">← ${t('aTour')}</button><div class="mch" style="margin:4px 0 14px;flex-wrap:wrap"><div><h2 style="font-size:28px;font-weight:800">${esc(T.title)}</h2><p class="muted">${t('teamName')[tSize(T)]||''} · ${t('teamsN')(N(T.teamsCount||0),N(T.maxTeams||0))} · ${T.fee?tk(T.fee):t('free')} · ${t('pool')} ${tk(tPool(T))}</p></div>
+  <div class="acts"><button class="btn ghost sm" data-a="tedit" data-v="${esc(tid)}">${t('edit')}</button>${over?'':hasTeams?two('tcan'+tid,t('tCancel'),t('cancelSure'),'bad','tcancel',tid):two('tdel'+tid,t('del'),t('delSure'),'bad','tdel',tid)}</div></div>
+  <p class="kick" style="color:var(--mut);margin-bottom:6px">${t('status')}</p><div class="seg">${over?`<button aria-pressed="true">${t('ts')[T.status]}</button>`:['reg','ver','live'].map(s=>`<button data-a="tstat" data-v="${s}" aria-pressed="${T.status===s}">${t('ts')[s]}</button>`).join('')}</div>
+  <div class="seg sub">${[['teams',t('ttab').teams+(pend?` (${N(pend)})`:'')],['games',t('ttab').games],['pts',t('ttab').pts],['subs',t('ttab').subs+(subsP?` (${N(subsP)})`:'')],['end',t('ttab').end]].map(([k,l])=>`<button data-a="tsub" data-v="${k}" aria-pressed="${A.tsub===k}">${l}</button>`).join('')}</div>`;
+  return h+({games:admTGames,pts:admTPts,subs:admTSubs,end:admTEnd}[A.tsub]||admTTeams)(T)}
+function admTTeams(T){const tid=T.id,regs=new Map((st.tregs[tid]||[]).map(r=>[r.id,r])),f=st.adm.tpf;
+  const pend=(st.tt[tid]||[]).filter(x=>x.status!=='ok').sort((a,b)=>(a.at||0)-(b.at||0)),ok=okTeams(tid),arr=f==='ok'?ok:pend;
+  let h=`<div class="seg sub">${[['pending',t('pendT'),pend.length],['ok',t('okT'),ok.length]].map(([k,l,c])=>`<button data-a="tpf" data-v="${k}" aria-pressed="${f===k}">${l} (${N(c)})</button>`).join('')}</div>`;
+  if(!arr.length) return h+`<div class="mt16">${empty(f==='ok'?t('noTeamsT'):t('noPendT'))}</div>`;
+  return h+`<div class="lst mt16">${arr.map(x=>{const r=regs.get(x.id),p=x.status!=='ok';
+    return `<article class="rc${p?' pending':''}"><div class="mch"><div><h3>${x.slot?N(x.slot)+'. ':''}${esc(x.name)}</h3><p class="muted">${r?'@'+esc(r.uname||'')+(r.phone?' · '+esc(r.phone):'')+' · ':''}${when(x.at||0)}</p></div>${r&&r.fee?`<span class="big" style="font-size:22px">${tk(r.fee)}</span>`:''}</div>
+    ${r?`<ul class="mem2">${(r.players||[]).map(pl=>`<li><span>${esc(pl.ign)}${pl.sub?' · SUB':''}</span><code>${esc(pl.ffid)}</code></li>`).join('')}</ul>`:`<p class="muted small">${t('loading')}</p>`}
+    <div class="acts">${p?`<button class="btn ok sm" data-a="tok" data-v="${esc(x.id)}"${busyA()}>${t('verify')}</button>`:''}${two('trej'+x.id,t('rejRef'),t('removeSure'),'bad','trej',x.id)}</div></article>`}).join('')}</div>`}
+function admTGames(T){const tid=T.id,gs=tGames(tid),subsP=st.tsubs[tid]||[];
+  return (T.stages||[]).map(s=>{const ids=stageTeams(T,s.id),grps=s.groups||{},gk=Object.keys(grps).sort(),l=gs.filter(g=>g.stage===s.id);
+    const gsel=String(fv('tgn_'+s.id,String(gk.length||Math.max(1,Math.ceil(ids.length/lobbyCap(tSize(T)))))));
+    return `<section class="box mt16"><div class="mch"><div><h3 style="font-size:20px;font-weight:800">${esc(stName(s))}</h3><p class="muted small" style="margin:0">${t('stTeams')(N(ids.length))}${gk.length?' · '+gk.map(k=>`${t('grp')(k)}: ${N((grps[k]||[]).length)}`).join(', '):''}</p></div>${s.id===T.cur&&T.status==='live'?`<span class="tag live">${t('nowS')}</span>`:''}</div>
+    ${ids.length?`<div class="acts" style="align-items:flex-end;margin-top:10px"><label class="fld" style="width:6.5em;margin:0" for="tgn_${s.id}"><span>${t('groupsN')}</span><select id="tgn_${s.id}" data-f>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}"${String(n)===gsel?' selected':''}>${N(n)}</option>`).join('')}</select></label><button class="btn ghost sm" data-a="tsplit" data-v="${s.id}"${busyA()}>${t('splitG')}</button><button class="btn sm" data-a="tgnew" data-v="${s.id}">${t('addGame')}</button></div>`:`<p class="muted small">${t('noStageTeams')}</p>`}
+    ${l.length?`<div class="lst mt16">${l.map(g=>{const sp=subsP.filter(x=>x.gid===g.id&&x.status==='pending').length; return `<div class="li" style="cursor:pointer" ${btnRole('tgopen',g.id)}><div><b>${gLabel(g)}</b><small>${esc(g.map||'')}${g.time?' · '+when(g.time):''} · ${t('stTeams')(N((g.teams||[]).length))}${sp?` · <span style="color:var(--warn)">${t('ttab').subs} ${N(sp)}</span>`:''}</small></div>${gTag(g)}</div>`}).join('')}</div>`:''}</section>`}).join('')}
+function admTPts(T){const ss=T.stages||[],sel=ss.some(s=>s.id===st.adm.tstage)?st.adm.tstage:(curStage(T)||{}).id,i=ss.findIndex(s=>s.id===sel),s=ss[i];
+  let h=`<div class="seg sub">${ss.map(x=>`<button data-a="tstage" data-v="${x.id}" aria-pressed="${x.id===sel}">${esc(stName(x))}</button>`).join('')}</div><div class="mt16">${s?standTable(T,s.id,true):''}</div>`;
+  if(!s) return h;
+  if(i===ss.length-1) return h+`<p class="muted small mt16">${t('lastStage')}</p>`;
+  const nx=ss[i+1],q=fv('tq_'+s.id,String(s.q||12)),sent=(nx.teams||[]).length;
+  return h+`<div class="box mt16"><div class="grid2" style="align-items:end">${inp('tq_'+s.id,t('advN'),{im:'numeric',max:3,def:String(s.q||12),live:1})}<div>${two('tadv'+s.id,t('advance')(N(toInt(q)||0),stName(nx)),t('sure'),'ok','tadv',s.id)}</div></div>
+  ${tgOn()?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="tadv_tg" data-f${fv('tadv_tg',true)?' checked':''}><span>${t('tgPost')}</span></label>`:''}
+  ${sent?`<p class="muted small" style="margin:10px 0 0">${t('advDone')(N(sent),stName(nx))}</p>`:''}</div>`}
+function subCard(T,x,full){const g=(st.tgm[T.id]||[]).find(y=>y.id===x.gid),o=st.open['ss'+x.id],img=safeImg(x.img);
+  return `<div class="subc"><div class="mch"><div><b>${esc(tName(T.id,x.uid))}</b><small class="muted" style="display:block">${g?esc(stName(g.stage))+' · '+gLabel(g)+' · ':''}${t('subBy')(placeL((+x.p||1)-1),N(x.k||0))}</small></div><span class="tag ${x.status==='ok'?'ok':x.status==='rej'?'bad':'pending'}">${t('subSt')[x.status]||''}</span></div>
+  ${img?`<img class="${o?'ssbig':'ssth'}" src="${esc(img)}" alt="" data-a="ss" data-v="${esc(x.id)}">`:''}
+  ${full&&x.status==='pending'?`<div class="acts"><button class="btn ok sm" data-a="tsacc" data-v="${esc(x.id)}"${busyA()}>${t('accept')}</button>${two('tsrej'+x.id,t('reject'),t('removeSure'),'bad','tsrej',x.id)}</div>`:''}</div>`}
+function admTSubs(T){const l=(st.tsubs[T.id]||[]).filter(x=>x.status==='pending').sort((a,b)=>(a.at||0)-(b.at||0));
+  return l.length?`<div class="lst mt16">${l.map(x=>`<article class="rc pending">${subCard(T,x,true)}</article>`).join('')}</div>`:`<div class="mt16">${empty(t('noSubs'))}</div>`}
+function admTEnd(T){const o=overall(T),pz=T.prizes||[];
+  let h=`<h3 class="h3">${t('overallT')}</h3>`+overallTable(T);
+  if(T.paid) return h+`<p class="tag ok big mt16">${t('tPaid')}${T.champName?` · ${t('champ')}: ${esc(T.champName)}`:''}</p>`;
+  if(T.status==='cancel') return h;
+  return h+`<div class="box mt16"><p class="muted small" style="margin-top:0">${t('finishNote')}</p>${tgOn()?`<label class="chk"><input type="checkbox" id="tfin_tg" data-f${fv('tfin_tg',true)?' checked':''}><span>${t('tgPost')}</span></label>`:''}
+  <div class="acts" style="margin-top:10px">${two('tfin'+T.id,t('finishPay')+` (${tk(sum(pz.slice(0,o.length)))})`,t('sure'),'ok','tfinish',T.id)}</div></div>`}
+
+function tourSheet(id){const T=id?tById(id):null,img=fv('t_img',T?T.img||'':''),locked=T&&(+T.teamsCount||0)>0,started=T&&T.status!=='reg'&&T.status!=='ver';
+  const team=String(fv('t_team',T?tSize(T):4)),ss=T?T.stages||[]:[],has=k=>T?ss.some(s=>s.id===k):true,qOf=k=>(ss.find(s=>s.id===k)||{}).q||{group:24,ko:16,semi:12}[k];
+  const pf=prizeFields('t',T?T.prizes:[3000,1500,800,400,200]);
+  return `<h2 class="sh2">${T?esc(T.title):t('tNew')}</h2><form class="form" data-form="tour" data-v="${esc(id||'')}" novalidate>${inp('t_title',t('tTitle'),{def:T?T.title:'',max:50})}
+  <div class="imgpick"><span class="fld"><span>${t('image')}</span></span>${safeImg(img)?`<img class="banprev" src="${esc(img)}" alt="">`:`<div class="banempty">${I.img}</div>`}<label class="btn ghost sm" style="width:max-content">${I.img}${t('pickImg')}<input type="file" accept="image/*" id="t_file" hidden></label><span class="hint">${t('banTip').split('।')[0]}।</span></div>
+  <div class="grid2"><label class="fld" for="t_team"><span>${t('teamSize')}</span><select id="t_team" name="t_team" data-f${locked?' disabled':''}>${[1,2,4].map(n=>`<option value="${n}"${String(n)===team?' selected':''}>${t('teamName')[n]} (${N(n)})</option>`).join('')}</select></label>${inp('t_max',t('tMax'),{im:'numeric',max:3,def:String(T?T.maxTeams:48)})}</div>
+  <div class="grid2">${inp('t_fee',t('fee')+' (৳) · '+t('perTeam'),{im:'numeric',max:6,def:String(T?T.fee||0:100),ro:locked,hint:locked?t('feeLocked'):''})}${inp('t_start',t('tStart'),{type:'datetime-local',def:toLocal(T&&T.startAt?T.startAt:nextNine())})}</div>
+  <div class="box"><h3 style="font-size:20px;font-weight:800">${t('tStages')}</h3><p class="hint" style="margin:4px 0 6px">${t('tStagesHint')}</p>${STG.map(k=>{const on=st.f['t_s_'+k]!==undefined?st.f['t_s_'+k]:has(k); return `<div class="stgrow"><label class="chk"><input type="checkbox" id="t_s_${k}" name="t_s_${k}" data-f${on?' checked':''}${started?' disabled':''}><span>${t('stg')[k]}</span></label>${k!=='final'?inp('t_q_'+k,t('advN'),{im:'numeric',max:3,def:String(qOf(k))}):'<span></span>'}</div>`}).join('')}</div>
+  <div class="box"><h3 style="font-size:20px;font-weight:800">${t('ptSys')}</h3><div class="form" style="margin:8px 0 0">${inp('t_pts',t('ptsList'),{def:tPtsArr(T||{}).join(', ')})}<div class="grid2">${inp('t_kp',t('kpT'),{im:'numeric',max:2,def:String(T?tKp(T):1)})}${inp('t_rush',t('rushT'),{im:'numeric',max:4,def:String(T?+T.rush||0:0)})}</div><span class="hint" style="margin-top:-8px">${t('rushHint')}</span></div></div>
+  <div class="box"><h3 style="font-size:20px;font-weight:800">${t('prizeInfo')}</h3><div class="form" style="margin:8px 0 0">${pf.sel}${pf.grid}${area('t_pnote',t('prizeNoteT'),T?T.prizeNote||'':'')}</div></div>
+  ${area('t_rules',t('tRulesT'),T?T.rules||'':'')}
+  ${!T&&tgOn()?`<label class="chk"><input type="checkbox" id="t_tg" name="t_tg" data-f${fv('t_tg',true)?' checked':''}><span>${t('tgPost')}</span></label>`:''}
+  ${errLine()}<button class="btn full"${busyA()}>${t('save')}</button></form>`}
+function tGameSheet(tid,gid,sid0){const T=tById(tid); if(!T) return '';
+  const g=gid?(st.tgm[tid]||[]).find(x=>x.id===gid):null,sid=g?g.stage:sid0,s=(T.stages||[]).find(x=>x.id===sid)||{id:sid},grps=s.groups||{},gk=Object.keys(grps).sort(),cnt=(st.tgm[tid]||[]).filter(x=>x.stage===sid).length;
+  let h=`<p class="kick">${esc(T.title)} · ${esc(stName(s))}</p><h2 class="sh2">${g?gLabel(g):t('gNew')}</h2>`;
+  h+=`<form class="form" data-form="tgame" data-v="${esc(tid)}" data-g="${esc(gid||'')}" data-s="${esc(sid)}" novalidate>`;
+  h+=gk.length?`<fieldset class="mem"><legend>${t('gGroups')}</legend><div class="acts">${gk.map((k,i)=>{const on=st.f['tgg_'+k]!==undefined?st.f['tgg_'+k]:(g?(g.grpKeys||[]).includes(k):i===0); return `<label class="chk"><input type="checkbox" id="tgg_${k}" name="tgg_${k}" data-f${on?' checked':''}><span>${t('grp')(k)} (${N((grps[k]||[]).length)})</span></label>`}).join('')}</div></fieldset>`:`<p class="muted small" style="margin:0">${t('allTeams')} (${N(stageTeams(T,sid).length)})</p>`;
+  h+=`<div class="grid2">${inp('tg_no',t('gNo'),{im:'numeric',max:2,def:String(g?g.n||1:cnt+1)})}${inp('tg_map',t('map'),{def:g?g.map||'':'Bermuda',list:'maps3',max:20})}</div>${inp('tg_time',t('mTime'),{type:'datetime-local',def:toLocal(g&&g.time?g.time:(T.startAt||nextNine()))})}${mapList('maps3')}
+  ${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('save')}</button>${g&&!(g.res&&Object.keys(g.res).length)?two('tgdel'+g.id,t('del'),t('delSure'),'bad','tgdel',g.id):''}</div></form>`;
+  if(!g) return h;
+  const r=st.troom[tid+'/'+g.id]||{};
+  h+=`<p class="kick" style="color:var(--mut);margin:18px 0 6px">${t('status')}</p><div class="seg">${['up','live','done'].map(k=>`<button data-a="tgstat" data-v="${k}" aria-pressed="${(g.status||'up')===k}">${t('gs')[k]}</button>`).join('')}</div>`;
+  h+=`<h3 class="h3">${t('room')}</h3><form class="form box" data-form="troom" data-v="${esc(tid)}" data-g="${esc(g.id)}" novalidate><div class="grid2">${inp('rr_id',t('roomId'),{def:r.roomId||'',im:'numeric',max:20})}${inp('rr_pass',t('pass'),{def:r.pass||'',max:20})}</div>
+  ${tgOn()?`<label class="chk"><input type="checkbox" id="rr_tg" name="rr_tg" data-f${fv('rr_tg',true)?' checked':''}><span>${t('tgPost')}</span></label><label class="chk"><input type="checkbox" id="rr_ids" name="rr_ids" data-f${fv('rr_ids',false)?' checked':''}><span>${t('tgIds')}</span></label>`:''}
+  <button class="btn"${busyA()}>${t('sendRoom')}</button></form>`;
+  return h+`<h3 class="h3">${t('results')}</h3>`+tResForm(T,g)}
+function tResForm(T,g){const tid=T.id,subs=(st.tsubs[tid]||[]).filter(x=>x.gid===g.id),sm=new Map(subs.map(x=>[x.uid,x])),P=tPtsArr(T),kp=tKp(T);
+  const ids=(g.teams||[]).slice().sort((a,b)=>{const x=(st.tt[tid]||[]).find(y=>y.id===a),y=(st.tt[tid]||[]).find(z=>z.id===b); return ((x&&x.slot)||99)-((y&&y.slot)||99)});
+  if(!ids.length) return empty(t('noTeams'));
+  return `<form class="form" data-form="tres" data-v="${esc(tid)}" data-g="${esc(g.id)}" novalidate><p class="muted small" style="margin:0">${t('tresHint')}</p>${subs.some(x=>x.status==='pending')?`<button type="button" class="btn ghost sm" style="width:max-content" data-a="tfill" data-v="${esc(g.id)}">${t('useSubs')} (${N(subs.filter(x=>x.status==='pending').length)})</button>`:''}
+  <div class="scroll"><table class="tbl"><thead><tr><th>${t('colsT')[1]}</th><th class="n">${t('pos')}</th><th class="n">${t('kills')}</th><th class="n">${t('ptsCol')}</th></tr></thead><tbody>
+  ${ids.map(u=>{const pr=(g.res||{})[u]||{},pi='tp_'+u,ki='tk_'+u,p=fv(pi,pr.p??''),k=fv(ki,pr.k??''),pp=parseInt(enD(p),10)||0,kk=parseInt(enD(k),10)||0,sb=sm.get(u);
+    return `<tr><td><div class="tm">${esc(tName(tid,u))}</div>${sb?`<small class="muted" style="display:block">${t('subBy')(placeL((+sb.p||1)-1),N(sb.k||0))} · ${t('subSt')[sb.status]||''}</small>${safeImg(sb.img)?`<img class="${st.open['ss'+sb.id]?'ssbig':'ssth'}" src="${esc(sb.img)}" alt="" data-a="ss" data-v="${esc(sb.id)}">`:''}`:''}</td>
+    <td class="n"><input class="ni" id="${esc(pi)}" name="${esc(pi)}" data-f data-live="1" inputmode="numeric" maxlength="2" value="${esc(p)}" aria-label="${t('pos')}"></td><td class="n"><input class="ni" id="${esc(ki)}" name="${esc(ki)}" data-f data-live="1" inputmode="numeric" maxlength="3" value="${esc(k)}" aria-label="${t('kills')}"></td><td class="n pts">${pp?N((+P[pp-1]||0)+kk*kp):'—'}</td></tr>`}).join('')}
+  </tbody></table></div>${tgOn()?`<label class="chk"><input type="checkbox" id="rs_tg" name="rs_tg" data-f${fv('rs_tg',true)?' checked':''}><span>${t('tgPost')}</span></label>`:''}${errLine()}<button class="btn"${busyA()}>${t('resPub')}</button></form>`}
+function tgBox(){const c=st.adm.tg||{};
+  return `<h3 class="h3">${t('tgTitle')}${tgOn()?` <span class="tag ok">${t('tgOnNow')}</span>`:''}</h3><form class="form box" data-form="tgset" novalidate><p class="rules small" style="margin:0">${esc(t('tgHelp'))}</p>
+  ${inp('tgc_token',t('tgToken'),{type:'password',def:c.token||'',ac:'new-password',max:80})}${inp('tgc_chat',t('tgChat'),{def:c.chat||'',max:60})}
+  ${errLine()}<div class="acts"><button class="btn"${busyA()}>${t('save')}</button>${tgOn()?`<button type="button" class="btn ghost" data-a="tgtest">${t('tgTest')}</button>`:''}</div></form>`}
+
+/* ---------- Telegram ---------- */
+const tgOn=()=>!!(st.adm.tg&&st.adm.tg.token&&st.adm.tg.chat);
+async function tgSend(text){const c=st.adm.tg; if(!tgOn()) return {ok:false,msg:t('tgOff')};
+  if(DEMO){st.tgLog.push(text); return {ok:true,msg:t('tgSent')}}
+  try{const r=await fetch(`https://api.telegram.org/bot${c.token}/sendMessage`,{method:'POST',body:new URLSearchParams({chat_id:c.chat,text,parse_mode:'HTML',disable_web_page_preview:'true'})});
+    let j=null; try{j=await r.json()}catch(e){}
+    if(j&&j.ok) return {ok:true,msg:t('tgSent')}; return {ok:false,msg:t('tgErr')(j&&j.description||('HTTP '+r.status))}}
+  catch(e){return {ok:true,msg:t('tgMaybe')}}}
+async function tgPost(text){const r=await tgSend(text); toast(r.msg,r.ok?'':'bad'); return r.ok}
+const normChat=v=>{v=String(v||'').trim().replace(/^https?:\/\//i,'').replace(/^t\.me\//i,'@'); if(!v) return ''; if(/^-?\d+$/.test(v)||v.startsWith('@')) return v; return '@'+v};
+function tgNewMsg(T){return `🏆 <b>${he(t('tgNew'))}: ${he(T.title)}</b>\n👥 ${he(t('teamName')[tSize(T)]||'')} · ${he(t('teamsN')(N(0),N(T.maxTeams||0)).split('/')[1])}\n💰 ${he(t('fee'))}: ${he(T.fee?tk(T.fee):t('free'))} · ${he(t('pool'))}: ${he(tk(tPool(T)))}\n🗓 ${he(T.startAt?when(T.startAt):'')}\n\n👉 ${he(t('tgReg'))}: ${he(tLink(T.id))}`}
+function tgRoomMsg(T,g,ids){return `🎮 <b>${he(T.title)}</b>\n${he(stName(g.stage))} · ${he(gLabel(g))}\n🗺 ${he(g.map||'')}${g.time?' · ⏰ '+he(when(g.time)):''}\n\n${ids?`🆔 ${he(t('roomId'))}: <code>${he(ids.id)}</code>\n🔑 ${he(t('pass'))}: <code>${he(ids.pass)}</code>`:he(t('tgRoomApp'))}\n👉 ${he(tLink(T.id))}`}
+function tgResMsg(T,g){const P=tPtsArr(T),kp=tKp(T),rows=Object.entries(g.res||{}).map(([u,r])=>({u,p:+r.p||0,k:+r.k||0})).filter(r=>r.p).sort((a,b)=>a.p-b.p).slice(0,5),md=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  const S=standings(T,g.stage).rows.slice(0,5);
+  return `📊 <b>${he(T.title)}</b>\n${he(stName(g.stage))} · ${he(gLabel(g))} ${he(t('tgResT'))}\n\n${rows.map((r,i)=>`${md[i]} ${he(tName(T.id,r.u))} · ${he(N(r.k))} ${he(t('kills'))} · ${he(N((+P[r.p-1]||0)+r.k*kp))} ${he(t('ptsCol'))}`).join('\n')}\n\n<b>${he(t('tTable'))}</b>\n${S.map((r,i)=>`${he(N(i+1))}. ${he(tName(T.id,r.uid))} — ${he(N(r.tot))}`).join('\n')}\n\n👉 ${he(t('tgTable'))}: ${he(tLink(T.id))}`}
+function tgAdvMsg(T,s,nx,ids){return `✅ <b>${he(T.title)}</b>\n${he(stName(s))} ${he(t('gs').done)}!\n\n${he(t('tgAdv')(stName(nx)))}\n${ids.map((u,i)=>`${he(N(i+1))}. ${he(tName(T.id,u))}`).join('\n')}\n\n👉 ${he(tLink(T.id))}`}
+function tgFinMsg(T,o){const pz=T.prizes||[],md=['🥇','🥈','🥉'];
+  return `🏆 <b>${he(T.title)}</b>\n\n👑 ${he(t('tgChampT'))}: <b>${he(o[0]?tName(T.id,o[0].uid):'')}</b>\n\n${o.slice(0,Math.max(3,pz.filter(x=>+x).length)).map((r,i)=>`${md[i]||he(N(i+1))+'.'} ${he(tName(T.id,r.uid))}${+pz[i]?' — '+he(tk(pz[i])):''}`).join('\n')}\n\n${he(t('tgCongrats'))}`}
+
+/* ---------- data ---------- */
+const tsb={tt:new Map(),tgm:new Map(),myT:new Map(),troom:new Map(),mySubs:new Map(),tregs:new Map(),tsubs:new Map(),tg:null};
+function watchTT(tid){if(tsb.tt.has(tid)) return; tsb.tt.set(tid,api.watchCol(`tours/${tid}/teams`,{},a=>{st.tt[tid]=a;sched()},e=>{onErr(e);tsb.tt.delete(tid)}))}
+function watchTG(tid){if(tsb.tgm.has(tid)) return; tsb.tgm.set(tid,api.watchCol(`tours/${tid}/games`,{},a=>{st.tgm[tid]=a; syncTRooms(tid); sched()},e=>{onErr(e);tsb.tgm.delete(tid)}))}
+function watchTRoom(tid,gid){const k=tid+'/'+gid; if(tsb.troom.has(k)) return;
+  tsb.troom.set(k,api.watchDoc(`tours/${tid}/rooms/${gid}`,r=>{if(r) st.troom[k]=r; else delete st.troom[k]; sched()},()=>{tsb.troom.delete(k); delete st.troom[k]; sched()}))}
+function syncTRooms(tid){if(!st.user||!api) return; const uid=st.user.uid,my=st.myT[tid]; if(!my||my.status!=='ok') return;
+  for(const g of st.tgm[tid]||[]) if(g.status!=='done'&&(g.teams||[]).includes(uid)) watchTRoom(tid,g.id)}
+function watchMySubs(tid){if(tsb.mySubs.has(tid)||!st.user) return; const uid=st.user.uid; tsb.mySubs.set(tid,api.watchCol(`tours/${tid}/subs`,{where:[['uid','==',uid]]},a=>{st.mySubs[tid]=a;sched()},e=>{onErr(e);tsb.mySubs.delete(tid)}))}
+function syncMyTours(){if(!st.user||!api) return; const uid=st.user.uid,cut=Date.now()-45*864e5;
+  for(const T of st.tours){if(tsb.myT.has(T.id)||((T.status==='done'||T.status==='cancel')&&(T.startAt||0)<cut)) continue;
+    tsb.myT.set(T.id,api.watchDoc(`tours/${T.id}/teams/${uid}`,d=>{if(d){st.myT[T.id]=d; if(d.status==='ok'){watchTG(T.id); watchMySubs(T.id); syncTRooms(T.id)}} else delete st.myT[T.id]; sched()},onErr))}}
+function tourRoute(){if(!api||!st.user) return;
+  if(st.sub&&st.sub.startsWith('tour:')){const id=st.sub.slice(5); watchTT(id); watchTG(id)}
+  if(st.tab==='results') for(const T of st.tours) if(T.status==='live'||T.status==='done'){watchTT(T.id)}
+  if(st.admin&&st.tab==='admin'&&st.adm.tab==='tour'){
+    for(const T of st.tours) if(T.status!=='done'&&T.status!=='cancel') watchTT(T.id);
+    const tid=st.adm.tid; if(tid){watchTT(tid); watchTG(tid);
+      if(!tsb.tregs.has(tid)) tsb.tregs.set(tid,api.watchCol(`tours/${tid}/regs`,{},a=>{st.tregs[tid]=a;sched()},e=>{onErr(e);tsb.tregs.delete(tid)}));
+      if(!tsb.tsubs.has(tid)) tsb.tsubs.set(tid,api.watchCol(`tours/${tid}/subs`,{},a=>{st.tsubs[tid]=a;sched()},e=>{onErr(e);tsb.tsubs.delete(tid)}))}}}
+function watchAdminTour(){if(tsb.tg) return; tsb.tg=api.watchDoc('secret/tg',d=>{st.adm.tg=d;sched()},onErr)}
+function resetTourUser(){for(const k of ['myT','troom','mySubs','tregs','tsubs']){for(const u of tsb[k].values()) off(u); tsb[k].clear()} off(tsb.tg); tsb.tg=null;
+  st.myT={}; st.troom={}; st.mySubs={}; st.tregs={}; st.tsubs={}; st.adm.tg=null; st.adm.tid=null}
+
+/* ---------- actions ---------- */
+async function tConfirm(tid,uid){const mx=Math.max(0,...okTeams(tid).map(x=>+x.slot||0)); await run(()=>api.merge(`tours/${tid}/teams/${uid}`,{status:'ok',slot:mx+1}),t('saved'))}
+const dropFromStages=(stages,uid)=>(stages||[]).map(s=>{const n={...s}; if(Array.isArray(n.teams)) n.teams=n.teams.filter(x=>x!==uid); if(n.groups) n.groups=Object.fromEntries(Object.entries(n.groups).map(([k,v])=>[k,(v||[]).filter(x=>x!==uid)])); return n});
+const tReject=(tid,uid)=>run(()=>api.tx(async T=>{
+  const tt=await T.get(`tours/${tid}`),r=await T.get(`tours/${tid}/regs/${uid}`),tm=await T.get(`tours/${tid}/teams/${uid}`),u=await T.get(`users/${uid}`); if(!tt||(!r&&!tm)) bad(t('alreadyDone'));
+  const fee=r?(r.fee??(+tt.fee||0)):0,now=Date.now();
+  if(r) T.del(`tours/${tid}/regs/${uid}`); if(tm) T.del(`tours/${tid}/teams/${uid}`);
+  T.update(`tours/${tid}`,{teamsCount:Math.max(0,(+tt.teamsCount||0)-1),stages:dropFromStages(tt.stages,uid)});
+  if(u&&fee){T.update(`users/${uid}`,{deposit:(+u.deposit||0)+fee}); T.set(ledgerP(uid),{type:'refund',amount:fee,note:tt.title,tid,at:now})}}),t('refunded'));
+const tCancel=tid=>run(()=>api.tx(async T=>{
+  const tt=await T.get(`tours/${tid}`); if(!tt) bad(t('alreadyDone'));
+  const ids=[...new Set([...(st.tregs[tid]||[]).map(r=>r.id),...(st.tt[tid]||[]).map(r=>r.id)])],rs={},us={};
+  for(const id of ids) rs[id]=await T.get(`tours/${tid}/regs/${id}`);
+  for(const id of ids) us[id]=await T.get(`users/${id}`);
+  const now=Date.now();
+  for(const id of ids){const r=rs[id],u=us[id],fee=r?(r.fee??(+tt.fee||0)):0; if(r) T.del(`tours/${tid}/regs/${id}`); T.del(`tours/${tid}/teams/${id}`);
+    if(u&&fee){T.update(`users/${id}`,{deposit:(+u.deposit||0)+fee}); T.set(ledgerP(id),{type:'refund',amount:fee,note:tt.title,tid,at:now})}}
+  T.update(`tours/${tid}`,{status:'cancel',teamsCount:0})}),t('tCancelled'));
+async function tSplit(tid,sid){const T=tById(tid),G=Math.max(1,Math.min(8,parseInt(($('#tgn_'+sid)||{}).value||'1',10)||1)),ids=stageTeams(T,sid); if(!ids.length) return;
+  const keys='ABCDEFGH'.slice(0,G).split(''),groups=Object.fromEntries(keys.map(k=>[k,[]])); ids.forEach((u,i)=>groups[keys[i%G]].push(u));
+  const stages=(T.stages||[]).map(s=>s.id===sid?{...s,groups:G>1?groups:{}}:s);
+  await run(()=>api.merge(`tours/${tid}`,{stages}),t('splitOk'))}
+async function tAdvance(tid,sid){const T=tById(tid),ss=T.stages||[],i=ss.findIndex(s=>s.id===sid); if(i<0||i>=ss.length-1) return;
+  const q=Math.max(1,toInt(fv('tq_'+sid,String(ss[i].q||12)))),top=standings(T,sid).rows.filter(r=>r.mp>0).slice(0,q).map(r=>r.uid);
+  if(!top.length){toast(t('noTable'),'bad'); return}
+  const nx=ss[i+1],stages=ss.map((s,j)=>j===i?{...s,q}:j===i+1?{...s,teams:top,groups:{}}:s);
+  const ok=await run(()=>api.merge(`tours/${tid}`,{stages,cur:nx.id,status:'live'}),t('advOk'));
+  if(ok&&tgOn()&&fv('tadv_tg',true)) tgPost(tgAdvMsg(T,ss[i],nx,top))}
+async function tFinish(tid){const T=tById(tid),o=overall(T),pz=T.prizes||[],names=Object.fromEntries(o.map(r=>[r.uid,tName(tid,r.uid)]));
+  const per=o.slice(0,pz.length).map((r,i)=>({uid:r.uid,prize:+pz[i]||0,rank:i+1})).filter(x=>x.prize>0);
+  const ok=await run(()=>api.tx(async T2=>{const tt=await T2.get(`tours/${tid}`); if(!tt||tt.paid) bad(t('alreadyDone'));
+    const us={}; for(const p of per) us[p.uid]=await T2.get(`users/${p.uid}`);
+    const now=Date.now();
+    for(const p of per){const u=us[p.uid]; if(!u) continue;
+      T2.update(`users/${p.uid}`,{winning:(+u.winning||0)+p.prize,earned:(+u.earned||0)+p.prize,...(p.rank===1?{wins:(+u.wins||0)+1}:{})});
+      T2.set(ledgerP(p.uid),{type:'prize',amount:p.prize,note:tt.title+' · '+placeL(p.rank-1),tid,at:now})}
+    T2.update(`tours/${tid}`,{status:'done',paid:true,paidAt:now,champ:o[0]?o[0].uid:'',champName:o[0]?names[o[0].uid]:'',final:o.slice(0,30).map((r,i)=>({uid:r.uid,name:names[r.uid],prize:+pz[i]||0}))})}),t('tDoneOk'));
+  if(ok&&tgOn()&&fv('tfin_tg',true)) tgPost(tgFinMsg(T,o))}
+const tSubAccept=(tid,sid)=>run(()=>api.tx(async T=>{const s=await T.get(`tours/${tid}/subs/${sid}`); if(!s||s.status!=='pending') bad(t('alreadyDone'));
+  const g=await T.get(`tours/${tid}/games/${s.gid}`); if(!g) bad(t('alreadyDone')); const res={...(g.res||{})};
+  if(Object.entries(res).some(([u,r])=>u!==s.uid&&+r.p===+s.p)) bad(t('dupPos'));
+  res[s.uid]={p:+s.p,k:+s.k}; T.update(`tours/${tid}/games/${s.gid}`,{res}); T.update(`tours/${tid}/subs/${sid}`,{status:'ok'})}),t('saved'));
+async function tDelete(tid){const gs=st.tgm[tid]||[]; await run(async()=>{for(const g of gs){await api.del(`tours/${tid}/games/${g.id}`); await api.del(`tours/${tid}/rooms/${g.id}`)} await api.del(`tours/${tid}`)},t('saved')); st.adm.tid=null; render()}
+
+function tourAct(a,v){const A=st.adm;
+  switch(a){
+  case 'tvlist': st.tv.list=v; render(); return true;
+  case 'tvtab': st.tv.tab=v; render(); return true;
+  case 'tvstage': st.tv.stage=v; render(); return true;
+  case 'ttable': st.tv.next='table'; st.tv.id=null; go('tour-'+v); return true;
+  case 'gres': st.open['g'+v]=!st.open['g'+v]; render(); return true;
+  case 'ss': st.open['ss'+v]=!st.open['ss'+v]; render(); return true;
+  case 'treg': if(!st.user){go('login'); return true} if(!st.me){if(st.meReady) go('setup'); return true} clearF('tr_'); openSheet({t:'treg',tid:v}); return true;
+  case 'tsubmit': {const [tid,gid]=v.split('|'); clearF('ts_'); openSheet({t:'tsubm',tid,gid}); return true}
+  /* admin */
+  case 'atour': A.tid=v; A.tsub='teams'; A.tstage=null; A.tpf='pending'; st.err=''; tourRoute(); render(); scrollTo(0,0); return true;
+  case 'tback': A.tid=null; render(); return true;
+  case 'tsub': A.tsub=v; st.err=''; st.confirm=null; render(); return true;
+  case 'tpf': A.tpf=v; render(); return true;
+  case 'tstage': A.tstage=v; render(); return true;
+  case 'tnew': clearF('t_'); clearF('tp_'); delete st.f.t_np; openSheet({t:'tour'}); return true;
+  case 'tedit': clearF('t_'); openSheet({t:'tour',id:v}); return true;
+  case 'tstat': {const T=tById(A.tid); if(!T) return true; const d={status:v}; if(v==='live'&&!T.cur&&(T.stages||[])[0]) d.cur=T.stages[0].id; run(()=>api.merge(`tours/${T.id}`,d),t('saved')); return true}
+  case 'tdel': twoTap('tdel'+v,()=>tDelete(v)); return true;
+  case 'tcancel': twoTap('tcan'+v,()=>tCancel(v)); return true;
+  case 'tok': tConfirm(A.tid,v); return true;
+  case 'trej': twoTap('trej'+v,()=>tReject(A.tid,v)); return true;
+  case 'tsplit': tSplit(A.tid,v); return true;
+  case 'tgnew': clearF('tg_'); clearF('tgg_'); openSheet({t:'tgame',tid:A.tid,sid:v}); return true;
+  case 'tgopen': clearF('tg_'); clearF('tgg_'); clearF('rr_'); clearF('tp_'); clearF('tk_'); clearF('rs_'); watchTRoom(A.tid,v); openSheet({t:'tgame',tid:A.tid,gid:v}); return true;
+  case 'tgstat': {const gid=st.sheet&&st.sheet.gid; if(gid) run(()=>api.merge(`tours/${A.tid}/games/${gid}`,{status:v}),t('saved')); return true}
+  case 'tgdel': twoTap('tgdel'+v,()=>run(async()=>{await api.del(`tours/${A.tid}/games/${v}`); await api.del(`tours/${A.tid}/rooms/${v}`)},t('saved')).then(ok=>{if(ok) closeSheet()})); return true;
+  case 'tfill': for(const s of (st.tsubs[A.tid]||[]).filter(x=>x.gid===v&&x.status==='pending')){st.f['tp_'+s.uid]=String(s.p); st.f['tk_'+s.uid]=String(s.k)} render(); return true;
+  case 'tsacc': tSubAccept(A.tid,v); return true;
+  case 'tsrej': twoTap('tsrej'+v,()=>run(()=>api.merge(`tours/${A.tid}/subs/${v}`,{status:'rej'}),t('saved'))); return true;
+  case 'tadv': twoTap('tadv'+v,()=>tAdvance(A.tid,v)); return true;
+  case 'tfinish': twoTap('tfin'+v,()=>tFinish(v)); return true;
+  case 'tgtest': tgPost(t('tgTestMsg')); return true;
+  }
+  return false}
+
+async function tourSubmit(kind,form,g,v){const uid=st.user&&st.user.uid;
+  if(kind==='treg'){const tid=v,T=tById(tid),n=tSize(T);
+    const ok=await run(async()=>{const players=[];
+      for(let i=0;i<n;i++){const ign=g('tr_ign'+i),id=digits(g('tr_id'+i)); if(!ign||!id) bad(t('req')); if(id.length<8||id.length>12) bad(t('badUid')); players.push({ign,ffid:id})}
+      if(n===4){const ign=g('tr_ign4'),id=digits(g('tr_id4')); if(ign||id){if(!ign||!id) bad(t('req')); if(id.length<8||id.length>12) bad(t('badUid')); players.push({ign,ffid:id,sub:true})}}
+      if(new Set(players.map(p=>p.ffid)).size!==players.length) bad(t('dupUid'));
+      const name=n>1?g('tr_team'):players[0].ign; if(!name) bad(t('req'));
+      await api.tx(async T2=>{const tt=await T2.get(`tours/${tid}`),u=await T2.get(`users/${uid}`),r=await T2.get(`tours/${tid}/regs/${uid}`);
+        if(!tt||tt.status!=='reg') bad(t('regClosed')); if(r) bad(t('alreadyT')); if(!u) bad(t('setupSub'));
+        const cnt=+tt.teamsCount||0; if(cnt>=+tt.maxTeams) bad(t('tFull'));
+        const fee=+tt.fee||0,dep=+u.deposit||0,win=+u.winning||0; if(dep+win<fee) bad(t('lowBal'));
+        const fromDep=Math.min(dep,fee),now=Date.now();
+        T2.update(`users/${uid}`,{deposit:dep-fromDep,winning:win-(fee-fromDep),tours:(+u.tours||0)+1,lastTour:tid});
+        T2.update(`tours/${tid}`,{teamsCount:cnt+1});
+        T2.set(`tours/${tid}/regs/${uid}`,{uid,uname:u.username||'',phone:u.phone||'',name,players,fee,at:now});
+        T2.set(`tours/${tid}/teams/${uid}`,{name,players:players.filter(p=>!p.sub).map(p=>p.ign),status:'pending',at:now});
+        if(fee) T2.set(ledgerP(uid),{type:'tour',amount:-fee,note:tt.title,tid,at:now})})},t('regOk'));
+    if(ok){clearF('tr_'); closeSheet()} return true}
+  if(kind==='tsubm'){const tid=v,gid=form.dataset.g;
+    const ok=await run(async()=>{const p=toInt(g('ts_p')),k=g('ts_k')===''?-1:toInt(g('ts_k')),old=(st.mySubs[tid]||[]).find(x=>x.gid===gid),img=st.f.ts_img!==undefined?st.f.ts_img:(old?old.img:'');
+      if(p<1||p>48) bad(t('badPlace')); if(k<0) bad(t('req')); if(!safeImg(img)) bad(t('needShot'));
+      await api.set(`tours/${tid}/subs/${gid}_${uid}`,{uid,gid,p,k,img,status:'pending',at:Date.now()})},t('subSent'));
+    if(ok){clearF('ts_'); closeSheet()} return true}
+  if(kind==='tour'){const old=v?tById(v):null; let made=null;
+    const ok=await run(async()=>{const title=g('t_title'); if(!title) bad(t('req'));
+      const locked=old&&(+old.teamsCount||0)>0,started=old&&old.status!=='reg'&&old.status!=='ver';
+      const img=st.f.t_img!==undefined?st.f.t_img:(old?old.img||'':'');
+      const team=locked?tSize(old):(parseInt(g('t_team'),10)||4),maxTeams=Math.max(2,toInt(g('t_max'))||12);
+      if(old&&maxTeams<(+old.teamsCount||0)) bad(t('maxLow'));
+      const fee=locked?(+old.fee||0):toInt(g('t_fee')),startAt=new Date(g('t_start')).getTime()||0;
+      const pts=g('t_pts').split(/[,\s،]+/).map(x=>parseInt(enD(x),10)).filter(x=>!isNaN(x)).slice(0,48);
+      const kp=g('t_kp')===''?1:toInt(g('t_kp')),rush=toInt(g('t_rush'));
+      const chosen=started?(old.stages||[]).map(s=>s.id):STG.filter(k=>form.elements['t_s_'+k]&&form.elements['t_s_'+k].checked); if(!chosen.length) bad(t('pickStage'));
+      const stages=chosen.map((k,i)=>{const o=((old&&old.stages)||[]).find(s=>s.id===k)||{},n={id:k}; if(o.teams) n.teams=o.teams; if(o.groups) n.groups=o.groups; if(i<chosen.length-1) n.q=Math.max(1,toInt(g('t_q_'+k))||12); return n});
+      const np=Math.min(10,Math.max(1,parseInt(g('t_np'),10)||3));
+      const data={title,img,team,maxTeams,fee,startAt,pts:pts.length?pts:DEF_PTS,kp,rush,stages,prizes:Array.from({length:np},(_,i)=>toInt(g('t_p'+i))),prizeNote:g('t_pnote'),rules:g('t_rules')};
+      if(old){if(!chosen.includes(old.cur)) data.cur=chosen[0]; await api.merge(`tours/${v}`,data)}
+      else{const id=api.newId('tours'); made={...data,id,status:'reg',teamsCount:0,cur:chosen[0],createdAt:Date.now()}; const {id:_,...doc}=made; await api.set(`tours/${id}`,doc)}},t('saved'));
+    if(ok){if(made&&form.elements.t_tg&&form.elements.t_tg.checked) tgPost(tgNewMsg(made)); clearF('t_'); closeSheet(); if(made){st.adm.tid=made.id; st.adm.tsub='teams'; tourRoute(); render()}} return true}
+  if(kind==='tgame'){const tid=v,gid=form.dataset.g,sid=form.dataset.s,T=tById(tid),s=(T.stages||[]).find(x=>x.id===sid)||{}; let warn=false;
+    const ok=await run(async()=>{const grps=s.groups||{},gk=Object.keys(grps).sort(),chosen=gk.filter(k=>form.elements['tgg_'+k]&&form.elements['tgg_'+k].checked);
+      if(gk.length&&!chosen.length) bad(t('pickGrp'));
+      const teams=gk.length?[...new Set(chosen.flatMap(k=>grps[k]||[]))]:stageTeams(T,sid); if(!teams.length) bad(t('noStageTeams'));
+      const time=new Date(g('tg_time')).getTime(); if(!time) bad(t('req'));
+      const data={stage:sid,n:Math.max(1,toInt(g('tg_no'))||1),grp:chosen.join('+'),grpKeys:chosen,map:g('tg_map')||'Bermuda',time,teams};
+      warn=teams.length>lobbyCap(tSize(T));
+      if(gid) await api.merge(`tours/${tid}/games/${gid}`,data); else await api.set(`tours/${tid}/games/${api.newId('tours/'+tid+'/games')}`,{...data,status:'up',createdAt:Date.now()});
+      if(!T.cur) await api.merge(`tours/${tid}`,{cur:sid})},t('saved'));
+    if(ok){if(warn) toast(t('lobbyWarn')(N(lobbyCap(tSize(T)))),'bad'); clearF('tg_'); clearF('tgg_'); if(!gid) closeSheet()} return true}
+  if(kind==='troom'){const tid=v,gid=form.dataset.g,T=tById(tid),gm=(st.tgm[tid]||[]).find(x=>x.id===gid),id=g('rr_id'),pass=g('rr_pass');
+    const ok=await run(async()=>{if(!id||!pass) bad(t('req')); await api.set(`tours/${tid}/rooms/${gid}`,{roomId:id,pass,at:Date.now()}); if(gm&&(gm.status||'up')==='up') await api.merge(`tours/${tid}/games/${gid}`,{status:'live'})},t('roomSent'));
+    if(ok&&gm&&tgOn()&&form.elements.rr_tg&&form.elements.rr_tg.checked) tgPost(tgRoomMsg(T,gm,form.elements.rr_ids&&form.elements.rr_ids.checked?{id,pass}:null)); return true}
+  if(kind==='tres'){const tid=v,gid=form.dataset.g,T=tById(tid),gm=(st.tgm[tid]||[]).find(x=>x.id===gid); let res=null;
+    const ok=await run(async()=>{res={}; const seen=new Set(),max=Math.max(12,(gm.teams||[]).length);
+      for(const u of gm.teams||[]){const ps=g('tp_'+u),ks=g('tk_'+u); if(ps===''&&ks==='') continue; const p=toInt(ps),k=toInt(ks);
+        if(p<1||p>max) bad(t('badPlace')+' · '+tName(tid,u)); if(seen.has(p)) bad(t('dupPos')); seen.add(p); res[u]={p,k}}
+      if(!Object.keys(res).length) bad(t('req'));
+      const subs=(st.tsubs[tid]||[]).filter(x=>x.gid===gid&&x.status==='pending');
+      await api.tx(async T2=>{const cur=await T2.get(`tours/${tid}/games/${gid}`); if(!cur) bad(t('alreadyDone'));
+        T2.update(`tours/${tid}/games/${gid}`,{res,status:'done',resAt:Date.now()});
+        for(const s of subs){const r=res[s.uid]; T2.update(`tours/${tid}/subs/${s.id}`,{status:r&&r.p===+s.p&&r.k===+s.k?'ok':'rej'})}})},t('resSaved'));
+    if(ok&&tgOn()&&form.elements.rs_tg&&form.elements.rs_tg.checked){const T2={...T}; st.tgm[tid]=(st.tgm[tid]||[]).map(x=>x.id===gid?{...x,res,status:'done'}:x); tgPost(tgResMsg(T2,{...gm,res,status:'done'}))}
+    return true}
+  if(kind==='tgset'){await run(async()=>{const token=g('tgc_token').replace(/\s/g,''),chat=normChat(g('tgc_chat')); if(token&&!/^\d+:[\w-]{20,}$/.test(token)) bad(t('tgBadTok')); await api.set('secret/tg',{token,chat})},t('saved')); return true}
+  return false}
+
+document.addEventListener('change',async e=>{const x=e.target;
+  if(x.id==='t_file'&&x.files&&x.files[0]){try{st.f.t_img=await shrinkImage(x.files[0],1000); render()}catch(err){toast(t('imgBig'),'bad')}}
+  if(x.id==='ts_file'&&x.files&&x.files[0]){try{st.f.ts_img=await shrinkImage(x.files[0],900); render()}catch(err){toast(t('imgBig'),'bad')}}});
+
+function tourSheetBody(s){
+  switch(s.t){case 'treg':return tRegSheet(s.tid); case 'tsubm':return tSubSheet(s.tid,s.gid); case 'tour':return tourSheet(s.id); case 'tgame':return tGameSheet(s.tid,s.gid,s.sid)}
+  return null}
+
+/* ---------- demo data ---------- */
+function seedTours(S,ign,rnd){const now=Date.now(),H=3600e3,D=864e5;
+  const art=(a,b,l1,l2)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1200" height="500" fill="url(#g)"/><g fill="#fff" opacity=".08">${Array.from({length:14},(_,i)=>`<rect x="${i*90-40}" y="-40" width="26" height="600" transform="rotate(24 600 250)"/>`).join('')}</g><text x="70" y="250" font-family="Arial Black,Arial" font-weight="900" font-size="96" fill="#fff" font-style="italic">${l1}</text><text x="74" y="330" font-family="Arial" font-weight="700" font-size="44" fill="#ffd34d">${l2}</text></svg>`);
+  const TN=['RXV Esports','Team Agun','Dhaka Raiders','Sylhet Snipers','Booyah Bros','Night Wolves','Royal Bengal','Ctg Kings','Red Cobra','Silent Killers','Padma Strikers','Khulna Tigers','Storm Squad','Rajshahi Rangers','Barishal Blaze','Cox Hunters','Mymensingh Mafia','Bogura Beasts','Comilla Crew','Noakhali Ninjas','Gazipur Ghosts','Feni Falcons'];
+  const team=(tid,i,uid,status,slot)=>{const name=TN[i%TN.length],pl=Array.from({length:4},(_,j)=>({ign:ign(i*4+j+5),ffid:String(1000000000+Math.floor(rnd()*8e9))}));
+    S.set(`tours/${tid}/teams/${uid}`,{name,players:pl.map(p=>p.ign),status,...(slot?{slot}:{}),at:now-5*D+i*H});
+    S.set(`tours/${tid}/regs/${uid}`,{uid,uname:uid==='demo-admin'?'rxvadmin':'player'+uid.slice(1),phone:'01711'+String(100000+i),name,players:pl,fee:100,at:now-5*D+i*H}); return uid};
+  /* live tournament: group stage done, grand final running */
+  const uids=['demo-admin',...Array.from({length:17},(_,i)=>'p'+i)];
+  uids.forEach((u,i)=>team('tr1',i,u,'ok',i+1)); team('tr1',18,'p18','pending'); team('tr1',19,'p19','pending');
+  const A=uids.filter((_,i)=>i%2===0),B=uids.filter((_,i)=>i%2===1),place=arr=>{const o=arr.slice().sort(()=>rnd()-.5),r={}; o.forEach((u,i)=>r[u]={p:i+1,k:Math.max(0,Math.round((arr.length-i)*.7+rnd()*4-1))}); return r};
+  const gm=(id,d)=>S.set(`tours/tr1/games/${id}`,d);
+  let n=0; for(let r=1;r<=3;r++) for(const [k,g] of [['A',A],['B',B]]){n++; gm('g'+n,{stage:'group',n:r,grp:k,grpKeys:[k],map:MAPS[r%3],time:now-2*D+n*H,teams:g,status:'done',res:place(g)})}
+  const tot={}; for(let i=1;i<=6;i++){const g=S.get('tours/tr1/games/g'+i); for(const [u,r] of Object.entries(g.res)) tot[u]=(tot[u]||0)+(DEF_PTS[r.p-1]||0)+r.k}
+  const fin=uids.slice().sort((a,b)=>tot[b]-tot[a]).slice(0,12); if(!fin.includes('demo-admin')) fin[11]='demo-admin';
+  gm('f1',{stage:'final',n:1,grp:'',grpKeys:[],map:'Bermuda',time:now-3*H,teams:fin,status:'done',res:place(fin)});
+  gm('f2',{stage:'final',n:2,grp:'',grpKeys:[],map:'Purgatory',time:now-2*H,teams:fin,status:'done',res:place(fin)});
+  gm('f3',{stage:'final',n:3,grp:'',grpKeys:[],map:'Kalahari',time:now+40*60e3,teams:fin,status:'live'});
+  S.set('tours/tr1/rooms/f3',{roomId:'7731905',pass:'rxv33',at:now});
+  S.set('tours/tr1/subs/f2_p3',{uid:'p3',gid:'f2',p:2,k:7,img:art('#333','#111','SCREENSHOT','#2 · 7 kills'),status:'pending',at:now-H});
+  S.set('tours/tr1',{title:'RXV চ্যাম্পিয়নশিপ সিজন ১',img:art('#ef2b3c','#2a0710','RXV CHAMPIONSHIP','SEASON 1 · ৳10,000'),team:4,maxTeams:24,fee:100,startAt:now-2*D,status:'live',cur:'final',teamsCount:20,
+    pts:DEF_PTS,kp:1,rush:0,prizes:[5000,2500,1500,600,400],prizeNote:'MVP (সবচেয়ে বেশি কিল): ৳৫০০ বোনাস',
+    stages:[{id:'group',q:12,groups:{A,B}},{id:'final',teams:fin}],rules:'• প্রতি দলে ৪ জন, ১ জন সাবস্টিটিউট রাখা যাবে।\n• রুমে দেওয়া নাম আর রেজিস্ট্রেশনের নাম মিলতে হবে।\n• হ্যাক বা টিমিং ধরা পড়লে দল বাদ, টাকা ফেরত হবে না।',createdAt:now-6*D});
+  /* registration open */
+  ['p20','p21','p22','p23','p24'].forEach((u,i)=>team('tr2',i+3,u,'ok',i+1)); team('tr2',9,'p25','pending'); team('tr2',10,'p26','pending');
+  S.set('tours/tr2',{title:'উইকেন্ড স্কোয়াড লিগ',img:art('#7b61ff','#140b3a','WEEKEND LEAGUE','SQUAD · ৳4,000'),team:4,maxTeams:48,fee:50,startAt:now+3*D,status:'reg',cur:'group',teamsCount:7,
+    pts:DEF_PTS,kp:1,rush:80,prizes:[2000,1000,600,400],prizeNote:'',stages:[{id:'group',q:24},{id:'ko',q:16},{id:'semi',q:12},{id:'final'}],rules:'',createdAt:now-D});
+  /* finished (history) */
+  S.set('tours/tr0',{title:'ঈদ স্পেশাল কাপ',img:art('#00a6c8','#06223a','EID SPECIAL CUP','DUO · ৳2,000'),team:2,maxTeams:24,fee:30,startAt:now-20*D,status:'done',paid:true,teamsCount:22,champ:'p5',champName:'Night Wolves',
+    pts:DEF_PTS,kp:1,rush:0,prizes:[1000,600,400],stages:[{id:'group',q:12},{id:'final'}],final:[['p5','Night Wolves',1000],['p8','Red Cobra',600],['p2','Dhaka Raiders',400],['p9','Silent Killers',0],['p11','Khulna Tigers',0]].map(([uid,name,prize])=>({uid,name,prize})),createdAt:now-25*D});
+  S.set('secret/tg',{token:'123456:DEMO-token-for-preview-only-xx',chat:'@rxvtour'});
+}
+
 /* ---------- render ---------- */
 function sheet(){if(!st.sheet) return ''; const s=st.sheet;
-  const body=s.t==='banner'?bannerSheet(s.id):s.t==='install'?installSheet():s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
+  const tb=tourSheetBody(s);
+  const body=tb!==null?tb:s.t==='banner'?bannerSheet(s.id):s.t==='install'?installSheet():s.t==='match'?matchSheet(s.mid):s.t==='join'?joinSheet(s.mid):s.t==='help'?helpSheet(s.k):s.t==='theme'?themeSheet():s.t==='notices'?noticeSheet():s.t==='rules'?rulesSheet():s.t==='medit'?editSheet(s.mid):s.t==='mode'?modeSheet(s.id):s.t==='user'?userSheet(s.uid):'';
   return `<div class="scrim" data-a="close"></div><section class="sheet" id="sheet" role="dialog" aria-modal="true"><button class="x" data-a="close" aria-label="Close">${I.x}</button>${body}</section>`}
 function gateView(){
   if(!st.authChecked||(st.user&&!st.meReady)) return splash();
@@ -1091,8 +1700,8 @@ function syncMy(){if(!st.user||!api) return; const uid=st.user.uid,cut=Date.now(
 function resetUser(){off(subs.me); subs.me=null; for(const k of ['my','room','regs']){for(const u of subs[k].values()) off(u); subs[k].clear()}
   off(subs.ledger); off(subs.deps); off(subs.wds); subs.ledger=subs.deps=subs.wds=null; subs.adm.forEach(off); subs.adm=[];
   st.me=null; st.meReady=false; st.my={}; st.room={}; st.regs={}; st.ledger=null; st.myDeps=null; st.myWds=null;
-  Object.assign(st.adm,{deps:null,depsRecent:null,wds:null,wdsRecent:null,users:null,uled:null,mid:null})}
-function watchAdmin(){if(subs.adm.length) return;
+  Object.assign(st.adm,{deps:null,depsRecent:null,wds:null,wdsRecent:null,users:null,uled:null,mid:null}); resetTourUser()}
+function watchAdmin(){watchAdminTour(); if(subs.adm.length) return;
   subs.adm.push(api.watchCol('deposits',{where:[['status','==','pending']]},a=>{st.adm.deps=a;sched()},onErr));
   subs.adm.push(api.watchCol('deposits',{order:['at','desc'],limit:30},a=>{st.adm.depsRecent=a;sched()},onErr));
   subs.adm.push(api.watchCol('withdraws',{where:[['status','==','pending']]},a=>{st.adm.wds=a;sched()},onErr));
@@ -1102,7 +1711,8 @@ function onRoute(){ if(!api||!st.user) return; const uid=st.user.uid;
   if(st.sub==='history'&&!subs.ledger) subs.ledger=api.watchCol(`users/${uid}/ledger`,{order:['at','desc'],limit:80},a=>{st.ledger=a;sched()},e=>{onErr(e);st.ledger=[];sched()});
   if(st.sub==='add'&&!subs.deps) subs.deps=api.watchCol('deposits',{where:[['uid','==',uid]],limit:30},a=>{st.myDeps=a;sched()},e=>{onErr(e);st.myDeps=[];sched()});
   if(st.sub==='withdraw'&&!subs.wds) subs.wds=api.watchCol('withdraws',{where:[['uid','==',uid]],limit:30},a=>{st.myWds=a;sched()},e=>{onErr(e);st.myWds=[];sched()});
-  if(st.tab==='admin'&&st.admin&&st.adm.tab==='user'&&st.adm.users===null) loadUsers()}
+  if(st.tab==='admin'&&st.admin&&st.adm.tab==='user'&&st.adm.users===null) loadUsers();
+  tourRoute()}
 
 async function run(fn,okMsg){
   if(st.busy) return false; st.busy=true; st.err=''; sched(); let ok=true;
@@ -1192,6 +1802,7 @@ window.addEventListener('hashchange',()=>{route(); st.sheet=null; st.err=''; st.
 function twoTap(key,fn){if(st.confirm===key){st.confirm=null; fn()} else {st.confirm=key; render(); setTimeout(()=>{if(st.confirm===key){st.confirm=null; render()}},4000)}}
 
 function act(a,v){
+  if(tourAct(a,v)) return;
   switch(a){
   case 'go': go(v); break;
   case 'lang': st.lang=st.lang==='bn'?'en':'bn'; ls.set('fft_lang',st.lang); render(); break;
@@ -1250,6 +1861,7 @@ function act(a,v){
 
 async function submit(form){
   const g=k=>((form.elements[k]||{}).value||'').trim(),kind=form.dataset.form,v=form.dataset.v,uid=st.user&&st.user.uid;
+  if(await tourSubmit(kind,form,g,v)) return;
   if(kind==='auth'){const e=g('a_email'),p=g('a_pass'),su=st.authMode==='signup';
     const ok=await run(async()=>{ if(!e||!p) bad(t('req'));
       if(su){const uname=g('a_user').toLowerCase(),phone=normPhone(g('a_phone'));
@@ -1289,7 +1901,7 @@ async function submit(form){
       if(!rows.length) bad(t('req')); rows.sort((a,b)=>a.pos-b.pos); await api.merge(`matches/${v}`,{results:rows,status:'done'})},t('resSaved')); return}
   if(kind==='set'){const pts=g('c_pts').split(/[,\s،]+/).map(x=>parseInt(x,10)).filter(x=>!isNaN(x));
     await run(()=>api.merge('config/app',{name:g('c_name'),bkash:g('c_bkash'),nagad:g('c_nagad'),rocket:g('c_rocket'),whatsapp:g('c_wa'),minDeposit:toInt(g('c_mindep')),minWithdraw:toInt(g('c_minwd')),rules:g('c_rules'),points:pts.length?pts:DEF_PTS,killPt:toInt(g('c_kp'))}),t('saved')); return}
-  if(kind==='notice'){const ok=await run(async()=>{const tx=g('n_text'); if(!tx) bad(t('req')); await api.set(`notices/${api.newId('notices')}`,{text:tx,at:Date.now()})},t('saved')); if(ok) clearF('n_'); return}
+  if(kind==='notice'){const tx=g('n_text'),toTg=form.elements.n_tg&&form.elements.n_tg.checked; const ok=await run(async()=>{if(!tx) bad(t('req')); await api.set(`notices/${api.newId('notices')}`,{text:tx,at:Date.now()})},t('saved')); if(ok){clearF('n_'); if(toTg) tgPost(he(tx))} return}
   if(kind==='adj'){const fld=fv('ua_f','deposit');
     const ok=await run(async()=>{const d=intSigned(g('ua_amt')),note=g('ua_note'); if(!d) bad(t('req'));
       await api.tx(async T=>{const u=await T.get(`users/${v}`); if(!u) bad(t('noUser')); const nv=(+u[fld]||0)+d; if(nv<0) bad(t('negBal'));
@@ -1362,11 +1974,12 @@ async function boot(){
   api.watchCol('modes',{},a=>{st.modes=a; sched()},onErr);
   api.watchCol('matches',{order:['time','desc'],limit:60},a=>{st.matches=a; st.ready=true; st.slow=false; clearTimeout(timer); syncMy(); sched()},e=>{onErr(e); st.slow=true; sched()});
   api.watchCol('notices',{order:['at','desc'],limit:10},a=>{st.notices=a; sched()},onErr);
+  api.watchCol('tours',{order:['startAt','desc'],limit:40},a=>{st.tours=a; st.toursReady=true; syncMyTours(); tourRoute(); sched()},e=>{onErr(e); st.toursReady=true; sched()});
   setTimeout(maybeInstallPopup,1800);
   api.onAuth(u=>{st.user=u; st.authChecked=true; if(st.ready) clearTimeout(slowT);
     st.admin=!!u&&(DEMO?u.uid==='demo-admin':(u.verified&&ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||'').toLowerCase())));
     resetUser();
-    if(u){watchMe(); syncMy(); if(st.admin) watchAdmin(); if(st.sub==='login'||st.sub==='setup'){const nx=ls.get('fft_next')||'play'; ls.set('fft_next',''); go(nx)}}
+    if(u){watchMe(); syncMy(); syncMyTours(); if(st.admin) watchAdmin(); if(st.sub==='login'||st.sub==='setup'){const nx=ls.get('fft_next')||'play'; ls.set('fft_next',''); go(nx)}}
     if(!st.admin&&st.tab==='admin') go('play');
     onRoute(); sched()});
 }
